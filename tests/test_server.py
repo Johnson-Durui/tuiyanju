@@ -57,7 +57,7 @@ async def test_start_follow_and_find_it_again(tmp_path):
         calls = (await http.get(f"/api/sessions/{id}/calls")).json()
         assert len(calls) == document["recorded"]["calls"] == 16
         assert (await http.get("/api/sessions")).json() == [
-            {"id": id, "topic": QUESTION["topic"], "state": "done"},
+            {"id": id, "topic": QUESTION["topic"], "lang": "zh", "state": "done"},
         ]
     assert Session.load(tmp_path / "sessions" / f"{id}.json").model_dump() == document
 

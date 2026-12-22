@@ -132,7 +132,9 @@ def create_app(
             unmeasured = "transfer-encoding" in request.headers or not length.isdigit()
             if unmeasured or int(length) > MAX_BODY:
                 return JSONResponse({"code": "too_long"}, 413)
-        return await answer(request)
+        response = await answer(request)
+        response.headers.setdefault("Cache-Control", "no-cache")  # a new version is seen at once
+        return response
 
     @app.get("/api/status")
     async def status() -> dict:
@@ -148,14 +150,11 @@ def create_app(
 
     @app.get("/api/sessions")
     async def sessions() -> list[dict]:
-        found = {
-            run.session.id: {"id": run.session.id, "topic": run.session.topic, "state": run.state}
-            for run in runs.values()
-        }
+        found = {run.session.id: card(run.session, run.state) for run in runs.values()}
         for path in sorted(folder.glob("*.json")) if folder and folder.is_dir() else []:
             if path.stem not in found and "." not in path.stem and (session := read(path)):
                 state = "done" if session.finished else "broken"
-                found[path.stem] = {"id": path.stem, "topic": session.topic, "state": state}
+                found[path.stem] = card(session, state) | {"id": path.stem}
         return [found[id] for id in sorted(found, reverse=True)]
 
     async def begin(session: Session, model: str, log: list[dict], request: Request) -> None:
@@ -252,6 +251,11 @@ def create_app(
 
     app.mount("/", StaticFiles(directory=web, html=True), name="web")
     return app
+
+
+def card(session: Session, state: str) -> dict:
+    """What the first screen shows of a session."""
+    return {"id": session.id, "topic": session.topic, "lang": session.lang, "state": state}
 
 
 def read(path: Path) -> Session | None:
