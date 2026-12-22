@@ -16,8 +16,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Tooling Caches & Reports
+# Tooling Caches & Builds
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-evals/reports/
+node_modules/
+dist/
+build/
+
+# Sessions played on this computer
+sessions/
