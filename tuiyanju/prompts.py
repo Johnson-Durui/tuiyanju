@@ -1,186 +1,121 @@
-"""Prompt loading and template rendering for all orchestration stages."""
+"""What each call gets to see. The wording lives in prompts/*.md; who sees what is decided here.
+
+    cast    the question
+    room    one person, the question                                   nothing about anyone else
+    turn    one person, what they said alone, who is at the table, what has been said out loud
+    exit    one person, what they said alone, what was said out loud
+    report  everything
+
+tests/test_isolation.py records real requests and checks exactly this.
+"""
 
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any
+import re
+from functools import cache
 
-from .config import AUDIENCE_MAP, BASE_DIR, DEPTH_MAP, EVALS_DIR, MODULES_MAP, PROMPTS_DIR, SCHEMAS_DIR
-from .models import AnalyzeRequest, agent_display_name
+from .config import asset
+from .session import Person, Session
+
+LANGUAGES = {"en": "英文", "ja": "日文", "ko": "韩文"}
 
 
-def load_file(path: str) -> str:
-    """Resolve and read a prompt/schema/eval asset with clean fallback paths."""
-    raw = Path(path)
-    name = raw.name
-    candidates = [
-        BASE_DIR / raw,
-        PROMPTS_DIR / name,
-        SCHEMAS_DIR / name,
-        EVALS_DIR / name,
-        BASE_DIR / name,
-        BASE_DIR.parent / raw,
+@cache
+def template(name: str) -> str:
+    return (asset("prompts") / f"{name}.md").read_text(encoding="utf-8").strip()
+
+
+def fill(prompt: str, /, **values: object) -> str:
+    """Fill {placeholders} in one pass, so a brace typed into a question is never expanded."""
+    return re.sub(r"\{([a-z_]+)\}", lambda m: str(values[m[1]]), template(prompt))
+
+
+def _talk(system: list[str], user: str) -> list[dict]:
+    parts = "\n\n".join(filter(None, system))
+    first = [{"role": "system", "content": parts}] if parts else []
+    return [*first, {"role": "user", "content": user}]
+
+
+def _language(session: Session) -> str:
+    spoken = LANGUAGES.get(session.lang)
+    return fill("language", language=spoken) if spoken else ""
+
+
+def _question(session: Session) -> dict:
+    return {"topic": session.topic, "context": session.context or "无"}
+
+
+def _axes(session: Session) -> dict:
+    blank = ", ".join(f'"{axis.id}": 0' for axis in session.axes)
+    lines = [f"- {axis.id}：左边是“{axis.left}”，右边是“{axis.right}”" for axis in session.axes]
+    return {"axes": "\n".join(lines), "blank_stance": "{" + blank + "}"}
+
+
+def _as(person: Person, session: Session) -> list[str]:
+    who = person.model_dump(include={"name", "who", "stake", "fear", "knows", "blind", "voice"})
+    age = f"，{person.age} 岁" if person.age else ""
+    return [template("style"), fill("persona", age=age, **who), _language(session)]
+
+
+def _transcript(session: Session) -> str:
+    return "\n".join(f"{t.n}. {session.person(t.by).name}：{t.text}" for t in session.turns)
+
+
+def _marks(stance: dict) -> str:
+    return "、".join(f"{axis} {'没填' if mark is None else mark}" for axis, mark in stance.items())
+
+
+# ── the five calls ───────────────────────────────────────────────────────────
+
+
+def cast(session: Session, count: int) -> list[dict]:
+    return _talk([_language(session)], fill("cast", count=count, **_question(session)))
+
+
+def room(session: Session, person: Person) -> list[dict]:
+    return _talk(_as(person, session), fill("room", **_question(session), **_axes(session)))
+
+
+def turn(session: Session, person: Person) -> list[dict]:
+    people = session.present
+    roster = "\n".join(f"- {p.name}{f'，{p.age} 岁' if p.age else ''}，{p.who}" for p in people)
+    seen = {"room": person.room.text, "roster": roster, **_question(session)}
+    if not session.turns:
+        return _talk(_as(person, session), fill("open", **seen))
+    last = session.turns[-1]
+    addressed = f"上一句是{session.person(last.by).name}冲着你说的。" if last.to == person.id else ""
+    seen |= {"transcript": _transcript(session), "addressed": addressed}
+    return _talk(_as(person, session), fill("answer", **seen))
+
+
+def exit(session: Session, person: Person) -> list[dict]:
+    seen = {"room": person.room.text, "stance": _marks(person.room.stance)}
+    seen |= {"transcript": _transcript(session), **_question(session), **_axes(session)}
+    return _talk(_as(person, session), fill("exit", **seen))
+
+
+def report(session: Session) -> list[dict]:
+    material = "\n\n".join(_file(session, person) for person in session.present)
+    seen = {"material": material, "transcript": _transcript(session)}
+    text = fill("report", **seen, **_question(session), axes=_axes(session)["axes"])
+    return _talk([_language(session)], text)
+
+
+def _file(session: Session, person: Person) -> str:
+    """Everything known about one person, for the report."""
+    lines = [
+        f"## {person.name}{f'，{person.age} 岁' if person.age else ''}，{person.who}",
+        f"在屋里说的：{person.room.text}",
+        f"进门时的立场：{_marks(person.room.stance)}　底线：{person.room.line or '没写'}",
     ]
-    for full in candidates:
-        if full.is_file():
-            return full.read_text(encoding="utf-8")
-    raise FileNotFoundError(f"找不到文件: {path}")
-
-
-def format_active_modules(active_modules: list[Any]) -> str:
-    return "、".join([MODULES_MAP[m] for m in active_modules if m in MODULES_MAP]) or "无（标准模式）"
-
-
-def build_prompt_context(req: dict[str, Any]) -> dict[str, str]:
-    return {
-        "topic": str(req.get("topic", "")),
-        "issue_type": str(req.get("issue_type", "自动判断") or "自动判断"),
-        "depth": DEPTH_MAP.get(str(req.get("depth", "standard")), "标准"),
-        "audience": AUDIENCE_MAP.get(str(req.get("audience", "general")), "普通读者"),
-        "agent_count": str(req.get("agent_count", "auto（4-8个）")),
-        "active_modules": format_active_modules(req.get("active_modules", [])),
-        "focus_perspectives": str(req.get("focus_perspectives", "") or "无特别指定"),
-        "context": str(req.get("context", "") or "无"),
-        "extra_instructions": str(req.get("extra_instructions", "") or "无"),
-    }
-
-
-def render_prompt(template_name: str, values: dict[str, str]) -> str:
-    text = load_file(template_name)
-    for key, value in values.items():
-        text = text.replace(f"{{{key}}}", value)
-    return text
-
-
-def build_runtime_prompt(req: dict[str, Any]) -> str:
-    return render_prompt("prompts/runtime.md", build_prompt_context(req))
-
-
-def build_system_prompt(req: dict[str, Any]) -> str:
-    system = load_file("prompts/system.md").strip()
-    runtime = build_runtime_prompt(req).strip()
-    return f"{system}\n\n---\n\n{runtime}"
-
-
-def build_isolated_agent_system_prompt() -> str:
-    """Build a strict physical-context-isolated system prompt for a single Darkroom Agent.
-
-    Draws core isolation & language-register rules without leaking any other agent's identity or output.
-    """
-    full_system = load_file("prompts/system.md")
-    # Keep Core Principles + Depth Spec + Quality Guardrails only (before Director multi-step workflow)
-    marker = "# 议题诊断"
-    idx = full_system.find(marker)
-    guardrails = full_system[:idx].strip() if idx != -1 else full_system.strip()
-    return (
-        f"{guardrails}\n\n"
-        "# 独立暗房隔离执行约束\n"
-        "当前你处于【物理上下文隔离】的单人暗房通道中，只扮演用户消息里指定的唯一角色，"
-        "严禁切换为推演局长，严禁输出其他角色、目录、标题或全局总结。"
-    )
-
-
-def format_voice_profile_for_prompt(profile: dict[str, Any]) -> str:
-    return (
-        f"- 句子节奏：{profile['sentence_length_tendency']}\n"
-        f"- 抽象/具体倾向：{profile['abstraction_preference']}\n"
-        f"- 常用表达方式：{'；'.join(profile['expression_habits'])}\n"
-        f"- 情绪浓度：{profile['emotion_intensity']}\n"
-        f"- 论证习惯：{'；'.join(profile['reasoning_moves'])}"
-    )
-
-
-def format_topic_deconstruction_for_prompt(data: dict[str, Any]) -> str:
-    return (
-        f"- 表层冲突：{data['surface_conflict']}\n"
-        f"- 实际争议：{data['real_dispute']}\n"
-        f"- 关键变量：{'；'.join(data['key_variables'])}\n"
-        f"- 响但次要：{data['loud_but_minor']}\n"
-        f"- 沉默但关键：{data['silent_but_powerful']}"
-    )
-
-
-def format_agent_roster_for_prompt(agents: list[dict[str, Any]]) -> str:
-    rows = []
-    for agent in agents:
-        rows.append(
-            f"- {agent_display_name(agent)}｜补充标签：{agent['alias']}｜年龄：{agent['age']}"
-            f"｜身份：{agent['identity']}｜利益：{agent['core_interest']}"
-            f"｜恐惧：{agent['main_fear']}｜维度：{' / '.join(agent['dimensions'])}"
-        )
-    return "\n".join(rows)
-
-
-def format_agent_monologues_for_prompt(agent_outputs: list[dict[str, Any]]) -> str:
-    blocks = []
-    for item in agent_outputs:
-        blocks.append(
-            f"## {agent_display_name(item)}\n"
-            f"- 补充标签：{item['alias']}\n"
-            f"- 年龄：{item['age']}\n"
-            f"- 身份：{item['identity']}\n"
-            f"- 利益：{item['core_interest']}\n"
-            f"- 恐惧：{item['main_fear']}\n"
-            f"- 维度：{' / '.join(item['dimensions'])}\n"
-            f"- 独白：\n{item['monologue'].strip()}\n"
-        )
-    return "\n".join(blocks)
-
-
-def format_roundtable_for_prompt(roundtable_markdown: str) -> str:
-    text = str(roundtable_markdown or "").strip()
-    return text or "本轮无圆桌激辩记录（当前为标准及以下档位，或圆桌环节未触发）。"
-
-
-def build_casting_prompt(req: AnalyzeRequest) -> str:
-    return render_prompt("prompts/casting.md", build_prompt_context(req.model_dump()))
-
-
-def build_agent_prompt(req: AnalyzeRequest, casting: dict[str, Any], agent: dict[str, Any]) -> str:
-    agent_values = {
-        key: (" / ".join(value) if isinstance(value, list) else str(value))
-        for key, value in agent.items()
-        if key != "voice_profile"
-    }
-    values = {
-        **build_prompt_context(req.model_dump()),
-        "issue_type": casting["issue_type"],
-        "conflict_axes": "、".join(casting["conflict_axes"]),
-        **agent_values,
-        "voice_profile": format_voice_profile_for_prompt(agent["voice_profile"]),
-    }
-    return render_prompt("prompts/agent.md", values)
-
-
-def build_roundtable_prompt(
-    req: AnalyzeRequest,
-    casting: dict[str, Any],
-    agent_outputs: list[dict[str, Any]],
-) -> str:
-    values = {
-        **build_prompt_context(req.model_dump()),
-        "issue_type": casting["issue_type"],
-        "topic_deconstruction": format_topic_deconstruction_for_prompt(casting["topic_deconstruction"]),
-        "conflict_axes": "、".join(casting["conflict_axes"]),
-        "agent_roster": format_agent_roster_for_prompt(casting["agents"]),
-        "agent_monologues": format_agent_monologues_for_prompt(agent_outputs),
-    }
-    return render_prompt("prompts/roundtable.md", values)
-
-
-def build_director_prompt(
-    req: AnalyzeRequest,
-    casting: dict[str, Any],
-    agent_outputs: list[dict[str, Any]],
-    roundtable_markdown: str = "",
-) -> str:
-    values = {
-        **build_prompt_context(req.model_dump()),
-        "issue_type": casting["issue_type"],
-        "topic_deconstruction": format_topic_deconstruction_for_prompt(casting["topic_deconstruction"]),
-        "conflict_axes": "、".join(casting["conflict_axes"]),
-        "agent_roster": format_agent_roster_for_prompt(casting["agents"]),
-        "agent_monologues": format_agent_monologues_for_prompt(agent_outputs),
-        "roundtable_transcript": format_roundtable_for_prompt(roundtable_markdown),
-    }
-    return render_prompt("prompts/director.md", values)
+    if person.exit:
+        by, quote = session.person(person.exit.moved_by), person.exit.moved_quote
+        moved = "是" if session.moved(person) else "没有"
+        if moved == "是" and by:
+            moved += f"，因为{by.name}" + (f"说的“{quote}”" if quote else "")
+        lines += [
+            f"散场后的立场：{_marks(person.exit.stance)}　被说动：{moved}",
+            f"没在桌上说的：{person.exit.unsaid}",
+            f"回去第一件事：{person.exit.next or '没说'}",
+        ]
+    return "\n".join(lines)
