@@ -406,10 +406,14 @@ function sky(scene) {
   const rising = scene.day > 0 && !day;
   sun.hidden = !rising;
   root.toggleAttribute('data-dawn', rising);
-  if (!rising) return;
+  if (!rising) { root.style.removeProperty('--edge'); return; }
   const box = svg.getBoundingClientRect();
+  const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
   const r = (scene.day * box.width) / (1000 - 434 * scene.zoom);
-  sun.style.transform = `translate(${box.left + box.width / 2}px, ${box.top + box.height / 2}px) scale(${r / 100})`;
+  sun.style.transform = `translate(${x}px, ${y}px) scale(${r / 100})`;
+  // The circle cannot reach the strip that is kept free for the scrollbar: it turns when the light gets there.
+  const there = Math.max(0, Math.min(1, (r * 1.2 - innerWidth + x) / (r * 0.4)));
+  root.style.setProperty('--edge', `color-mix(in oklab, #15110d, #faf7f0 ${(there * 100).toFixed(1)}%)`);
 }
 
 function frame(time) {
@@ -504,7 +508,7 @@ window.tuiyanju = {
   get times() { return now?.times; },
   get session() { return now?.session; },
   get now() { return now?.t; },
-  seek(seconds) { now.playing = false; now.t = seconds; now.view = fresh(); draw(null); },
+  seek(seconds, view = {}) { now.playing = false; now.t = seconds; now.view = { ...fresh(), ...view }; draw(null); },
   moved: () => now.session.people.map((one) => moved(now.session, one)),
 };
 

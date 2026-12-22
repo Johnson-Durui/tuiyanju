@@ -35,7 +35,7 @@
 :root[data-dawn] :is(.dock, .drawing) { background: none; } /* the daylight comes from behind */
 
 * { box-sizing: border-box; }
-html { scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; background: var(--edge, var(--sky)); }
 body { margin: 0; background: var(--sky); color: var(--ink); font: 400 1rem/1.7 var(--sans); text-autospace: normal; text-spacing-trim: trim-start; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 h1, h2, h3, p, ol, ul, dl, dd, blockquote, figure, fieldset, pre { margin: 0; padding: 0; border: 0; font: inherit; }
 ol, ul { list-style: none; }
@@ -419,7 +419,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .paper-only { display: none; }
 @media print {
   @page { margin: 18mm 16mm; }
-  body { background: #fff; color: #000; }
+  html, body { background: #fff; color: #000; }
   body > :not(.paper-only) { display: none !important; }
   .paper-only { display: block; font: 10.5pt/1.75 var(--serif); }
   .sheet > header { margin-bottom: 8mm; }
