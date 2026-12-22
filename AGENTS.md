@@ -13,7 +13,8 @@ rooms, then at one table, then alone again. The page draws this as a floor plan.
 | `tuiyanju/prompts.py`, `prompts/*.md` | who gets to see what; the texts themselves |
 | `tuiyanju/answers.py`, `text.py` | nothing the model says about itself is taken on trust |
 | `tuiyanju/llm.py` | any OpenAI-compatible endpoint |
-| `tuiyanju/server.py`, `terminal.py`, `replay.py` | three ways to watch |
+| `tuiyanju/server.py`, `terminal.py` | two ways to watch: the page and the command line |
+| `tuiyanju/check.py` | replays a session from the log of its calls and looks for leaks |
 | `web/` | the page: plain ES modules and CSS, no build step, also served by GitHub Pages |
 | `web/words.json` | every interface string, Chinese and English |
 | `web/runs/` | recorded sessions |

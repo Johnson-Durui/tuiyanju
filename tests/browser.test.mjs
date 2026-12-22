@@ -1,0 +1,125 @@
+// The page as a visitor meets it, in a real browser. Uses a Chrome, Chromium or Edge that is already
+// on the machine ($CHROME names another one); without one these tests are skipped, except in CI.
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { found, launch, serve } from '../tools/chrome.mjs';
+
+const here = (name) => fileURLToPath(new URL(name, import.meta.url));
+const shelf = JSON.parse(fs.readFileSync(here('../web/runs/index.json'), 'utf8')).zh;
+const recorded = shelf.map((run) => JSON.parse(fs.readFileSync(here(`../web/runs/${run.id}.json`), 'utf8')));
+const [first] = recorded;
+const options = { skip: !found && !process.env.CI ? 'no browser found' : false, timeout: 120_000 };
+
+let browser;
+let site;
+before(async () => { if (!options.skip) [site, browser] = [await serve(here('../web')), await launch()]; });
+after(async () => { await browser?.close(); site?.close(); });
+
+/** Open the page, look at it, and make sure that nothing went wrong in the console or on the network. */
+async function visit(address, settings, look) {
+  const page = await browser.open(settings);
+  try {
+    await page.goto(site.url + address);
+    await look(page);
+    assert.deepEqual(page.trouble, []);
+  } finally {
+    await page.close();
+  }
+}
+
+const ready = (page) => page.until(() => window.tuiyanju?.session && document.documentElement.dataset.mode === 'session');
+const words = (page) => page.run(() => document.querySelector('.column').innerText);
+const squeeze = (text) => text.replace(/\s+/g, '');
+const fits = (page) => page.run(() => document.documentElement.scrollWidth <= innerWidth);
+
+test('a visitor is watching a session after one click', options, () => visit('', {}, async (page) => {
+  await page.until((count) => document.querySelectorAll('.shelf a').length === count, shelf.length);
+  assert.match(squeeze(await words(page)), /有些话，上了桌就没人说了/);
+  await page.click('.shelf a');
+  await ready(page);
+  assert.ok((await words(page)).includes(first.topic));
+  await page.until(() => document.querySelector('.room .speech')?.innerText.trim());
+  assert.equal(await page.run(() => location.hash.split('/')[0]), `#${first.id}`);
+}));
+
+for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 }, phone: { width: 360, height: 740, phone: true } })) {
+  test(`all four acts of every session show what was said, on a ${name}`, options, async () => {
+    for (const session of recorded) {
+      await visit(`#${session.id}`, size, async (page) => {
+        await ready(page);
+        const shows = async (when, ...texts) => {
+          await page.run((expression) => tuiyanju.seek(eval(expression)), when); // the test is not bound by the page's policy
+          const column = squeeze(await words(page));
+          for (const text of texts) assert.ok(column.includes(squeeze(text)), `${session.id} at ${when} shows ${text.slice(0, 30)}`);
+          assert.ok(await fits(page), `${session.id} at ${when} is not wider than the window`);
+        };
+        const person = session.people.find((one) => one.exit);
+        await shows('tuiyanju.times.rooms[0].end + 0.1', session.people[0].name, session.people[0].room.text);
+        await shows('tuiyanju.times.doors + 1.9');
+        await shows('tuiyanju.times.turns.at(-1).end', ...session.turns.map((turn) => turn.text));
+        await shows('tuiyanju.times.slips[0].end - 0.05', person.exit.unsaid);
+        await shows('tuiyanju.times.end', '一句话');
+        assert.equal(await page.run(() => document.documentElement.dataset.sky), 'day');
+      });
+    }
+  });
+}
+
+test('a link leads to one line at the table, and the arrow keys go on from there', options, () => visit(`#${first.id}/table/5`, {}, async (page) => {
+  await ready(page);
+  const line = () => page.run(() => document.querySelector('.script li.now, .script li:not([hidden]):last-of-type')?.innerText ?? '');
+  await page.until((text) => document.querySelector('.column').innerText.replace(/\s+/g, '').includes(text), squeeze(first.turns[4].text));
+  assert.ok(!squeeze(await words(page)).includes(squeeze(first.turns[5].text)), 'the next line has not been said');
+  await page.key('ArrowRight');
+  await page.until(() => location.hash.endsWith('/6'));
+  await page.key('ArrowLeft');
+  await page.until(() => location.hash.endsWith('/5'));
+  assert.ok(squeeze(await line()).includes(squeeze(first.turns[4].text).slice(0, 20)));
+}));
+
+test('without motion the page stands still and goes on when it is asked to', options, () => visit(`#${first.id}`, { still: true }, async (page) => {
+  await ready(page);
+  const clock = () => page.run(() => tuiyanju.now);
+  const stood = await clock();
+  await new Promise((next) => { setTimeout(next, 1000); });
+  assert.equal(await clock(), stood);
+  const doors = await page.run(() => tuiyanju.times.doors);
+  for (let t = stood; t < doors;) {
+    await page.click('.play');
+    await page.until((last) => tuiyanju.now > last, t);
+    t = await clock();
+  }
+  await page.until(() => location.hash.includes('/table'));
+}));
+
+test('the page speaks the language of the browser, and can be switched', options, () => visit('', { lang: 'en-US' }, async (page) => {
+  await page.until(() => document.documentElement.lang === 'en' && document.querySelectorAll('.shelf a').length);
+  assert.match(await words(page), /Some things go unsaid/);
+  await page.click('.shelf a');
+  await ready(page);
+  await page.click('.lang');
+  await page.until(() => document.documentElement.lang === 'zh-CN');
+}));
+
+test('a file from somewhere can show text and nothing else', options, () => visit('', {}, async (page) => {
+  const bad = structuredClone(first);
+  bad.people[0].name = '<img src=x onerror="window.hurt=1">';
+  bad.report = '# 一句话\n<script>window.hurt=1</script> [点这里](javascript:window.hurt=1)\n';
+  bad.finished = false;
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tuiyanju-file-')), 'odd.json');
+  fs.writeFileSync(file, JSON.stringify(bad));
+  await page.until(() => document.querySelectorAll('.shelf a').length);
+  await page.file('.file', file);
+  await ready(page);
+  await page.run(() => tuiyanju.seek(tuiyanju.times.end));
+  assert.ok((await words(page)).includes('没有走完'));
+  assert.ok((await page.run(() => document.querySelector('.dock .label').innerText)).includes('没有走完'));
+  assert.deepEqual(await page.run(() => [window.hurt ?? null, document.querySelectorAll('.column :is(img, script), .column a[href^="javascript"]').length]), [null, 0]);
+  fs.rmSync(path.dirname(file), { recursive: true });
+}));

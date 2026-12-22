@@ -503,6 +503,7 @@ reduced.addEventListener('change', () => { stale = true; });
 window.tuiyanju = {
   get times() { return now?.times; },
   get session() { return now?.session; },
+  get now() { return now?.t; },
   seek(seconds) { now.playing = false; now.t = seconds; now.view = fresh(); draw(null); },
   moved: () => now.session.people.map((one) => moved(now.session, one)),
 };
