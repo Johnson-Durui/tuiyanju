@@ -28,7 +28,7 @@ let now = null; // what is being played: { id, source, session, times, t, playin
 let last = performance.now();
 let stale = true; // something changed although no time has passed
 let following = true;
-let trouble = '';
+let trouble = ''; // what the first screen has to explain, as a key of words.json
 let home = { runs: [], here: [], status: null };
 
 const actions = {
@@ -147,7 +147,7 @@ function readFile(file) {
     const raw = JSON.parse(words);
     kept.set('file', begin({ id: 'file', source: 'file', raw, live: null }));
     if (location.hash === '#file') route(); else go('file');
-  }).catch(() => { trouble = say('error.file'); if (mode === 'start') drawStart(); else go(''); });
+  }).catch(() => { trouble = 'error.file'; if (mode === 'start') drawStart(); else go(''); });
 }
 
 // ── the address: #delivery, #delivery/table/5, #delivery/leave/p3 ─────────────
@@ -165,7 +165,8 @@ async function route() {
   const [id, act, item] = decodeURIComponent(location.hash.slice(1)).split('/');
   if (!id) return showStart();
   const entry = await prepare(id);
-  if (!entry) { trouble = say('error.gone'); return go(''); }
+  if (!entry) { trouble = 'error.gone'; return go(''); }
+  trouble = '';
   const same = mode === 'session' && now === entry;
   if (!same) {
     show(entry);
@@ -447,8 +448,7 @@ async function showStart() {
 }
 
 function drawStart() {
-  start.draw({ ...home, server, trouble });
-  trouble = '';
+  start.draw({ ...home, server, trouble: trouble && say(trouble) });
 }
 
 /** The parts of the page that are always there. */

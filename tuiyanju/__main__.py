@@ -137,7 +137,7 @@ def serve(args: argparse.Namespace, settings: Settings) -> bool:
         return False
     app = create_app(settings, folder=args.keep, hosts=LOOPBACK | set(args.allow_host))
     address = f"http://{'127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host}:{args.port}/"
-    print(f"\n  推演局  {address}\n  Ctrl+C 停下\n")
+    print(f"\n  推演局  {address}\n  Ctrl+C 停下\n", flush=True)
     if not args.no_open:
         threading.Timer(0.8, webbrowser.open, [address]).start()
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
