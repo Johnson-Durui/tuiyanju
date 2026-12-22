@@ -119,13 +119,14 @@ async function film(browser, url, { lang, file, width, height }) {
 
 const STEPS = {
   zh: [['选人', '谁会得利，\n谁会吃亏', '1 次调用'], ['关门', '各说各的，\n谁也听不见', '5 次'], ['上桌', '轮到谁，\n谁说一句', '9 次'], ['散场', '回到屋里，\n再问一遍', '5 次'], ['报告', '三份记录，\n放在一起', '1 次']],
-  en: [['Cast', 'who gains,\nwho loses', '1 call'], ['Rooms', 'each alone,\nunheard', '5 calls'], ['Table', 'one line,\none call', '9 calls'], ['Home', 'asked again,\nalone', '5 calls'], ['Report', 'three records,\nside by side', '1 call']],
+  en: [['Cast', 'who gains,\nwho loses', '1 call'], ['Alone', 'five rooms,\ndoors shut', '5 calls'], ['Together', 'one line,\none call', '9 calls'], ['After', 'home again,\nasked again', '5 calls'], ['Report', 'three records,\nside by side', '1 call']],
 };
 const MOMENTS = ['0', 'tuiyanju.times.hold.start - 1', 'tuiyanju.times.tableEnd - 1', DAY.when];
 
 const STRIP = `
-  body > * { display: none; }
-  body > .strip { display: grid; grid-template-columns: repeat(5, 240px); height: 100vh; font-family: var(--serif); }
+  html { scrollbar-gutter: auto; }
+  body > :not(.strip) { visibility: hidden; position: absolute; } /* its colours are used by the pictures, so it has to stay */
+  .strip { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 240px); height: 100vh; font-family: var(--serif); }
   .strip section { position: relative; padding: 20px; }
   .strip section + section { border-left: 1px solid; }
   .strip .dark { background: #15110d; color: #f3e8d6; border-color: #45392e !important; --quiet: #b9a88f; --mark: #f0b35f; }
