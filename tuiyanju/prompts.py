@@ -41,11 +41,11 @@ def _language(session: Session) -> str:
     return fill("language", language=spoken) if spoken else ""
 
 
-def _question(session: Session) -> dict:
+def question(session: Session) -> dict:
     return {"topic": session.topic, "context": session.context or "无"}
 
 
-def _axes(session: Session) -> dict:
+def axes(session: Session) -> dict:
     blank = ", ".join(f'"{axis.id}": 0' for axis in session.axes)
     lines = [f"- {axis.id}：左边是“{axis.left}”，右边是“{axis.right}”" for axis in session.axes]
     return {"axes": "\n".join(lines), "blank_stance": "{" + blank + "}"}
@@ -57,7 +57,7 @@ def _as(person: Person, session: Session) -> list[str]:
     return [template("style"), fill("persona", age=age, **who), _language(session)]
 
 
-def _transcript(session: Session) -> str:
+def transcript(session: Session) -> str:
     return "\n".join(f"{t.n}. {session.person(t.by).name}：{t.text}" for t in session.turns)
 
 
@@ -69,35 +69,35 @@ def _marks(stance: dict) -> str:
 
 
 def cast(session: Session, count: int) -> list[dict]:
-    return _talk([_language(session)], fill("cast", count=count, **_question(session)))
+    return _talk([_language(session)], fill("cast", count=count, **question(session)))
 
 
 def room(session: Session, person: Person) -> list[dict]:
-    return _talk(_as(person, session), fill("room", **_question(session), **_axes(session)))
+    return _talk(_as(person, session), fill("room", **question(session), **axes(session)))
 
 
 def turn(session: Session, person: Person) -> list[dict]:
     people = session.present
     roster = "\n".join(f"- {p.name}{f'，{p.age} 岁' if p.age else ''}，{p.who}" for p in people)
-    seen = {"room": person.room.text, "roster": roster, **_question(session)}
+    seen = {"room": person.room.text, "roster": roster, **question(session)}
     if not session.turns:
         return _talk(_as(person, session), fill("open", **seen))
     last = session.turns[-1]
     addressed = f"上一句是{session.person(last.by).name}冲着你说的。" if last.to == person.id else ""
-    seen |= {"transcript": _transcript(session), "addressed": addressed}
+    seen |= {"transcript": transcript(session), "addressed": addressed}
     return _talk(_as(person, session), fill("answer", **seen))
 
 
 def exit(session: Session, person: Person) -> list[dict]:
     seen = {"room": person.room.text, "stance": _marks(person.room.stance)}
-    seen |= {"transcript": _transcript(session), **_question(session), **_axes(session)}
+    seen |= {"transcript": transcript(session), **question(session), **axes(session)}
     return _talk(_as(person, session), fill("exit", **seen))
 
 
 def report(session: Session) -> list[dict]:
     material = "\n\n".join(_file(session, person) for person in session.present)
-    seen = {"material": material, "transcript": _transcript(session)}
-    text = fill("report", **seen, **_question(session), axes=_axes(session)["axes"])
+    seen = {"material": material, "transcript": transcript(session)}
+    text = fill("report", **seen, **question(session), axes=axes(session)["axes"])
     return _talk([_language(session)], text)
 
 

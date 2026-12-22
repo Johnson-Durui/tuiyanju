@@ -24,7 +24,7 @@ MOVES = {
 # ── what we ask for ──────────────────────────────────────────────────────────
 
 
-def _object(**properties: dict) -> dict:
+def shape(**properties: dict) -> dict:
     return {
         "type": "object",
         "properties": properties,
@@ -35,20 +35,20 @@ def _object(**properties: dict) -> dict:
 
 TEXT, INTEGER, MAYBE_TEXT = {"type": "string"}, {"type": "integer"}, {"type": ["string", "null"]}
 
-CAST_SCHEMA = _object(
+CAST_SCHEMA = shape(
     surface=TEXT,
     real=TEXT,
-    axes={"type": "array", "items": _object(left=TEXT, right=TEXT)},
+    axes={"type": "array", "items": shape(left=TEXT, right=TEXT)},
     people={
         "type": "array",
-        "items": _object(**dict.fromkeys(PERSON_FIELDS, TEXT) | {"age": INTEGER, "why": TEXT}),
+        "items": shape(**dict.fromkeys(PERSON_FIELDS, TEXT) | {"age": INTEGER, "why": TEXT}),
     },
 )
 
 
 def exit_schema(axes: list[Axis]) -> dict:
-    return _object(
-        stance=_object(**{axis.id: INTEGER for axis in axes}),
+    return shape(
+        stance=shape(**{axis.id: INTEGER for axis in axes}),
         moved_by=MAYBE_TEXT,
         moved_quote=MAYBE_TEXT,
         unsaid=TEXT,
