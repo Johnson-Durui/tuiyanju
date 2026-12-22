@@ -28,7 +28,9 @@ ALWAYS = "".join(map(chr, range(0x20, 0x7F))) + "　、。《》〈〉「」『�
 def characters() -> str:
     """Every character in the Chinese interface, the shelf and the Chinese recordings."""
     texts = [ALWAYS, *json.loads((WEB / "words.json").read_text("utf-8"))["zh"].values()]
-    texts += [path.read_text("utf-8") for path in WEB.glob("runs/*.json") if not path.name.endswith(".calls.json")]
+    texts += [
+        path.read_text("utf-8") for path in WEB.glob("runs/*.json") if not path.name.endswith(".calls.json")
+    ]
     return "".join(sorted(set("".join(texts)) - set("\n\r\t")))
 
 
@@ -40,7 +42,14 @@ def main(source: str) -> None:
     options.hinting = False
     options.notdef_outline = True
     options.name_IDs = [0, 1, 2, 4, 6, 13, 14]
-    options.layout_features = ["ccmp", "kern", "liga", "locl", "halt", "chws"]  # the last two close up punctuation
+    options.layout_features = [
+        "ccmp",
+        "kern",
+        "liga",
+        "locl",
+        "halt",
+        "chws",
+    ]  # the last two close up punctuation
     cutter = subset.Subsetter(options)
     cutter.populate(text=text)
     cutter.subset(font)
@@ -51,9 +60,14 @@ def main(source: str) -> None:
     font.flavor = "woff2"
     FONTS.mkdir(exist_ok=True)
     font.save(FONTS / "serif.woff2")
-    (FONTS / "characters.txt").write_text("".join(c for c in text if c not in missing) + "\n", "utf-8", newline="\n")
+    (FONTS / "characters.txt").write_text(
+        "".join(c for c in text if c not in missing) + "\n", "utf-8", newline="\n"
+    )
     size = (FONTS / "serif.woff2").stat().st_size
-    print(f"{len(text) - len(missing)} characters, {size // 1024} KB" + (f", not in the source: {''.join(sorted(missing))}" if missing else ""))
+    print(
+        f"{len(text) - len(missing)} characters, {size // 1024} KB"
+        + (f", not in the source: {''.join(sorted(missing))}" if missing else "")
+    )
 
 
 if __name__ == "__main__":
