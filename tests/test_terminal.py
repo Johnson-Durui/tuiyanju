@@ -88,6 +88,8 @@ def test_what_broke_off_can_go_on(endpoint, tmp_path, capsys, monkeypatch):
     assert cli.main(["要不要？", "--size", "short"]) == 1
     [path] = [p for p in (tmp_path / "sessions").glob("*.json") if "." not in p.stem]
     assert "resume" in capsys.readouterr().out
+    assert cli.main(["check", str(path)]) == 1  # half a session cannot be checked against its log
+    assert "resume" in capsys.readouterr().out
     endpoint.fake = Fake()
     assert cli.main(["resume", str(path)]) == 0
     assert [r["kind"] for r in endpoint.fake.requests] == ["report"]

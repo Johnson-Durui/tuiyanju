@@ -148,12 +148,13 @@ async def rooms(session: Session, llm: LLM | None) -> Events:
             waiting.append(person)
     if waiting:
         need(llm)
-    trouble = {"code": "empty", "detail": ""}
+    lost = []
     async for event in together(alone(person) for person in waiting):
-        trouble = event if event["type"] == "absent" else trouble
+        if event["type"] == "absent":
+            lost.append(LLMError(event["code"], event["detail"]))
         yield event
-    if len(session.present) < QUORUM:
-        raise LLMError(trouble["code"], trouble["detail"])
+    if len(session.present) < QUORUM or any(error.for_all for error in lost):
+        raise lost[-1] if lost else LLMError("empty")
 
 
 async def table(session: Session, llm: LLM | None) -> Events:
@@ -166,7 +167,7 @@ async def table(session: Session, llm: LLM | None) -> Events:
     if session.finished or any(person.exit for person in session.people):
         return  # everybody has already gone home
 
-    silent: set[str] = set()  # people whose call failed at the table: not asked again
+    silent: dict[str, int] = {}  # people whose call failed at the table, and at which line: not asked again
     while len(session.turns) < SIZES[session.size].turns:
         seated = [p for p in session.present if p.id not in silent]
         if len(seated) < 2:
@@ -188,8 +189,10 @@ async def table(session: Session, llm: LLM | None) -> Events:
             if not text:
                 raise LLMError("empty", "nothing was said")
         except LLMError as error:
-            silent.add(speaker.id)
             yield {"type": "turn.lost", "n": n, "by": speaker.id, "code": error.code, "detail": error.detail}
+            if error.for_all or n in silent.values():
+                raise  # two people in a row: this is not about one of them
+            silent[speaker.id] = n
             continue
         turn = answers.read_turn(text, tail, session, speaker, why)
         session.turns.append(turn)
@@ -222,8 +225,13 @@ async def leave(session: Session, llm: LLM | None) -> Events:
     waiting = [p for p in session.present if not (p.exit or session.finished)]
     if waiting:
         need(llm)
+    lost = []
     async for event in together(alone(person) for person in waiting):
+        if event["type"] == "exit.lost":
+            lost.append(LLMError(event["code"], event["detail"]))
         yield event
+    if lost and (any(error.for_all for error in lost) or not any(person.exit for person in session.people)):
+        raise lost[-1]
 
 
 async def report(session: Session, llm: LLM | None) -> Events:

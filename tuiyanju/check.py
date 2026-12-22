@@ -57,8 +57,9 @@ async def same_again(session: Session, calls: list[dict]) -> str:
             if event.get("code") == "unrecorded":
                 return f"a request that is not in the log: {event['detail']}"
     await tape.close()
-    if tape.left:
-        return f"{len(tape.left)} logged calls the engine did not make"
+    extra = [call for call in tape.left if not call["error"]]  # one that failed may never have been repeated
+    if extra:
+        return f"{len(extra)} logged calls the engine did not make"
     ours, theirs = again.model_dump(exclude={"recorded"}), session.model_dump(exclude={"recorded"})
     wrong = [field for field in ours if ours[field] != theirs[field]]
     return f"the session differs in: {', '.join(wrong)}" if wrong else ""

@@ -17,3 +17,8 @@ class LLMError(RuntimeError):
     def __init__(self, code: str, detail: str = "", *, again: bool = False, wait: float = 0) -> None:
         super().__init__(detail or code)
         self.code, self.detail, self.again, self.wait = code, detail, again, wait
+
+    @property
+    def for_all(self) -> bool:
+        """Nobody else would get through either. The session stops here and can go on later."""
+        return self.code in ("unreachable", "denied", "busy")

@@ -112,16 +112,20 @@ async def check(args: argparse.Namespace) -> bool:
     if not calls:
         print("  " + say(lang, "check.translated" if session.translated_from else "check.nothing"))
         return False
-    trouble, leaked = await same_again(session, calls), leaks(session, calls)
+    leaked, trouble = leaks(session, calls), ""
     good, bad = "✓", "✗"
-    print(f"  {bad if trouble else good} {say(lang, 'check.same', n=len(calls))}")
+    if session.finished:
+        trouble = await same_again(session, calls)
+        print(f"  {bad if trouble else good} {say(lang, 'check.same', n=len(calls))}")
+    else:
+        print(f"  {bad} {say(lang, 'check.unfinished', file=args.file)}")
     if trouble:
         print(f"    {trouble}")
     print(f"  {bad if leaked else good} {say(lang, 'check.alone')}")
     for leak in leaked:
         me, other = session.person(leak["by"]).name, session.person(leak["of"]).name
         print(f"    {leak['act']} {me} ← {other}: {leak['words']}")
-    return not (trouble or leaked)
+    return session.finished and not (trouble or leaked)
 
 
 def serve(args: argparse.Namespace, settings: Settings) -> bool:

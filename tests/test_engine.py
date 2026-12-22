@@ -8,6 +8,7 @@ import json
 import httpx
 import pytest
 
+from tuiyanju.check import same_again
 from tuiyanju.config import Settings
 from tuiyanju.engine import new_session, play
 from tuiyanju.errors import SetupError
@@ -163,6 +164,51 @@ async def test_someone_who_fails_at_the_table_is_passed_over():
     assert "p5" not in {t.by for t in session.turns}
     assert [t.n for t in session.turns] == list(range(1, 10))  # the others take the time that is left
     assert events[-1]["type"] == "finished" and session.person("p5").exit
+
+
+def unplugged(*_):
+    raise httpx.ConnectError("nobody there")
+
+
+@pytest.mark.parametrize("act", ["room", "answer", "exit"])
+async def test_when_the_model_goes_away_the_session_waits(act):
+    """It is not one person's failure, so nobody is declared absent for it and nothing is lost."""
+    there = {"room": 3, "answer": 4, "exit": 2}[act]
+
+    def rule(kind, who, n):
+        if kind == act and len(fake.of(act)) > there:
+            unplugged()
+
+    fake = Fake(rule)
+    session, events = await perform(fake)
+    assert events[-1]["type"] == "error" and events[-1]["code"] == "unreachable"
+    assert not session.finished and not fake.of("report")
+    before = session.model_dump()
+
+    rest = Fake()
+    session, events = await perform(rest, session=session)
+    assert events[-1]["type"] == "finished" and len(session.present) == 5 and len(session.turns) == 9
+    assert all(person.exit for person in session.people)
+    assert [t.text for t in session.turns][: len(before["turns"])] == [t["text"] for t in before["turns"]]
+    assert len(rest.of(act)) == {"room": 5, "answer": 8, "exit": 5}[act] - there  # only what was missing
+    assert await same_again(session, fake.log + rest.log) == ""
+
+
+async def test_two_failures_in_a_row_are_not_about_one_person():
+    fake = Fake(lambda kind, who, n: refuse(500) if len(fake.of("answer")) > 3 else None)
+    session, events = await perform(fake)
+    assert [e["type"] for e in events].count("turn.lost") == 2
+    assert events[-1]["type"] == "error" and len(session.turns) == 4 and not fake.of("exit")
+    rest = Fake()
+    session, events = await perform(rest, session=session)
+    assert events[-1]["type"] == "finished" and len(session.turns) == 9
+    assert await same_again(session, fake.log + rest.log) == ""
+
+
+async def test_no_report_without_a_single_slip():
+    fake = Fake(lambda kind, who, n: refuse(500) if kind == "exit" else None)
+    session, events = await perform(fake)
+    assert events[-1]["type"] == "error" and not fake.of("report") and len(session.turns) == 9
 
 
 async def test_a_broken_line_starts_over():
