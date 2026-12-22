@@ -53,10 +53,10 @@ body { position: relative; z-index: 0; }
 
 /* ── where things stand ───────────────────────────────────────────────────── */
 
-.house { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37rem); max-width: 110rem; margin: 0 auto; }
+.house { display: grid; grid-template-columns: minmax(46%, 1fr) minmax(0, 37rem); max-width: 110rem; margin: 0 auto; }
 .drawing { position: sticky; top: 0; height: calc(100dvh - var(--dock)); padding: 1.25rem; display: grid; place-items: center; overflow: clip; mask-image: linear-gradient(90deg, #000 calc(100% - 1.9rem), transparent); }
 .plan { width: min(100%, calc(100dvh - var(--dock) - 2.5rem)); aspect-ratio: 1; }
-.column { padding: 11vh 4.5rem calc(var(--dock) + 42vh) 1.5rem; min-height: 100dvh; }
+.column { padding: 11vh clamp(2rem, 5vw, 4.5rem) calc(var(--dock) + 42vh) 1.5rem; min-height: 100dvh; }
 [data-mode="start"] .drawing { height: 100dvh; }
 [data-mode="start"] .plan { width: min(100%, calc(100dvh - 2.5rem)); }
 [data-mode="start"] .column { padding-bottom: 4rem; }
@@ -148,7 +148,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .line { margin-top: 2.2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); transition: opacity 0.8s; }
 .line h3 { font-size: 0.875rem; color: var(--soft); }
 .line p { margin-top: 0.25rem; font: 600 1.375rem/1.7 var(--serif); color: var(--accent); }
-.off { opacity: 0; }
+.off { opacity: 0; transition: none !important; } /* gone at once, back slowly */
 .column footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-top: 1.8rem; }
 .note:not(:empty) { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 .note > .plain { margin: 0.9rem 0 0.4rem; }
@@ -243,15 +243,15 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 /* ── the strip along the bottom ───────────────────────────────────────────── */
 
 .dock { position: fixed; z-index: 5; inset: auto 0 0; height: var(--dock); display: flex; align-items: stretch; background: var(--sky); border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.3; }
-.dock > * { display: flex; align-items: center; padding: 0 1.1rem; border-left: 1px solid var(--rule); }
+.dock > * { display: flex; flex-shrink: 0; align-items: center; padding: 0 1.1rem; border-left: 1px solid var(--rule); white-space: nowrap; }
 .dock > :first-child { border-left: 0; }
 .dock .brand { font: 600 1.0625rem/1 var(--serif); letter-spacing: 0.08em; padding-left: 1.5rem; }
 .dock svg { width: 1.125rem; fill: currentColor; }
 .dock button:hover:not(:disabled), .dock .brand:hover { color: var(--accent); }
-.acts { flex: 1; min-width: 0; padding: 0 !important; }
-.acts li { flex: 1; display: grid; align-content: center; gap: 0.4rem; min-width: 0; height: 100%; padding: 0 1.1rem; border-left: 1px solid var(--rule); color: var(--soft); }
+.acts { flex: 1 0 auto; padding: 0 !important; }
+.acts li { flex: 1 0 auto; display: grid; align-content: center; gap: 0.4rem; min-width: 0; height: 100%; padding: 0 1.1rem; border-left: 1px solid var(--rule); color: var(--soft); }
 .acts li:first-child { border-left: 0; }
-.acts .table { flex: 1.9; }
+.acts .table { flex-grow: 1.9; min-width: 8rem; }
 .acts li > button { justify-self: start; }
 .acts .now { color: var(--ink); }
 .acts .now > button { font-weight: 600; }
@@ -269,7 +269,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .track .past.yield, .track .on.yield { background: var(--yield); }
 .track .on { height: 10px; margin-top: -3px; }
 .speed { min-width: 3.6rem; justify-content: center; }
-.dock .label { gap: 0.35rem 0.9rem; color: var(--soft); white-space: nowrap; }
+.dock .label { flex-shrink: 1; flex-wrap: wrap; align-content: flex-start; gap: 0 0.9rem; overflow: hidden; color: var(--soft); line-height: var(--dock); } /* what does not fit is left out whole */
 .label .kind { color: var(--accent); }
 .back { position: fixed; z-index: 4; right: 3rem; bottom: calc(var(--dock) + 1rem); padding: 0.55rem 1rem; background: var(--ink); color: var(--sky); font-size: 0.875rem; }
 
@@ -322,11 +322,12 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
   :root { --dock: 5.25rem; }
   .dock { display: grid; grid-template: "label label lang" 2rem "play acts acts" 3.2rem / 3.2rem 1fr auto; padding-bottom: env(safe-area-inset-bottom); height: auto; }
   .dock .brand, .dock .speed { display: none; }
-  .dock .label { grid-area: label; flex-wrap: wrap; gap: 0 0.9rem; height: 2rem; border: 0; padding: 0 0 0 1.25rem; font-size: 0.8125rem; line-height: 2rem; overflow: hidden; } /* what does not fit is left out whole */
+  .dock .label { grid-area: label; height: 2rem; border: 0; padding: 0 0 0 1.25rem; font-size: 0.8125rem; line-height: 2rem; }
   .dock .lang { grid-area: lang; border: 0; padding: 0 1.25rem; font-size: 0.8125rem; }
   .dock .play { grid-area: play; justify-content: center; border: 0; border-top: 1px solid var(--rule); }
   .dock .acts { grid-area: acts; border-top: 1px solid var(--rule); }
-  .acts li { padding: 0 0.6rem; }
+  .acts li { flex: 1 1 0; padding: 0 0.6rem; }
+  .acts .table { flex: 1.9 1 0; min-width: 0; }
   .track { gap: 2px; }
 }
 @media (max-width: 379px) {
@@ -430,6 +431,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
   .sheet h2 { font: 600 13pt/1.5 var(--serif); margin: 7mm 0 2mm; break-after: avoid; }
   .sheet .answer-line { font: 600 14pt/1.7 var(--serif); }
   .sheet .record { break-before: page; }
+  .sheet .record ~ .record { break-before: auto; margin-top: 12mm; }
   .sheet .record > div { margin-bottom: 5mm; }
   .sheet h3 { font: 600 11pt/1.6 var(--serif); break-after: avoid; }
   .sheet small { margin-left: 1em; font: 8.5pt/1.6 var(--sans); color: #555; }

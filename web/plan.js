@@ -108,7 +108,7 @@ function walls(rooms, step) {
   return { outside, inside: [...between, ...ring].join('') };
 }
 
-/** The best free place in a room for a name and two lines of text, clear of desk and person. */
+/** The best free place in a room for a name and a few lines of text, clear of desk and person. */
 function block(outline, axis) {
   const [dx, dy] = at(axis, (DESK + ALONE) / 2);
   const inside = ([x, y]) => within(outline, x, y) && Math.hypot(x, y) > RING + 12;

@@ -489,7 +489,12 @@ $('.back').addEventListener('click', () => { following = true; stale = true; });
 $('.file').addEventListener('change', (event) => { if (event.target.files[0]) readFile(event.target.files[0]); event.target.value = ''; });
 addEventListener('dragover', (event) => event.preventDefault());
 addEventListener('drop', (event) => { event.preventDefault(); if (event.dataTransfer.files[0]) readFile(event.dataTransfer.files[0]); });
-addEventListener('beforeprint', () => { if (mode === 'session') $('.paper-only').replaceChildren(sheet(now.session, svg)); });
+addEventListener('beforeprint', () => {
+  if (mode !== 'session' || !now.session.people.length) return;
+  stage.draw(sceneAt(now.session, now.times, now.times.end, { cover: now.cover })); // the finished drawing, wherever we are
+  $('.paper-only').replaceChildren(sheet(now.session, svg));
+  stale = true;
+});
 addEventListener('resize', () => { cover(); stale = true; });
 addEventListener('hashchange', route);
 reduced.addEventListener('change', () => { stale = true; });

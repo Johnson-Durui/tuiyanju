@@ -9,7 +9,7 @@ import { hear, known } from '../web/live.js';
 import { TABLE, answer, at, door, plan } from '../web/plan.js';
 import { actAt, sceneAt, score, stops } from '../web/score.js';
 import { atTheTable, leaks, locate, moved, origin, read, sentences } from '../web/session.js';
-import { fit, wrap } from '../web/stage.js';
+import { excerpt, fit, wrap } from '../web/stage.js';
 import { blocks, findQuote, isSend, quoted } from '../web/text.js';
 
 // The strings are loaded with fetch, which does not read files here.
@@ -311,6 +311,16 @@ test('lines of Chinese do not begin with a closing mark', () => {
   assert.equal(lines.join(''), '膝盖、胳膊肘全破了，哭了二十多分钟。');
   for (const line of lines) assert.doesNotMatch(line, /^[，。、]/);
   assert.deepEqual(wrap('one two three', 4), ['one two ', 'three']);
+});
+
+test('what a slip said is cut to the lines that fit into the room', () => {
+  const slip = '那天门口停着两辆私家车，小宝是从车中间钻出去的，有一辆就是我们同层邻居的。';
+  for (const rows of [1, 2, 3]) {
+    const lines = excerpt(slip, 9, rows);
+    assert.equal(lines.length, rows);
+    assert.ok(lines.at(-1).endsWith('……') && slip.startsWith(lines.join('').slice(0, -2)));
+  }
+  assert.deepEqual(excerpt('不说了。', 9, 1), ['不说了。']);
 });
 
 test('lines on the table stay on the table and never move', () => {

@@ -53,14 +53,14 @@ export function wrap(text, wide) {
   return lines;
 }
 
-/** The beginning of a text in at most three lines, cut at a pause if there is one. */
-function excerpt(text, wide) {
+/** The beginning of a text in at most `rows` lines, cut at a pause if there is one. */
+export function excerpt(text, wide, rows = 3) {
   const lines = wrap(text, wide);
-  if (lines.length <= 3) return lines;
-  const kept = lines.slice(0, 3).join('');
+  if (lines.length <= rows) return lines;
+  const kept = lines.slice(0, rows).join('');
   const pause = Math.max(...['，', '。', '；', '？', '！', ', ', '. '].map((mark) => kept.slice(0, -2).lastIndexOf(mark)));
   const dots = kept.at(-1) < '\u2000' ? '…' : '……';
-  return wrap(kept.slice(0, pause > kept.length * 0.6 ? pause : -2) + dots, wide).slice(0, 3);
+  return wrap(kept.slice(0, pause > kept.length * 0.6 ? pause : -2) + dots, wide).slice(0, rows);
 }
 
 /** A name in the space there is: on one line, else on two if it has two parts, else smaller. */
@@ -255,7 +255,8 @@ export function createStage(svg, { choose = () => {}, enter = () => {}, jump = (
     const space = view / 2;
     const note = person.note && !small && walk === 0; // what a slip said stays in the room
     const wide = (block.w * 0.98) / (15 * px);
-    const words = small || walk > 0 ? [] : note ? excerpt(person.note, wide) : wrap(person.words ?? '', wide).slice(-2);
+    const rows = clamp(Math.floor((block.h + 4 * px - size) / (25 * px)), 1, 3); // what fits above the wall
+    const words = small || walk > 0 ? [] : note ? excerpt(person.note, wide, rows) : wrap(person.words ?? '', wide).slice(-Math.min(rows, 2));
     const home = small
       ? { x: block.x + block.w / 2, y: block.y + block.h / 2 + size * 0.35, anchor: 'middle', space: block.w + 24, lift: 0.5 }
       : { x: block.x, y: block.y + size, anchor: 'start', space: Infinity, lift: 0 };
