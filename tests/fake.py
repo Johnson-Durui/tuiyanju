@@ -81,7 +81,7 @@ class Fake:
         if kind == "exit":
             stance = dict(zip(("a1", "a2", "a3"), mark, strict=True))
             leaving = {"stance": stance, "moved_by": None, "moved_quote": None}
-            return json.dumps(leaving | {"unsaid": f"没说的{who[0]}", "next": "回家"}, ensure_ascii=False)
+            return json.dumps(leaving | {"unsaid": f"没说的{who[0]}，回到家才敢写。", "next": "回家"}, ensure_ascii=False)
         return "# 一句话\n在争谁来扛。\n\n# 表面在吵，其实在争\n正文。"
 
 

@@ -1,0 +1,99 @@
+[
+ {
+  "quote": "推着走,也就多四十秒",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": "推着走，也就多四十秒"
+ },
+ {
+  "quote": "也就多四十秒,我认。",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": "也就多四十秒，我认。"
+ },
+ {
+  "quote": "下来推着走。",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": "下来推着走"
+ },
+ {
+  "quote": "“推着走，也就 多四十秒，我认”",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": "推着走，也就多四十秒，我认"
+ },
+ {
+  "quote": "再晚扣一半。 我五点到六点",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": "再晚扣一半。\n我五点到六点"
+ },
+ {
+  "quote": "推着走，也就多五十秒",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": "我愿意推着走",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": "我认",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": "",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": null,
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": [
+   "我认"
+  ],
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": "，，。。",
+  "said": "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。",
+  "found": null
+ },
+ {
+  "quote": "forty seconds",
+  "said": "Well, I said “forty seconds”, and I meant it. My son won’t go near the door.",
+  "found": "forty seconds"
+ },
+ {
+  "quote": "\"FORTY seconds\", and I meant it",
+  "said": "Well, I said “forty seconds”, and I meant it. My son won’t go near the door.",
+  "found": "forty seconds”, and I meant it"
+ },
+ {
+  "quote": "my son won't go near the door",
+  "said": "Well, I said “forty seconds”, and I meant it. My son won’t go near the door.",
+  "found": "My son won’t go near the door"
+ },
+ {
+  "quote": "my son will not go",
+  "said": "Well, I said “forty seconds”, and I meant it. My son won’t go near the door.",
+  "found": null
+ },
+ {
+  "quote": "１２点",
+  "said": "昨天１２点零九分到的……我认",
+  "found": null
+ },
+ {
+  "quote": "12点零九分",
+  "said": "昨天１２点零九分到的……我认",
+  "found": "１２点零九分"
+ },
+ {
+  "quote": "零九分到的...我认",
+  "said": "昨天１２点零九分到的……我认",
+  "found": null
+ }
+]

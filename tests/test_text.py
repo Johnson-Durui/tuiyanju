@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
 from tuiyanju.text import Spoken, find_quote, first_object, guess_lang, tidy
@@ -38,27 +41,13 @@ def test_language_of_the_question(question, lang):
     assert guess_lang(question) == lang
 
 
-SAID = "晚八分钟以内扣两块，再晚扣一半。\n我五点到六点下来推着走，也就多四十秒，我认。"
+QUOTES = json.loads(Path(__file__).with_name("shared").joinpath("quotes.json").read_text("utf-8"))
 
 
-@pytest.mark.parametrize(
-    ("quote", "found"),
-    [
-        ("推着走,也就多四十秒", "推着走，也就多四十秒"),
-        ("也就多四十秒,我认。", "也就多四十秒，我认。"),
-        ("下来推着走。", "下来推着走"),
-        ("“推着走，也就 多四十秒，我认”", "推着走，也就多四十秒，我认"),
-        ("再晚扣一半。 我五点到六点", "再晚扣一半。\n我五点到六点"),
-        ("推着走，也就多五十秒", None),
-        ("我愿意推着走", None),
-        ("我认", None),
-        ("", None),
-        (None, None),
-    ],
-)
-def test_a_quote_is_cut_from_what_was_said(quote, found):
-    assert find_quote(quote, SAID) == found
-    assert found is None or found in SAID
+@pytest.mark.parametrize("case", QUOTES, ids=lambda case: str(case["quote"])[:20])
+def test_a_quote_is_cut_from_what_was_said(case):
+    """The same cases are read by tests/page.test.mjs, because the page checks quotes too."""
+    assert find_quote(case["quote"], case["said"]) == case["found"]
 
 
 TAILS = [
