@@ -147,8 +147,8 @@ async function openPage(send, pages, { width = 1280, height = 800, scale = 1, ph
       const { nodeId } = await tell('DOM.querySelector', { nodeId: root.nodeId, selector });
       await tell('DOM.setFileInputFiles', { nodeId, files: files.map((file) => path.resolve(file)) });
     },
-    async picture(file) {
-      const { data } = await tell('Page.captureScreenshot', { format: 'png' });
+    async picture(file, format = 'png') {
+      const { data } = await tell('Page.captureScreenshot', { format, ...(format !== 'png' && { quality: 90 }) });
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
     },
     resize: (w, h) => tell('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: scale, mobile: phone }),
