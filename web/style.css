@@ -132,6 +132,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .roster { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 2.4rem; }
 .tab { position: relative; padding: 0.4rem 0 0.55rem; font: 400 1.0625rem/1.4 var(--serif); color: var(--soft); }
 .tab.on { color: var(--accent); font-weight: 600; }
+.tab .short { display: none; }
 .tab:hover:not(:disabled) { color: var(--ink); }
 .tab:disabled { text-decoration: line-through; }
 .tab i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 0.75; }
@@ -300,8 +301,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 
 @media (max-width: 899px) {
   .house { display: block; }
-  .drawing { z-index: 2; height: auto; padding: 0.4rem; background: var(--sky); }
-  .drawing { mask-image: linear-gradient(#000 calc(100% - 0.9rem), transparent); }
+  .drawing { z-index: 2; height: auto; padding: 0.4rem 0.4rem 0; background: var(--sky); mask-image: none; box-shadow: 0 0.1rem 0.5rem 0.3rem var(--sky); }
   .plan { width: min(100%, 43dvh); height: auto; margin: 0 auto; }
   [data-mode="start"] .plan { width: min(100%, 47dvh); }
   [data-mode="start"] .drawing { position: static; height: auto; }
@@ -309,11 +309,15 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
   .start h2 { margin-top: 2.2rem; }
   .start .second { font-size: 1.0625rem; }
   .question { padding-top: 1vh; }
-  .room .speech { margin-top: 1.2rem; }
+  .question .context { margin-top: 1rem; font-size: 1rem; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .question :is(.casting, .cue) { margin-top: 1.4rem; }
+  .room .speech { margin-top: 1rem; }
   .running { margin-bottom: 0.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cue { margin: 0 0 1rem; font-size: 1rem; }
-  .roster { gap: 0 1.1rem; margin-bottom: 1.4rem; }
-  .room header h2 { font-size: 1.75rem; }
+  .cue { margin: 0 0 0.8rem; font-size: 1rem; line-height: 1.6; }
+  .roster { gap: 0 1.1rem; margin-bottom: 1rem; }
+  .tab .whole { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tab .short { display: inline; }
+  .room header h2 { font-size: 1.6rem; }
   .speech { font-size: 1.25rem; }
   .slip-paper { padding: 1.3rem 1.3rem 1rem; }
   .script li { padding-bottom: 2.9rem; }

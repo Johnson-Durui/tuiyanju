@@ -2,7 +2,7 @@
 // is built once for each act or person, and after that only told how far the words have come.
 
 import { said, span } from './score.js';
-import { locate, moved, person as find } from './session.js';
+import { called, locate, moved, person as find } from './session.js';
 import { blocks, h, inline } from './text.js';
 import { say } from './words.js';
 
@@ -68,7 +68,7 @@ export function createColumn(host, actions) {
       page = early ? question(now) : { rooms, table, leave, report }[act](now, who);
       host.replaceChildren(page.node, note);
       host.dataset.act = act;
-      if (turned) actions.turned(act);
+      actions.turned(turned);
     }
     page.update?.(now);
     trouble(now);
@@ -103,10 +103,11 @@ export function createColumn(host, actions) {
 
   /** The names as a row of tabs. The line under a name shows how much of that person has been heard. */
   function roster({ session }, current) {
+    const short = called(session); // for a phone
     const tabs = session.people.map((one, i) => h('button', {
       class: `tab${one.id === current ? ' on' : ''}`, type: 'button', 'aria-pressed': String(one.id === current),
       onclick: () => actions.choose(i),
-    }, one.name, h('i', {})));
+    }, h('span', { class: 'whole' }, one.name), h('span', { class: 'short', 'aria-hidden': 'true' }, short[i]), h('i', {})));
     return {
       node: h('div', { class: 'roster', role: 'group', 'aria-label': say('roster') }, tabs),
       update: ({ scene, session: s }) => tabs.forEach((tab, i) => {

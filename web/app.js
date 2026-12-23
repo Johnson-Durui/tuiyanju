@@ -52,7 +52,7 @@ const actions = {
     const entry = await prepare(id);
     if (entry && mode === 'start' && home.preview === id) show(entry); // by now something else may be open
   },
-  follow, turned: () => { following = true; if (scrollY > column.offsetTop) scrollTo(0, 0); },
+  follow, turned: (anew) => { following ||= anew; if (anew || innerWidth < 900) scrollTo(0, 0); },
 };
 
 const stage = createStage(svg, { choose: (i) => choose(i), enter: () => openDoors(), jump: (n) => jump('table', String(n)) });
@@ -341,6 +341,8 @@ function follow(node, count, whole = null) { aim = { node, count, whole }; }
 /**
  * Keep the words that are coming above a line two thirds down the page. A new speaker is moved up at
  * once, so that nothing has to scroll while they talk, but never so far that their name is gone.
+ * Who talks alone on a phone starts under the names and the line that says what is going on: those
+ * stay until the words have filled the page.
  */
 function keepUp(seconds) {
   const button = $('.back');
@@ -348,8 +350,9 @@ function keepUp(seconds) {
   const whole = aim?.whole?.getBoundingClientRect();
   if (!now.playing || !(tip ?? whole)) { button.hidden = true; return; }
   const lower = innerHeight - $('.dock').offsetHeight;
-  const upper = innerWidth < 900 ? $('.drawing').getBoundingClientRect().bottom : 0;
-  const line = upper + (lower - upper) * 0.68;
+  const phone = innerWidth < 900;
+  const upper = phone ? $('.drawing').getBoundingClientRect().bottom : 0;
+  const line = upper + (lower - upper) * (phone && !whole ? 0.95 : 0.68);
   const off = Math.max(tip ? tip.bottom - line : -Infinity, whole ? Math.min(whole.bottom - line, whole.top - upper - 28) : -Infinity);
   if (following && off > 1) scrollBy(0, Math.max(0.6, off * (1 - Math.exp(-seconds * 5))));
   if (following && tip && tip.bottom < upper + 20) scrollBy(0, tip.top - upper - 60);

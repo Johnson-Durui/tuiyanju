@@ -247,6 +247,23 @@ test('who saw what can be looked up, and a translation shows the requests of its
   });
 });
 
+test('on a phone the line that explains an act stays in view until the words need the room', options, async () => {
+  for (const [id, lang, width, height] of [['pub', 'en-US', 360, 740], ['delivery', 'zh-CN', 390, 844]]) {
+    await visit(`#${id}`, { width, height, phone: true, lang }, async (page) => {
+      await ready(page);
+      for (const act of ['rooms', 'leave']) {
+        if (act === 'leave') await page.click('.dock .acts .leave button');
+        await page.until((wanted) => document.querySelector('.column').dataset.act === wanted && document.querySelector('.column .edge:not(:empty)'), act);
+        await settled(page);
+        const [plan, dock, cue, tip] = await page.run(() => ['.drawing', '.dock', '.column .cue', '.column .edge:not(:empty)']
+          .map((selector) => document.querySelector(selector).getBoundingClientRect().toJSON()));
+        assert.ok(cue.top >= plan.bottom - 1 && cue.bottom < dock.top, `${id}/${act}: the cue can be read`);
+        assert.ok(tip.top > plan.bottom && tip.bottom <= dock.top, `${id}/${act}: and so can the words`);
+      }
+    });
+  }
+});
+
 test('without motion the page stands still and goes on when it is asked to', options, () => visit(`#${first.id}`, { still: true }, async (page) => {
   await ready(page);
   const clock = () => page.run(() => tuiyanju.now);
