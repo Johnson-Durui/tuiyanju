@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import os
+import socket
 import sys
 import threading
 import webbrowser
+from contextlib import suppress
 from pathlib import Path
 
 from . import __version__
@@ -17,55 +19,48 @@ from .engine import new_session, play
 from .errors import CannotSave, SetupError
 from .llm import LLM, connect
 from .session import SIZES, Session, load_log, save_log
-from .terminal import Terminal, say
-
-GUIDE = """
-  python -m tuiyanju "小区要不要禁止外卖骑手进门？"
-  python -m tuiyanju "要不要招应届生？" --context "140 人的软件公司……" --save out.json
-  python -m tuiyanju serve                                 打开网页版
-  python -m tuiyanju replay out.json                       把存下来的一场再放一遍
-  python -m tuiyanju resume out.json                       断在半路的，接着往下走
-  python -m tuiyanju check  out.json                       拿调用记录把这一场从头核对一遍
-"""
+from .terminal import Terminal, say, system_lang
+from .text import guess_lang
 
 
 def parser(command: str) -> argparse.ArgumentParser:
+    def tell(key: str) -> str:
+        return say(system_lang(), f"cli.{key}")
+
     made = argparse.ArgumentParser(
         prog=f"tuiyanju {command}".strip(),
-        description="推演局：先各自关起门来说，再坐到一张桌上说，散场后再单独问一遍。",
-        epilog=GUIDE,
+        description=tell("about"),
+        epilog=tell("guide"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     made.add_argument("--version", action="version", version=__version__)
     if command in ("replay", "resume", "check"):
-        made.add_argument("file", type=Path, help="一场推演的记录（.json）")
+        made.add_argument("file", type=Path, help=tell("file"))
     if command == "check":
         return made
     if command == "replay":
-        made.add_argument("--speed", type=float, default=0, help="每秒多少个字；不写就一次放完")
+        made.add_argument("--speed", type=float, default=0, help=tell("speed"))
         return made
     if command == "serve":
-        made.add_argument("--host", default="127.0.0.1", help="默认只有这台电脑能打开")
-        made.add_argument("--allow-host", action="append", default=[], metavar="NAME",
-                          help="允许别人用这个地址访问；监听本机以外的地址时必须写")  # fmt: skip
+        made.add_argument("--host", default="127.0.0.1", help=tell("host"))
+        made.add_argument("--allow-host", action="append", default=[], metavar="NAME", help=tell("allow"))
         made.add_argument("--port", type=int, default=8000)
-        made.add_argument("--no-open", action="store_true", help="不要自动打开浏览器")
-        made.add_argument("--keep", type=Path, default=Path("sessions"), help="推演记录存在哪个文件夹")
+        made.add_argument("--no-open", action="store_true", help=tell("no_open"))
+        made.add_argument("--keep", type=Path, default=Path("sessions"), help=tell("keep"))
     elif not command:
-        made.add_argument("question", help="要放上桌的问题")
-        made.add_argument("--context", default="", help="一两句背景")
-        made.add_argument("--size", choices=SIZES, default="normal",
-                          help="short 4 人 6 句，normal 5 人 9 句，long 6 人 14 句")  # fmt: skip
-        made.add_argument("--save", type=Path, metavar="FILE", help="存到哪里，默认 sessions/ 下面")
-    made.add_argument("--model", default="", help="模型名，默认读 OPENAI_MODEL")
-    made.add_argument("--base-url", default="", help="OpenAI 兼容接口，默认读 OPENAI_BASE_URL")
-    made.add_argument("--timeout", type=float, default=0, help="一次调用最多等多少秒没有动静，默认 300")
+        made.add_argument("question", help=tell("question"))
+        made.add_argument("--context", default="", help=tell("context"))
+        made.add_argument("--size", choices=SIZES, default="normal", help=tell("size"))
+        made.add_argument("--save", type=Path, metavar="FILE", help=tell("save"))
+    made.add_argument("--model", default="", help=tell("model"))
+    made.add_argument("--base-url", default="", help=tell("base_url"))
+    made.add_argument("--timeout", type=float, default=0, help=tell("timeout"))
     return made
 
 
 async def perform(session: Session, llm: LLM, path: Path) -> bool:
     """Play a session in the terminal and write it down step by step."""
-    terminal, last = Terminal(), {}
+    terminal, last = Terminal(lang=session.lang), {}
     try:
         async for last in play(session, llm):
             terminal.show(last)
@@ -100,7 +95,7 @@ async def resume(args: argparse.Namespace, settings: Settings) -> bool:
 
 async def replay(args: argparse.Namespace) -> bool:
     session, last = Session.load(args.file), {}
-    terminal = Terminal(speed=args.speed)
+    terminal = Terminal(lang=session.lang, speed=args.speed)
     async for last in play(session):
         terminal.show(last)
     return last["type"] == "finished"
@@ -133,18 +128,23 @@ def serve(args: argparse.Namespace, settings: Settings) -> bool:
 
     from .server import create_app
 
+    lang = system_lang()
     if args.host not in LOOPBACK and not args.allow_host:
-        print(
-            f"{args.host} 会让别的电脑也能打开。确定的话，加上 --allow-host <别人访问用的地址>。",
-            file=sys.stderr,
-        )
+        print(say(lang, "cli.network", host=args.host), file=sys.stderr)
+        return False
+    try:
+        family = socket.AF_INET6 if ":" in args.host else socket.AF_INET
+        door = socket.create_server((args.host, args.port), family=family)
+    except (OSError, OverflowError):  # first the port, then the browser: it must not open a stranger's page
+        print(say(lang, "cli.port", port=args.port, other=args.port + 1), file=sys.stderr)
         return False
     app = create_app(settings, folder=args.keep, hosts=LOOPBACK | set(args.allow_host))
     address = f"http://{'127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host}:{args.port}/"
-    print(f"\n  推演局  {address}\n  Ctrl+C 停下\n", flush=True)
+    print(f"\n  {say(lang, 'brand')}  {address}\n  {say(lang, 'cli.stop')}\n", flush=True)
     if not args.no_open:
-        threading.Timer(0.8, webbrowser.open, [address]).start()
-    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+        threading.Timer(0.3, webbrowser.open, [address]).start()
+    with door, suppress(KeyboardInterrupt):
+        uvicorn.Server(uvicorn.Config(app, log_level="warning")).run(sockets=[door])
     return True
 
 
@@ -158,6 +158,11 @@ def main(argv: list[str] | None = None) -> int:
 
     command = argv[0] if argv and argv[0] in ("serve", "replay", "resume", "check") else ""
     args = parser(command).parse_args(argv[1:] if command else argv or ["--help"])
+    lang = (
+        system_lang()
+        if command or guess_lang(args.question) not in ("zh", "en")
+        else guess_lang(args.question)
+    )
     try:
         if command in ("replay", "check"):
             return 0 if asyncio.run({"replay": replay, "check": check}[command](args)) else 1
@@ -166,11 +171,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if serve(args, settings) else 2
         return 0 if asyncio.run((resume if command else ask)(args, settings)) else 1
     except SetupError as error:
-        print(say("zh", "error." + error.code), *error.choices, sep="\n  ", file=sys.stderr)
+        print(say(lang, "error." + error.code), *error.choices, sep="\n  ", file=sys.stderr)
     except CannotSave as error:
-        print(say("zh", "error.disk", detail=error), file=sys.stderr)
+        print(say(lang, "error.disk", detail=error), file=sys.stderr)
     except (OSError, ValueError) as error:
-        print(f"{say('zh', 'error.file')}\n{error}", file=sys.stderr)
+        print(f"{say(lang, 'error.file')}\n{error}", file=sys.stderr)
     except KeyboardInterrupt:
         return 130
     return 2

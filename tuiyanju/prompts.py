@@ -16,6 +16,7 @@ from functools import cache
 
 from .config import asset
 from .session import Person, Session
+from .text import is_english
 
 LANGUAGES = {"en": "英文", "ja": "日文", "ko": "韩文"}
 
@@ -37,8 +38,11 @@ def _talk(system: list[str], user: str) -> list[dict]:
 
 
 def _language(session: Session) -> str:
-    spoken = LANGUAGES.get(session.lang)
-    return fill("language", language=spoken) if spoken else ""
+    if session.lang == "zh":
+        return ""
+    if session.lang == "en" and not is_english(session.topic):
+        return template("language-other")
+    return fill("language", language=LANGUAGES[session.lang])
 
 
 def question(session: Session) -> dict:

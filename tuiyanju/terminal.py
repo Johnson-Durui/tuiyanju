@@ -7,6 +7,7 @@ the others in the drawer until it is their turn, so no two voices ever run into 
 from __future__ import annotations
 
 import json
+import locale
 import os
 import re
 import shutil
@@ -36,14 +37,24 @@ def say(lang: str, key: str, **values: object) -> str:
     return re.sub(r"\{(\w+)\}", lambda m: str(values.get(m[1], m[0])), table.get(key, key))
 
 
+def system_lang() -> str:
+    """zh or en, as the system has it: for help and errors that belong to no question."""
+    names = (os.environ.get(name) for name in ("LC_ALL", "LC_MESSAGES", "LANG"))
+    name = next(filter(None, names), None) or locale.getlocale()[0] or ""
+    return "zh" if name.lower().startswith(("zh", "chinese")) else "en"
+
+
 def width(char: str) -> int:
     """Cells a character takes. Chinese quotes and dashes count as wide, box lines do not."""
     return 2 if unicodedata.east_asian_width(char) in "WFA" and char != "─" else 1
 
 
 class Terminal:
-    def __init__(self, out: TextIO | None = None, *, colour: bool | None = None, speed: float = 0) -> None:
+    def __init__(
+        self, out: TextIO | None = None, *, lang: str = "zh", colour: bool | None = None, speed: float = 0
+    ) -> None:
         self.out = out or sys.stdout
+        self.lang = lang  # until there is a session
         self.colour = self.out.isatty() and "NO_COLOR" not in os.environ if colour is None else colour
         self.pause = 1 / speed if speed else 0  # seconds per character; 0 prints at once
         self.columns = min(shutil.get_terminal_size((80, 24)).columns, 88) - 2
@@ -112,7 +123,7 @@ class Terminal:
             getattr(self, "_" + kind.replace(".", "_"), lambda _: None)(event)
 
     def words(self, key: str, **values: object) -> str:
-        return say(self.session.lang if self.session else "zh", key, **values)
+        return say(self.session.lang if self.session else self.lang, key, **values)
 
     def name(self, id: str | None) -> str:
         person = self.session.person(id) if self.session else None

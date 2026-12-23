@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import re
+import socket
+import time
 
 import pytest
 
@@ -183,6 +185,62 @@ def test_a_wrong_key_or_address_is_explained(monkeypatch, capsys):
     assert "不是 key" in capsys.readouterr().err
     assert cli.main(["要不要？", "--base-url", "http://localhost:80a/v1"]) == 2
     assert "地址" in capsys.readouterr().err
+
+
+@pytest.fixture
+def speaks(monkeypatch):
+    """Sets the language of the system."""
+
+    def to(name: str) -> None:
+        for one in ("LC_ALL", "LC_MESSAGES"):
+            monkeypatch.delenv(one, raising=False)
+        monkeypatch.setenv("LANG", name)
+
+    return to
+
+
+def test_the_question_decides_the_language_of_an_error_and_the_system_that_of_the_help(
+    speaks, monkeypatch, capsys
+):
+    monkeypatch.setattr(cli.Settings, "read", classmethod(lambda cls: cls()))
+    han = re.compile("[\u4e00-\u9fff]")
+    speaks("zh_CN.UTF-8")
+    assert cli.main(["Should our building pay for a lift?"]) == 2
+    error = capsys.readouterr().err
+    assert "OPENAI_API_KEY" in error and not han.search(error)
+    speaks("en_US.UTF-8")
+    assert cli.main(["要不要？"]) == 2
+    assert "还没有接上模型" in capsys.readouterr().err
+
+    for command in ([], ["serve"], ["replay"], ["resume"], ["check"]):
+        for name, chinese in (("en_US.UTF-8", False), ("zh_CN.UTF-8", True)):
+            speaks(name)
+            with pytest.raises(SystemExit):
+                cli.main([*command, "--help"])
+            assert bool(han.search(capsys.readouterr().out)) == chinese
+    speaks("de_DE.UTF-8")
+    assert cli.main(["replay", "nowhere.json"]) == 2
+    assert not han.search(capsys.readouterr().err)
+
+
+def test_an_english_question_that_fails_at_once_fails_in_english(monkeypatch, capsys, tmp_path):
+    async def connect(_settings):
+        return client(Fake(lambda *_: refuse(401)))
+
+    monkeypatch.setattr(cli, "connect", connect)
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["Should our building pay for a lift?"]) == 1
+    assert "does not accept this key" in capsys.readouterr().out
+
+
+def test_a_port_that_is_taken_opens_nobody_elses_page(monkeypatch, capsys):
+    opened = []
+    monkeypatch.setattr(cli.webbrowser, "open", opened.append)
+    with socket.create_server(("127.0.0.1", 0)) as other:
+        port = other.getsockname()[1]
+        assert cli.main(["serve", "--port", str(port)]) == 2
+        time.sleep(1.2)
+    assert not opened and f"--port {port + 1}" in capsys.readouterr().err
 
 
 def test_it_will_not_open_to_the_network_by_accident(monkeypatch, capsys):

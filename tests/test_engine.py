@@ -382,6 +382,16 @@ async def test_the_question_decides_the_language():
     assert not any("英文写的" in r["text"] for r in fake.requests)
 
 
+@pytest.mark.parametrize("topic", ["¿Debemos vender la casa de la abuela?", "Faut-il interdire les voitures dans la rue ?", "Sollen wir die Kneipe verkaufen?", "Стоит ли продавать дачу?"])  # fmt: skip
+async def test_other_languages_are_answered_in_themselves(topic):
+    fake = Fake()
+    session, _ = await perform(fake, topic=topic)
+    assert session.finished
+    assert all(
+        "用提问的人写这个问题用的那种语言" in r["text"] and "英文写的" not in r["text"] for r in fake.requests
+    )
+
+
 async def test_choosing_a_model():
     fake = Fake()
     options = {"transport": fake.transport, "sleep": no_sleep}

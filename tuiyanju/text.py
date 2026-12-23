@@ -11,12 +11,26 @@ WIDE = HAN + "\u3000-\u303f\uff01-\uff60“”‘’…—"
 
 
 def guess_lang(text: str) -> str:
-    """zh, ja, ko or en: enough to pick a typeface, a reading speed and a punctuation rule."""
+    """zh, ja, ko or en: enough to pick a typeface, a reading speed and a punctuation rule.
+
+    en stands for everything else as well; `is_english` knows more.
+    """
     if re.search("[\u3040-\u30ff]", text):
         return "ja"
     if re.search("[\uac00-\ud7af]", text):
         return "ko"
     return "zh" if re.search(f"[{HAN}]", text) else "en"
+
+
+# Words that hardly a question in English does without, and hardly one in another language has.
+_ENGLISH = re.compile(
+    r"\b(?:the|and|should|would|could|our|your|you|what|how|why|who|which|with|this|that|does)\b", re.I
+)
+
+
+def is_english(text: str) -> bool:
+    """Whether a text is surely English. If in doubt, no."""
+    return bool(_ENGLISH.search(text))
 
 
 # ── punctuation ──────────────────────────────────────────────────────────────
