@@ -19,8 +19,9 @@ from __future__ import annotations
 import asyncio
 import json
 import mimetypes
-import re
+from collections import defaultdict
 from collections.abc import AsyncIterator, Callable
+from contextlib import nullcontext
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -117,23 +118,30 @@ def create_app(
     app = FastAPI(title="推演局", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, Run] = {}
     started: dict[str, str] = {}  # form key: session id
+    doors: defaultdict[str, asyncio.Lock] = defaultdict(
+        asyncio.Lock
+    )  # one start at a time for a form or session
     limiter = RateLimiter(settings.rate_per_minute)
     web = asset("web")
 
     @app.middleware("http")
     async def guard(request: Request, answer: Callable) -> Response:
         """Only this machine, only this page: stops DNS rebinding and requests from other sites."""
-        host = urlsplit(f"//{request.headers.get('host', '')}").hostname
+        origin = request.headers.get("origin")
+        try:
+            host = urlsplit(f"//{request.headers.get('host', '')}").hostname
+            home = urlsplit(origin or "").netloc
+        except ValueError:  # not even an address
+            host = home = None
         if host not in hosts:
             return JSONResponse({"code": "host"}, 403)
         if request.method not in ("GET", "HEAD"):
-            origin = request.headers.get("origin")
-            if origin and urlsplit(origin).netloc != request.headers.get("host"):
+            if origin and home != request.headers.get("host"):
                 return JSONResponse({"code": "origin"}, 403)
             if request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none"):
                 return JSONResponse({"code": "origin"}, 403)
             length = request.headers.get("content-length", "0")
-            unmeasured = "transfer-encoding" in request.headers or not length.isdigit()
+            unmeasured = "transfer-encoding" in request.headers or not length.isdecimal()
             if unmeasured or int(length) > MAX_BODY:
                 return JSONResponse({"code": "too_long"}, 413)
         response = await answer(request)
@@ -155,10 +163,9 @@ def create_app(
     @app.get("/api/sessions")
     async def sessions() -> list[dict]:
         found = {run.session.id: card(run.session, run.state) for run in runs.values()}
-        for path in sorted(folder.glob("*.json")) if folder and folder.is_dir() else []:
-            if path.stem not in found and "." not in path.stem and (session := read(path)):
-                state = "done" if session.finished else "broken"
-                found[path.stem] = card(session, state) | {"id": path.stem}
+        for id, path in files().items():
+            if id not in found and (session := read(path)):
+                found[id] = card(session, "done" if session.finished else "broken")
         return [found[id] for id in sorted(found, reverse=True)]
 
     async def begin(session: Session, model: str, log: list[dict], request: Request) -> None:
@@ -174,9 +181,10 @@ def create_app(
         for old in [id for id, run in runs.items() if run.state != "running"][:-KEPT_RUNS]:
             del runs[old]
 
-    def saved(id: str) -> Path | None:
-        path = folder / f"{id}.json" if folder and re.fullmatch(r"[\w-]+", id) else None
-        return path if path and path.is_file() else None
+    def files() -> dict[str, Path]:
+        """The sessions in the folder, by the names of their files. Nothing else can be opened."""
+        found = folder.glob("*.json") if folder and folder.is_dir() else []
+        return {path.stem: path for path in found if not path.stem.endswith(".calls")}
 
     @app.post("/api/sessions", status_code=202)
     async def start(request: Request) -> dict:
@@ -186,23 +194,21 @@ def create_app(
             raise HTTPException(422, {"code": "question"}) from None
         if not question.topic.strip():
             raise HTTPException(422, {"code": "question"})
-        if question.key not in started:
-            session = new_session(question.topic, question.context, question.size)
-            if question.key:
-                started[question.key] = session.id
-            try:
+        async with doors[f"form {question.key}"] if question.key else nullcontext():
+            id = started.get(question.key)
+            if not id:
+                session = new_session(question.topic, question.context, question.size)
                 await begin(session, question.model, [], request)
-            except HTTPException:
-                started.pop(question.key, None)
-                raise
-            return {"id": session.id, "calls": SIZES[question.size].calls}
-        return {"id": started[question.key], "calls": SIZES[question.size].calls}
+                id = session.id
+            if question.key:
+                started[question.key] = id
+        return {"id": id, "calls": SIZES[question.size].calls}
 
     @app.get("/api/sessions/{id}")
     async def document(id: str) -> dict:
         if id in runs:
             return runs[id].session.model_dump()
-        if (path := saved(id)) and (session := read(path)):
+        if (path := files().get(id)) and (session := read(path)):
             return session.model_dump()
         raise HTTPException(404, {"code": "gone"})
 
@@ -210,7 +216,7 @@ def create_app(
     async def calls(id: str) -> list[dict]:
         if id in runs:
             return runs[id].llm.log
-        if path := saved(id):
+        if path := files().get(id):
             return load_log(path)
         raise HTTPException(404, {"code": "gone"})
 
@@ -219,7 +225,7 @@ def create_app(
         if id not in runs:
             raise HTTPException(404, {"code": "gone"})
         seen = request.headers.get("last-event-id", "")
-        after = int(seen) if seen.isdigit() else -1
+        after = int(seen) if seen.isdecimal() else -1
         if runs[id].state != "running" and after >= len(runs[id].events) - 1:
             return Response(status_code=204)  # tells the browser to stop reconnecting
         quiet = {"Cache-Control": "no-store", "X-Accel-Buffering": "no"}
@@ -234,13 +240,16 @@ def create_app(
 
     @app.post("/api/sessions/{id}/resume", status_code=202)
     async def resume(id: str, request: Request) -> dict:
-        path = saved(id)
-        session = runs[id].session if id in runs else read(path) if path else None
-        if not session:
+        path = files().get(id)
+        if id not in runs and not path:
             raise HTTPException(404, {"code": "gone"})
-        if (id not in runs or runs[id].state != "running") and not session.finished:
-            log = runs[id].llm.log if id in runs else load_log(path)
-            await begin(session, "", log, request)
+        async with doors[id]:
+            session = runs[id].session if id in runs else read(path)
+            if not session:
+                raise HTTPException(404, {"code": "gone"})
+            if (id not in runs or runs[id].state != "running") and not session.finished:
+                log = runs[id].llm.log if id in runs else load_log(path)
+                await begin(session, "", log, request)
         return {"id": id}
 
     @app.exception_handler(HTTPException)
@@ -263,7 +272,8 @@ def card(session: Session, state: str) -> dict:
 
 
 def read(path: Path) -> Session | None:
+    """A session from its file. Files get renamed: here it goes by the name the file has now."""
     try:
-        return Session.load(path)
+        return Session.load(path).model_copy(update={"id": path.stem})
     except (OSError, ValueError):
         return None

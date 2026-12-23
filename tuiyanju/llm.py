@@ -28,14 +28,11 @@ CUT = object()  # the endpoint stopped at its own length limit: the answer has n
 async def connect(settings: Settings, **options: object) -> LLM:
     """A client that is ready to talk. Without a chosen model it takes the only one on offer."""
     settings.check()
-    llm = LLM(
-        settings.base_url,
-        settings.model,
-        settings.api_key,
-        timeout=settings.timeout,
-        concurrency=settings.concurrency,
-        **options,
-    )
+    options |= {"timeout": settings.timeout, "concurrency": settings.concurrency}
+    try:
+        llm = LLM(settings.base_url, settings.model, settings.api_key, **options)
+    except httpx.InvalidURL as error:
+        raise SetupError("bad_url") from error
     if not llm.model:
         try:
             offered = await llm.models()

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import shutil
 from contextlib import asynccontextmanager
+from urllib.parse import quote
 
 import httpx
 import pytest
@@ -150,6 +152,77 @@ async def test_the_same_form_sent_twice_starts_one_session(tmp_path):
         assert len(fake.of("cast")) == 1
 
 
+def slow_app(fake: Fake, tmp_path):
+    """Finding out which model there is takes a moment, as it does with a real endpoint."""
+
+    async def connector(_settings):
+        await asyncio.sleep(0.02)
+        return client(fake)
+
+    return create_app(SETTINGS, folder=tmp_path / "sessions", connector=connector)
+
+
+async def test_whoever_asks_twice_pays_once(tmp_path):
+    fake = Fake(lambda kind, who, n: refuse(401) if (kind, n) == ("report", 1) else None)
+    async with visitor(slow_app(fake, tmp_path)) as http:
+
+        async def send() -> tuple[str, int]:
+            id = (await http.post("/api/sessions", json=QUESTION | {"key": "k"})).json()["id"]
+            return id, (await http.get(f"/api/sessions/{id}")).status_code
+
+        ((id, found),) = set(await asyncio.gather(send(), send(), send()))
+        await http.get(f"/api/sessions/{id}/events")
+        assert found == 200 and len(fake.of("cast")) == 1
+        assert len(fake.of("report")) == 1
+
+        pressed = await asyncio.gather(*(http.post(f"/api/sessions/{id}/resume") for _ in "abc"))
+        assert [one.status_code for one in pressed] == [202] * 3
+        await http.get(f"/api/sessions/{id}/events")
+        assert (await http.get(f"/api/sessions/{id}")).json()["finished"]
+        assert len(fake.of("report")) == 2
+
+
+@pytest.mark.parametrize("name", ["house", "my run", "爸妈的房子", "50%"])
+async def test_a_file_goes_by_its_own_name(tmp_path, name):
+    fake = Fake(lambda kind, who, n: refuse(401) if (kind, n) == ("report", 1) else None)
+    async with visitor(app_with(fake, tmp_path)) as http:
+        id = (await http.post("/api/sessions", json=QUESTION)).json()["id"]
+        await http.get(f"/api/sessions/{id}/events")
+    for end in (".json", ".calls.json"):
+        (tmp_path / "sessions" / f"{id}{end}").rename(tmp_path / "sessions" / f"{name}{end}")
+
+    async with visitor(app_with(fake, tmp_path)) as http:
+        at = f"/api/sessions/{quote(name)}"
+        assert [one["id"] for one in (await http.get("/api/sessions")).json()] == [name]
+        assert (await http.get(at)).json()["id"] == name
+        assert (await http.post(f"{at}/resume")).json() == {"id": name}
+        assert parse((await http.get(f"{at}/events")).text)[-1][1]["type"] == "finished"
+        assert (await http.post(f"{at}/resume")).status_code == 202
+        assert [(one["id"], one["state"]) for one in (await http.get("/api/sessions")).json()] == [
+            (name, "done")
+        ]
+    assert len(fake.of("report")) == 2
+    assert {path.name for path in (tmp_path / "sessions").iterdir()} == {f"{name}.json", f"{name}.calls.json"}
+
+
+async def test_only_what_lies_in_the_folder_can_be_opened(tmp_path):
+    async with visitor(app_with(Fake(), tmp_path)) as http:
+        await http.get(
+            f"/api/sessions/{(await http.post('/api/sessions', json=QUESTION)).json()['id']}/events"
+        )
+        shutil.copy(next((tmp_path / "sessions").glob("*[0-9a-f].json")), tmp_path / "secret.json")
+        for id in (
+            "../secret",
+            "..%5Csecret",
+            "%2E%2E%2Fsecret",
+            str(tmp_path / "secret"),
+            "a.calls",
+            "%00",
+            "nobody",
+        ):
+            assert (await http.get(f"/api/sessions/{id}")).status_code == 404, id
+
+
 async def test_stop_means_stop(tmp_path):
     class Never(httpx.AsyncBaseTransport):
         async def handle_async_request(self, request):
@@ -178,7 +251,9 @@ async def test_the_key_is_in_no_response(tmp_path):
         assert "denied" in bodies[2]
 
 
-@pytest.mark.parametrize("host", ["evil.example", "127.0.0.1.evil.example", "192.168.1.5:8000", ""])
+@pytest.mark.parametrize(
+    "host", ["evil.example", "127.0.0.1.evil.example", "192.168.1.5:8000", "", "[::1", "[x]", "a:b"]
+)
 async def test_other_host_names_are_turned_away(tmp_path, host):
     async with visitor(app_with(Fake(), tmp_path)) as http:
         for method, path in (("GET", "/"), ("GET", "/api/sessions"), ("POST", "/api/sessions")):

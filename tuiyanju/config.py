@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -16,7 +17,15 @@ PACKAGE = Path(__file__).resolve().parent
 OPENAI = "https://api.openai.com/v1"
 LOOPBACK = frozenset({"127.0.0.1", "localhost", "::1"})
 # Values people leave in .env after copying .env.example.
-PLACEHOLDERS = {"sk-your-relay-key", "your-api-key", "your_api_key_here", "sk-xxx", "changeme"}
+PLACEHOLDERS = {
+    "sk-your-relay-key",
+    "your-api-key",
+    "your_api_key_here",
+    "your-key",
+    "sk-xxx",
+    "sk-...",
+    "changeme",
+}
 
 
 def asset(name: str) -> Path:
@@ -72,20 +81,28 @@ class Settings:
     @property
     def endpoint(self) -> str:
         """Host only: safe to show, and it cannot carry a key."""
-        parts = urlsplit(self.base_url)
-        return parts.hostname + (f":{parts.port}" if parts.port else "") if parts.hostname else ""
+        return urlsplit(self.base_url).netloc.rpartition("@")[2]
 
     def check(self) -> None:
         """A key may be missing only when a different endpoint was chosen, such as a local Ollama."""
         if not self.api_key and self.base_url == OPENAI:
             raise SetupError("no_key")
+        if not re.fullmatch("[!-~]*", self.api_key):  # a placeholder in Chinese, two lines in one, …
+            raise SetupError("bad_key")
 
 
 def full_url(url: str) -> str:
-    """A bare host gets /v1, which is what nearly every endpoint expects."""
-    url = url.strip().rstrip("/")
+    """A bare host gets /v1, which is what nearly every endpoint expects. What is no address is refused."""
+    url = url.strip()
     if not url:
         return OPENAI
     if "://" not in url:
         url = "http://" + url
-    return url if urlsplit(url).path.strip("/") else url + "/v1"
+    try:
+        parts = urlsplit(url)
+        usable = parts.scheme in ("http", "https") and parts.hostname and parts.port != 0
+    except ValueError:  # no port, no closed bracket
+        usable = False
+    if not usable:
+        raise SetupError("bad_url")
+    return url.rstrip("/") + ("" if parts.path.strip("/") else "/v1")

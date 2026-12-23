@@ -404,6 +404,23 @@ def test_old_setting_names_still_work():
     assert Settings.read({"OPENAI_API_KEY": "sk-your-relay-key"}).api_key == ""
 
 
+@pytest.mark.parametrize("key", ["你的key", "sk-abc 123", "sk-abc—"])
+async def test_what_is_no_key_is_never_sent(key):
+    settings = Settings.read(
+        {"OPENAI_API_KEY": key, "OPENAI_BASE_URL": "https://relay.example", "MODEL": "m"}
+    )
+    with pytest.raises(SetupError, match="bad_key"):
+        await connect(settings)
+
+
+@pytest.mark.parametrize("url", ["http://localhost:80a/v1", "localhost:99999", "http://[::1", "ftp://relay.example", "http://"])  # fmt: skip
+def test_what_is_no_address_is_said_to_be_none(url):
+    with pytest.raises(SetupError, match="bad_url"):
+        Settings.read({"OPENAI_BASE_URL": url})
+    with pytest.raises(SetupError, match="bad_url"):
+        Settings().using(base_url=url)
+
+
 async def test_too_many_people_are_cut_and_cast_is_checked():
     fake = Fake(lambda kind, who, n: stream(json.dumps(cast_answer(6))) if kind == "cast" else None)
     session, _ = await perform(fake, size="short")

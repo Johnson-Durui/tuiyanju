@@ -177,6 +177,14 @@ def test_a_missing_key_is_explained(monkeypatch, capsys):
     assert "OPENAI_API_KEY" in capsys.readouterr().err
 
 
+def test_a_wrong_key_or_address_is_explained(monkeypatch, capsys):
+    monkeypatch.setenv("OPENAI_API_KEY", "你的key")
+    assert cli.main(["要不要？"]) == 2
+    assert "不是 key" in capsys.readouterr().err
+    assert cli.main(["要不要？", "--base-url", "http://localhost:80a/v1"]) == 2
+    assert "地址" in capsys.readouterr().err
+
+
 def test_it_will_not_open_to_the_network_by_accident(monkeypatch, capsys):
     monkeypatch.setattr(cli.Settings, "read", classmethod(lambda cls: cls()))
     assert cli.main(["serve", "--host", "0.0.0.0", "--no-open"]) == 2
