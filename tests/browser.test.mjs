@@ -65,6 +65,8 @@ for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 
         await shows('tuiyanju.times.rooms[0].end + 0.1', session.people[0].name, session.people[0].room.text);
         await shows('tuiyanju.times.doors + 1.9');
         await shows('tuiyanju.times.turns.at(-1).end', ...session.turns.map((turn) => turn.text));
+        const loose = await page.run(() => [...document.querySelectorAll('.script h3')].filter((line) => line.offsetHeight > 1.5 * parseFloat(getComputedStyle(line).lineHeight)).map((line) => line.innerText));
+        if (!size.phone) assert.deepEqual(loose, [], `${session.id}: who answers whom stands on one line, with no empty line under it`);
         await shows('tuiyanju.times.slips[0].end - 0.05', person.exit.unsaid);
         const [rows, broken] = await page.run(() => {
           const names = [...document.querySelectorAll('.marks .of')];

@@ -156,10 +156,11 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 
 /* ── at the table ─────────────────────────────────────────────────────────── */
 
-.script li { padding: 0 0 2.1rem; }
+.script li { position: relative; padding: 0 0 2.1rem; }
 .script h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; font: 600 1.0625rem/1.7 var(--serif); }
 .script .to { display: inline-flex; align-items: baseline; gap: 0.5rem; font-weight: 400; color: var(--soft); }
-.script h3 .quiet { margin-left: auto; padding: 0; opacity: 0; font-family: var(--sans); font-weight: 400; }
+/* In the gap under the speech: next to a long name it would take a line of its own, and an empty one while it is hidden. */
+.script h3 .quiet { position: absolute; right: 0; bottom: 0.75rem; padding: 0; opacity: 0; font-family: var(--sans); font-weight: 400; }
 .script li:hover .quiet, .script .quiet:focus-visible { opacity: 1; }
 .move { display: inline-flex; align-items: center; gap: 0.35rem; font: 600 0.9375rem/1 var(--sans); }
 .move svg { width: 1.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
@@ -225,7 +226,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 
 .spread { position: relative; max-width: 88rem; margin: 0 auto; padding: 5rem 3rem 9rem; border-top: 1px solid var(--rule); color: var(--ink); }
 .spread > header { max-width: 46rem; margin-bottom: 1.8rem; }
-.spread h2 { font: var(--large) 1.875rem/1.5 var(--serif); }
+.spread h2 { text-wrap: balance; font: var(--large) 1.875rem/1.5 var(--serif); }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
 .columns header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
 .columns h3 { font: 600 1.0625rem/1.6 var(--serif); }
@@ -315,7 +316,10 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
   .room header h2 { font-size: 1.75rem; }
   .speech { font-size: 1.25rem; }
   .slip-paper { padding: 1.3rem 1.3rem 1rem; }
-  .script h3 .quiet { opacity: 1; }
+  .script li { padding-bottom: 2.9rem; }
+  .script h3 .quiet { bottom: 1.45rem; opacity: 1; }
+  :lang(zh) .script li { padding-bottom: 2.1rem; }
+  :lang(zh) .script h3 .quiet { position: static; margin-left: auto; }
   .spread { padding: 3rem 1.25rem 8rem; }
   .columns { grid-template-columns: 1fr; gap: 2.5rem; }
   .calls { columns: 1; }
