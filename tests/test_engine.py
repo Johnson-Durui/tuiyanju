@@ -183,6 +183,7 @@ async def test_when_the_model_goes_away_the_session_waits(act):
     session, events = await perform(fake)
     assert events[-1]["type"] == "error" and events[-1]["code"] == "unreachable"
     assert not session.finished and not fake.of("report")
+    assert [e["type"] for e in events].count("turn.lost") == (act == "answer")  # nobody else is tried
     before = session.model_dump()
 
     rest = Fake()
