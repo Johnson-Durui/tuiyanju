@@ -2,6 +2,7 @@
 //
 //   node tools/pictures.mjs                 everything, into docs/media/ and web/
 //   node tools/pictures.mjs hero film       only some of it (hero, film, strip, card)
+//   node tools/pictures.mjs film en         in one language
 //
 // Needs an installed Chrome, Chromium or Edge, and ffmpeg with libwebp for the film ($FFMPEG).
 
@@ -23,7 +24,8 @@ const NIGHT = { when: 'tuiyanju.times.doors + 1.86', ink: '#f3e8d6' }; // the do
 const DAY = { when: `tuiyanju.times.slips.find((slip) => slip.by === '${WHO}').end - 0.1`, ink: '#221d18' }; // slips lie under the doors
 const say = (file) => console.log(file.replace('../', ''), `${Math.round(fs.statSync(here(file)).size / 1024)} KB`);
 
-const wanted = process.argv.slice(2);
+const langs = process.argv.slice(2).filter((word) => word in LANGS);
+const wanted = process.argv.slice(2).filter((word) => !langs.includes(word));
 const wants = (what) => !wanted.length || wanted.includes(what);
 
 /** Load the session in the page and wait until it stands. */
@@ -190,7 +192,7 @@ fs.mkdirSync(here('../docs/media'), { recursive: true });
 const site = await serve(here('../web'));
 const browser = await launch();
 try {
-  for (const lang of Object.keys(LANGS)) {
+  for (const lang of langs.length ? langs : Object.keys(LANGS)) {
     const size = { width: 1200, height: 580, house: 540, big: lang === 'zh' ? 96 : 84, line: lang === 'zh' ? 42 : 34 };
     if (wants('hero')) {
       await poster(browser, site.url, { lang, file: `../docs/media/hero.${lang}.night.webp`, ...size, ...NIGHT, format: 'webp' });
