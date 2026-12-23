@@ -3,7 +3,7 @@
 import { ask } from './live.js';
 import { miniature } from './stage.js';
 import { copy } from './take.js';
-import { h, isSend, quoted } from './text.js';
+import { address, h, isSend, quoted } from './text.js';
 import { say } from './words.js';
 
 export const SIZES = { short: { people: 4, turns: 6, calls: 16 }, normal: { people: 5, turns: 9, calls: 21 }, long: { people: 6, turns: 14, calls: 28 } };
@@ -16,13 +16,13 @@ export function createStart(host, actions) {
     host.dataset.act = 'start';
     host.style.opacity = 1;
     const shelf = runs.map((run) => h('li', {},
-      h('a', { href: `#${run.id}`, onpointerenter: () => actions.preview(run.id), onfocus: () => actions.preview(run.id) },
+      h('a', { href: address(run.id), onpointerenter: () => actions.preview(run.id), onfocus: () => actions.preview(run.id) },
         miniature(run.people, run.room - 1),
         h('span', { class: 'topic', lang: run.lang }, run.topic),
         h('q', { lang: run.lang }, run.words),
         h('span', { class: 'by' }, say('start.by', { name: run.by })))));
     const earlier = here.length > 0 && h('section', { class: 'here' }, h('h2', {}, say('start.here')),
-      h('ul', {}, here.map((run) => h('li', {}, h('a', { href: `#${run.id}` }, h('span', { 'data-any': true, lang: run.lang }, run.topic), h('small', {}, say(`state.${run.state}`)))))));
+      h('ul', {}, here.map((run) => h('li', {}, h('a', { href: address(run.id) }, h('span', { 'data-any': true, lang: run.lang }, run.topic), h('small', {}, say(`state.${run.state}`)))))));
 
     host.replaceChildren(h('section', { class: 'start' },
       h('h1', {}, say('line').split('\n').map((part) => h('span', {}, part))),

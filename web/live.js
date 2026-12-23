@@ -70,7 +70,7 @@ export function watch(id, doc, news) {
   const live = { doc, heard: known(doc), state: 'running', trouble: null, lost: false };
   let source;
   const listen = () => {
-    source = new EventSource(`api/sessions/${id}/events`);
+    source = new EventSource(`api/sessions/${encodeURIComponent(id)}/events`);
     source.onmessage = ({ data }) => { live.lost = false; news(JSON.parse(data)); };
     source.onerror = () => {
       // The browser tries again by itself and says which event it saw last.

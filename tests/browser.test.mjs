@@ -138,6 +138,42 @@ test('a question of one\'s own opens its own session, wherever the pointer rests
   }
 });
 
+test('a damaged link leads to the start, and says so', options, async () => {
+  for (const address of ['#%E0%A4%A', '#pub/%E4']) {
+    await visit(address, {}, async (page) => {
+      await start(page, 0);
+      assert.ok(await page.run(() => document.querySelector('.start .trouble')?.innerText), address);
+      assert.deepEqual(await page.run(() => [document.documentElement.dataset.mode, location.hash]), ['start', '']);
+    });
+  }
+});
+
+test('a session file may have any name', options, async () => {
+  const name = 'my run 50% #2';
+  const mine = { ...first, id: name, topic: '小区要不要装电梯？' };
+  const say = (value) => JSON.stringify(value);
+  const local = await serve(here('../web'), {
+    '/config.js': 'export const server = true;', '/api/status': say({ ready: true, model: 'fake', models: [] }),
+    '/api/sessions': say([{ id: name, topic: mine.topic, lang: 'zh', state: 'running' }]),
+    [`/api/sessions/${name}`]: say(mine), [`/api/sessions/${name}/calls`]: '[]',
+    [`/api/sessions/${name}/events`]: `data: ${say({ type: 'finished', session: mine })}\n\n`,
+  });
+  const page = await browser.open({ width: 1440, height: 900 });
+  try {
+    await page.goto(local.url);
+    await page.until(() => document.querySelector('.here a'));
+    await page.click('.here a');
+    await ready(page);
+    await settled(page);
+    assert.equal(await page.run(() => tuiyanju.session.topic), mine.topic);
+    assert.equal(decodeURIComponent((await open(page))[1]), name);
+    assert.deepEqual(page.trouble, []);
+  } finally {
+    await page.close();
+    local.close();
+  }
+});
+
 test('what somebody opened stays open, even if something else arrives late', options, () => visit('', {}, async (page) => {
   const [mine, passed, slow, last] = shelf.map((run) => run.id);
   await start(page, 0);

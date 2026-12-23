@@ -12,7 +12,7 @@ import { createSpread } from './spread.js';
 import { createStage } from './stage.js';
 import { SIZES, createStart } from './start.js';
 import { copy, download, markdown, sheet } from './take.js';
-import { h } from './text.js';
+import { address, h } from './text.js';
 import { lang, languages, say, speak } from './words.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -157,12 +157,15 @@ function readFile(file) {
 
 // ── the address: #delivery, #delivery/table/5, #delivery/leave/p3 ─────────────
 
-function link(act, item) {
-  return `#${now.id}/${act}${item ? `/${item}` : ''}`;
+function link(act, item) { return address(now.id, act, item); }
+
+/** What the address asks for. A link that was damaged on its way asks for nothing we know. */
+function wanted() {
+  try { return location.hash.slice(1).split('/').map(decodeURIComponent); } catch { return [null]; }
 }
 
-function go(address) {
-  history.pushState(null, '', address ? `#${address}` : location.pathname + location.search);
+function go(id) {
+  history.pushState(null, '', id ? address(id) : location.pathname + location.search);
   return route();
 }
 
@@ -170,9 +173,9 @@ let asked = 0; // a session takes a moment to load: the last click counts
 
 async function route() {
   const turn = ++asked;
-  const [id, act, item] = decodeURIComponent(location.hash.slice(1)).split('/');
-  if (!id) return showStart();
-  const entry = await prepare(id);
+  const [id, act, item] = wanted();
+  if (id === '') return showStart();
+  const entry = id && await prepare(id);
   if (turn !== asked) return;
   if (!entry) { trouble = 'error.gone'; return go(''); }
   trouble = '';
@@ -209,10 +212,10 @@ function show(entry) {
 let shown = '';
 function remember(scene) {
   const item = scene.act === 'table' ? scene.now || '' : scene.act === 'leave' ? now.view.person ?? scene.slip ?? '' : now.view.person ?? '';
-  const address = scene.act === 'rooms' && !item ? `#${now.id}` : link(scene.act, item);
-  if (address === shown) return;
-  shown = address;
-  if (location.hash !== address) history.replaceState(null, '', address);
+  const here = scene.act === 'rooms' && !item ? address(now.id) : link(scene.act, item);
+  if (here === shown) return;
+  shown = here;
+  if (location.hash !== here) history.replaceState(null, '', here);
 }
 
 // ── the clock ────────────────────────────────────────────────────────────────

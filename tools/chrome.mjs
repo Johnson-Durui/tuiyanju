@@ -25,7 +25,8 @@ export async function serve(folder, answers = {}) {
   const server = http.createServer((request, response) => {
     const name = decodeURIComponent(new URL(request.url, 'http://x').pathname);
     const file = path.join(root, name.endsWith('/') ? `${name}index.html` : name);
-    if (answers[name]) { response.writeHead(200, { 'content-type': TYPES[path.extname(name)] ?? TYPES['.json'] }).end(answers[name]); return; }
+    const type = name.endsWith('/events') ? 'text/event-stream' : TYPES[path.extname(name)] ?? TYPES['.json'];
+    if (answers[name]) { response.writeHead(200, { 'content-type': type }).end(answers[name]); return; }
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) { response.writeHead(404).end(); return; }
     response.writeHead(200, { 'content-type': `${TYPES[path.extname(file)] ?? 'application/octet-stream'}; charset=utf-8` }).end(fs.readFileSync(file));
   });

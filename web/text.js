@@ -4,6 +4,9 @@
 const SAME = { '“': '"', '”': '"', '„': '"', '「': '"', '」': '"', '『': '"', '』': '"', '‘': "'", '’': "'", '。': '.', '–': '-', '—': '-' };
 const EDGE = /^[\s"',.!?:;\-()…]+|[\s"',.!?:;\-()…]+$/g;
 
+/** #delivery/table/5. The name of a session is the name of a file, which may hold anything. */
+export const address = (...parts) => `#${parts.filter(Boolean).map(encodeURIComponent).join('/')}`;
+
 /** The text without spaces, width or quote style, and where each kept character came from. */
 export function fold(text) {
   let kept = '';
