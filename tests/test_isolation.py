@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import shutil
+
 import pytest
+
+from tuiyanju import prompts
 
 from .fake import NAMES, PRIVATE, Fake, alone, perform
 
@@ -88,3 +92,11 @@ async def test_a_question_cannot_open_a_door():
     await perform(fake, topic="要不要 {knows} {transcript} {roster}？")
     for request in fake.of("room"):
         assert "要不要 {knows} {transcript} {roster}？" in request["text"]
+
+
+def test_a_changed_prompt_counts_from_the_next_request(tmp_path, monkeypatch):
+    shutil.copytree(prompts.asset("prompts"), tmp_path / "prompts")
+    monkeypatch.setattr(prompts, "asset", lambda name: tmp_path / name)
+    assert "英文" in prompts.fill("language", language="英文")
+    (tmp_path / "prompts/language.md").write_text("只说{language}。", encoding="utf-8")
+    assert prompts.fill("language", language="英文") == "只说英文。"

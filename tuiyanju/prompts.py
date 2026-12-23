@@ -12,7 +12,6 @@ tests/test_isolation.py records real requests and checks exactly this.
 from __future__ import annotations
 
 import re
-from functools import cache
 
 from .config import asset
 from .session import Person, Session
@@ -21,7 +20,6 @@ from .text import is_english
 LANGUAGES = {"en": "英文", "ja": "日文", "ko": "韩文"}
 
 
-@cache
 def template(name: str) -> str:
     return (asset("prompts") / f"{name}.md").read_text(encoding="utf-8").strip()
 

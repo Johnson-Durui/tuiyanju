@@ -67,7 +67,7 @@ def test_the_numbers_of_the_study_are_the_measured_ones(name):
     told = {arm: round(result["measures"]["told"][arm] * people / 100) for arm in ("apart", "together")}
     sentence = {
         CHINESE: f"五十件里 {told['apart']} 件，一次写完是 {told['together']} 件",
-        ENGLISH: f"{told['apart']} times out of 50, against {told['together']}",
+        ENGLISH: f"{told['apart']} of 50, against {told['together']}",
     }
     assert people == 50 and sentence[name] in text
     strange, length, cost = result["measures"]["strange"], result["measures"]["length_table"], result["cost"]
@@ -135,3 +135,8 @@ def test_both_languages_tell_the_same():
         }
 
     assert shape(read(CHINESE)) == shape(read(ENGLISH))
+
+
+def test_ci_uses_the_locked_tools():
+    locked = dict(re.findall(r'^name = "(.+)"\nversion = "(.+)"$', read("uv.lock"), re.M))
+    assert f"pytest=={locked['pytest']} ruff=={locked['ruff']}" in read(".github/workflows/ci.yml")

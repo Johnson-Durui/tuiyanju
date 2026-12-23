@@ -43,18 +43,32 @@ You need Python 3.10 or newer, and a model behind an OpenAI-compatible API, in t
 
 ```bash
 pip install git+https://github.com/Johnson-Durui/tuiyanju
-tuiyanju serve --base-url http://127.0.0.1:11434/v1 --model qwen3:14b
 ```
 
-These two lines use a local Ollama and need no key. For a model in the cloud, put a `.env` file in the current folder and run `tuiyanju serve`:
+**With a model in the cloud.** Put a `.env` file with these three lines in the current folder and run `tuiyanju serve`:
 
 ```bash
 OPENAI_BASE_URL=https://your-endpoint/v1
-OPENAI_API_KEY=your-key
+OPENAI_API_KEY=sk-...
 OPENAI_MODEL=model-name
 ```
 
-People answer in the language of your question. If you would rather stay in the terminal: `tuiyanju "Should our building pay for a lift?"`
+**With a local Ollama.** It needs no key, but raise its context to 16k first: [with less than 24 GB of video memory the default is 4k](https://docs.ollama.com/context-length), and the second half of a session does not fit into that. The Ollama app has a slider for it in the settings. On the command line, start it like this:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+```
+
+In PowerShell that is `$env:OLLAMA_CONTEXT_LENGTH=16384; ollama serve`. Then, in a second terminal:
+
+```bash
+ollama pull qwen3:14b
+tuiyanju serve --base-url http://127.0.0.1:11434/v1 --model qwen3:14b
+```
+
+The four recorded sessions and the ten topics of the comparison below were all run with Claude Opus 5.6. No local model has been tried yet; `qwen3:14b` is only an example.
+
+People answer in the language of your question, though only Chinese and English have been tried. If you would rather stay in the terminal: `tuiyanju "Should our building pay for a lift?"`
 
 A session with five people and nine lines at the table takes about 21 calls. If it breaks off, everything that was said is kept, and only what is missing is asked for again.
 
@@ -74,15 +88,15 @@ A session with five people and nine lines at the table takes about 21 calls. If 
 
 ![Five steps. Cast, 1 call: who gains, who loses. Alone, 5 calls: five rooms, doors shut. Together, 9 calls: one line, one call. After, 5 calls: home again, asked again. Report, 1 call: three records, side by side.](docs/media/acts.en.webp)
 
-The prompts are in [`prompts/`](prompts), one file for each step (in Chinese). Change one and the next session uses it.
+The prompts are in [`prompts/`](prompts), one file for each step (in Chinese). In a clone, change one and the next session uses it.
 
 ## Is it better than one call?
 
-One call per person is expensive. If one call writes everybody, the monologues and the conversation take 2 calls and less than 40 percent of the text. We first wrote down what would count against us, and then ran [ten topics](study/README.en.md) with Claude Opus 5.6:
+One call per person is expensive. If one call writes everybody, the monologues and the conversation take 2 calls and less than 40 percent of the text. We first wrote down what would count against us, and then ran [ten topics](study/README.en.md) with Claude Opus 5.6. Each person holds one fact nobody else knows.
 
-- Written in one go, nobody at the table said anything they could not know either.
+- When one call wrote everybody, nobody let slip anything they could not have known. Separate calls did no better.
 - As for sounding like different people, one call does as well.
-- Asked separately, the fact nobody else knew slipped out a little less often: 15 times out of 50, against 21. The lines at the table were also longer, and more concrete in the eyes of a blind judge.
+- With separate calls, fewer of those facts came out at the table: 15 of 50, against 21. The lines at the table were also longer, and more concrete in the eyes of a blind judge.
 
 So if a convincing scene is all you want, write it in one call. Tuiyanju still asks separately, because that can be checked: what each person has seen is there in the requests, word for word.
 
@@ -91,10 +105,9 @@ Only this one model was tried, on ten topics in Chinese, each run once. The data
 ## What it cannot do
 
 - The people are played by a model. Their ages, numbers and stories are made up. It can point to a side you had forgotten; it cannot replace asking real people, and it is no opinion poll.
-- How good it is depends on the model. The four sessions on the page were recorded with Claude Opus 5.6. Once the prompts were final, each was played once, and none was picked from several.
+- How good it is depends on the model. The four sessions on the page were recorded with Claude Opus 5.6. Once the prompts were final, each was played once, and none was picked from several. Other models have not been tried.
 - Quotes, and what “nobody said at the table”, are compared word for word. It does not notice the same thing said in other words.
 - A session takes a few minutes, and what it costs depends on your model.
-- With a local Ollama, raise the context to 16k or more first, for example `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`. With less than 24 GB of video memory the default is 4k, and the second half of a session does not fit into that.
 
 ## Development
 
