@@ -282,8 +282,8 @@ export function createColumn(host, actions) {
       return one ? h('span', { class: 'person', 'data-by': one.id }, piece) : piece;
     });
     // Quotes are looked up in the three records. Found ones lead there, the others say so.
-    const plain = (run) => run.split(/([“「『][^”」』]{6,}[”」』])/).flatMap((piece, i) => {
-      if (i % 2 === 0) return withNames(piece);
+    const plain = (run) => run.split(/([“「『][^”」』]+[”」』]|"[^"]+")/).flatMap((piece, i) => {
+      if (i % 2 === 0 || piece.length < 8) return withNames(piece);
       const where = locate(latest, piece.slice(1, -1));
       return where
         ? [h('a', { class: 'cite', href: actions.link(where.act, where.item), 'data-by': where.by, title: say(`cite.${where.act}`, { name: find(session, where.by).name }) }, piece)]
