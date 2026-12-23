@@ -382,7 +382,7 @@ async def test_the_question_decides_the_language():
     assert not any("英文写的" in r["text"] for r in fake.requests)
 
 
-@pytest.mark.parametrize("topic", ["¿Debemos vender la casa de la abuela?", "Faut-il interdire les voitures dans la rue ?", "Sollen wir die Kneipe verkaufen?", "Стоит ли продавать дачу?"])  # fmt: skip
+@pytest.mark.parametrize("topic", ["¿Debemos vender la casa de la abuela?", "Faut-il interdire les voitures dans la rue ?", "Sollen wir die Kneipe verkaufen?", "Стоит ли продавать дачу?", "Skal vi spise and til jul?"])  # fmt: skip
 async def test_other_languages_are_answered_in_themselves(topic):
     fake = Fake()
     session, _ = await perform(fake, topic=topic)

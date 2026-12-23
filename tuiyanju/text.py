@@ -24,7 +24,7 @@ def guess_lang(text: str) -> str:
 
 # Words that hardly a question in English does without, and hardly one in another language has.
 _ENGLISH = re.compile(
-    r"\b(?:the|and|should|would|could|our|your|you|what|how|why|who|which|with|this|that|does)\b", re.I
+    r"\b(?:the|should|would|could|our|your|you|what|how|why|who|which|with|this|that|does)\b", re.I
 )
 
 
