@@ -383,6 +383,14 @@ for (const [lang, runs] of Object.entries(recorded)) {
   }
 }
 
+test('the typeface that comes with the page holds every character it is asked for', () => {
+  const text = (path) => fs.readFileSync(new URL(path, root), 'utf8');
+  const cut = new Set(text('web/fonts/characters.txt'));
+  const said = fs.readdirSync(new URL('web/runs/', root)).filter((name) => /^[^.]+\.json$/.test(name)).map((name) => text(`web/runs/${name}`));
+  const missing = [...new Set([...Object.values(json('web/words.json').zh), ...said].join(''))].filter((sign) => sign.trim() && !cut.has(sign));
+  assert.deepEqual(missing, [], 'run tools/fonts.py again');
+});
+
 test('what the table heard and what it did not are told apart', () => {
   const session = read(json('web/runs/delivery.json'));
   const loud = atTheTable(session);

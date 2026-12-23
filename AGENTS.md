@@ -39,6 +39,6 @@ rooms, then at one table, then alone again. The page draws this as a floor plan.
 pip install -r requirements.txt pytest ruff
 pytest
 ruff check . && ruff format --check .
-node --test tests/*.test.mjs
+node --test "tests/*.test.mjs"   # one file of them opens an installed Chrome, Chromium or Edge
 python -m tuiyanju replay web/runs/delivery.json
 ```
