@@ -171,6 +171,23 @@ test('the leak check finds nothing in what the engine sent, and finds what is sl
   assert.deepEqual(slip(early, session.turns[early.n]?.text ?? ''), [], 'what is said out loud is nobody’s secret');
 });
 
+for (const [card, secret] of [
+  ['每天早上遛狗从南门的岗亭前面经过', '那份名单我锁在办公室的抽屉里，跟谁也没提。'],
+  ['Walks his dog past the pub every morning', 'The list is in my bureau. I never told the council.'],
+]) {
+  test(`what is on the card is no secret: ${card}`, () => {
+    const session = read(finished());
+    const [me, other] = session.people;
+    other.who = card;
+    other.room.text = `${card}. ${secret}`;
+    const told = (act, words) => [...new Set(leaks(session, { act, by: me.id, n: 9, messages: [{ role: 'user', content: `前文${words}后文` }] }).map((leak) => leak.of))];
+    assert.deepEqual(told('turn', card), []);
+    assert.deepEqual(told('exit', card), []);
+    assert.deepEqual(told('room', card), [other.id], 'with the doors shut it is one');
+    for (const act of ['room', 'turn', 'exit']) assert.deepEqual(told(act, secret), [other.id]);
+  });
+}
+
 // ── the timetable ────────────────────────────────────────────────────────────
 
 test('the timetable has every act after the one before it', () => {

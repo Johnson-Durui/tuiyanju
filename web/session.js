@@ -121,8 +121,8 @@ const SHORT = 6;
 
 /**
  * Private words of others inside a request that was made for `call.by`. The same rule as in
- * tuiyanju/check.py: before the doors open a name is already too much, later only what somebody
- * kept to themselves counts.
+ * tuiyanju/check.py: before the doors open a name is already too much; later everybody knows who
+ * sits there, and only what somebody kept to themselves counts.
  */
 export function leaks(session, call) {
   const me = person(session, call.by);
@@ -131,8 +131,9 @@ export function leaks(session, call) {
     [name, who, stake, fear, knows, blind, voice, why, room?.text, room?.line, exit?.unsaid, exit?.next].map((s) => s ?? '');
   const heard = session.turns.filter((turn) => call.act === 'exit' || (call.act === 'turn' && turn.n < call.n));
   const axes = session.axes.flatMap(({ left, right }) => [left, right]);
+  const cards = call.act === 'room' ? [] : session.people.flatMap(({ name, who }) => [name, who]);
   const sent = fold(call.messages.map((message) => message.content).join('\n'))[0];
-  const fair = fold([session.topic, session.context, ...axes, ...heard.map((turn) => turn.text), ...own(me)].join('\n'))[0];
+  const fair = fold([session.topic, session.context, ...axes, ...cards, ...heard.map((turn) => turn.text), ...own(me)].join('\n'))[0];
   const found = [];
   for (const other of session.people.filter((one) => one !== me)) {
     for (const hidden of call.act === 'room' ? own(other) : own(other).slice(2)) {

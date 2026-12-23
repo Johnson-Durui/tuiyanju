@@ -69,7 +69,8 @@ def leaks(session: Session, calls: list[dict]) -> list[dict]:
     """Private words of one person inside a request made for another.
 
     Before the doors open, a name or an occupation is already too much. At the table and afterwards
-    both are known; what someone thinks, fears or said alone still is not, unless they said it aloud.
+    both are known, also in the words somebody repeats when alone; what someone thinks, fears or said
+    alone still is not, unless they said it aloud.
     """
     found = []
     for call in calls:
@@ -79,7 +80,8 @@ def leaks(session: Session, calls: list[dict]) -> list[dict]:
         sent = fold("\n".join(m["content"] for m in call["messages"]))[0]
         heard = [turn.text for turn in session.turns if _heard(call, turn.n)]
         axes = [end for axis in session.axes for end in (axis.left, axis.right)]
-        fair = fold("\n".join([session.topic, session.context, *axes, *heard, *_own(me)]))[0]
+        cards = [part for p in session.people for part in (p.name, p.who)] if call["act"] != "room" else []
+        fair = fold("\n".join([session.topic, session.context, *axes, *cards, *heard, *_own(me)]))[0]
         for other in session.people:
             if other is me:
                 continue

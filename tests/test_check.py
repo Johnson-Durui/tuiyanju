@@ -84,6 +84,30 @@ async def test_before_the_doors_open_a_name_is_already_too_much():
     assert [(k["act"], k["of"]) for k in leaks(session, calls)] == [("room", "p2")]
 
 
+@pytest.mark.parametrize(
+    ("card", "secret"),
+    [
+        ("每天早上遛狗从南门的岗亭前面经过", "那份名单我锁在办公室的抽屉里，跟谁也没提。"),
+        ("Walks his dog past the pub every morning", "The list is in my bureau. I never told the council."),
+    ],
+)
+async def test_what_is_on_the_card_is_no_secret(card, secret):
+    """Everybody at the table knows who somebody is, also when that person repeats it alone."""
+    fake = Fake()
+    session, _ = await perform(fake)
+    session.people[1].who = card
+    session.people[1].room.text = f"{card}. {secret}"
+    [room, turn] = [
+        next(c for c in fake.log if c.get("by") == "p1" and c["act"] == act) for act in ("room", "turn")
+    ]
+    turn["messages"][-1]["content"] += f"\n- 沈国华，{card}"
+    assert leaks(session, fake.log) == []
+
+    turn["messages"][-1]["content"] += secret
+    room["messages"][-1]["content"] += card  # with the doors shut the card is a secret too
+    assert {(k["act"], k["of"]) for k in leaks(session, fake.log)} == {("room", "p2"), ("turn", "p2")}
+
+
 async def test_words_said_aloud_are_no_leak():
     fake = Fake()
     session, _ = await perform(fake)
