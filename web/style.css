@@ -211,7 +211,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .report .body h2:first-child { margin-top: 0; }
 .report .body p { font: 400 1.125rem/1.95 var(--serif); }
 .report .body p + p { margin-top: 0.8em; }
-.report .body .answer-line { text-wrap: balance; font: var(--large) clamp(1.5rem, 2.1vw, 1.875rem)/1.65 var(--serif); }
+.report .body .answer-line { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; font: var(--large) clamp(1.5rem, 2.1vw, 1.875rem)/1.65 var(--serif); }
 .report .item { display: grid; grid-template-columns: 1.6em 1fr; }
 .report .item b { color: var(--soft); font-weight: 400; }
 .person { cursor: default; border-bottom: 1px dotted #b7ab9b; }
