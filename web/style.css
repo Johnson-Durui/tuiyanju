@@ -293,7 +293,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .calls { columns: 2; column-gap: 2rem; margin-top: 0.8rem; }
 .calls li { break-inside: avoid; }
 .calls .quiet { text-align: left; }
-.calls small { margin-left: 0.6em; font-size: 0.8125rem; }
+.calls small { white-space: nowrap; margin-left: 0.6em; font-size: 0.8125rem; }
 
 /* ── a phone, a tablet upright ────────────────────────────────────────────── */
 

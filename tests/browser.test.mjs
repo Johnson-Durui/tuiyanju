@@ -91,6 +91,35 @@ test('a link leads to one line at the table, and the arrow keys go on from there
   assert.ok(squeeze(await line()).includes(squeeze(first.turns[4].text).slice(0, 20)));
 }));
 
+test('who saw what can be looked up, and a translation shows the requests of its original', options, async () => {
+  const { id } = shelves.en.find((run) => run.translated);
+  const [twin, calls] = [read(`en/${id}`), read(`${id}.calls`)];
+  await visit(`#${id}`, { lang: 'en-US' }, async (page) => {
+    await ready(page);
+    const press = (pattern) => page.until((text) => {
+      const button = [...document.querySelectorAll('.column button, .dock button')].findLast((one) => one.offsetParent && one.innerText.includes(text));
+      button?.click();
+      return Boolean(button);
+    }, pattern);
+    const dialog = () => page.run(() => [document.querySelector('dialog[open]')?.innerText, document.querySelectorAll('dialog[open] .verdict:not(.bad)').length]);
+
+    await page.run(() => tuiyanju.seek(tuiyanju.times.turns[3].end + 0.1));
+    await press('What they saw');
+    const [request, good] = await dialog();
+    assert.ok(request.includes(twin.people.find((one) => one.id === twin.turns[3].by).name), 'the heading is translated');
+    const sent = calls.find((call) => call.act === 'turn' && call.n === 4);
+    for (const message of sent.messages) assert.ok(squeeze(request).includes(squeeze(message.content)), 'the request is there word for word');
+    assert.equal(good, 1);
+
+    await page.key('Escape');
+    await press('Recorded');
+    const [about, clean] = await dialog();
+    assert.ok(about.includes(twin.topic) && about.includes('19 requests'));
+    assert.doesNotMatch(about, /[\u4e00-\u9fff]/);
+    assert.equal(clean, 1);
+  });
+});
+
 test('without motion the page stands still and goes on when it is asked to', options, () => visit(`#${first.id}`, { still: true }, async (page) => {
   await ready(page);
   const clock = () => page.run(() => tuiyanju.now);

@@ -130,7 +130,7 @@ async function loadCalls(entry) {
   stale = true;
 }
 
-const evidence = () => [now.original ?? now.session, now.calls ?? []];
+const evidence = () => [now.session, now.calls ?? [], now.original];
 
 async function resume() {
   const { ok, data } = await ask(`sessions/${encodeURIComponent(now.id)}/resume`, {});
