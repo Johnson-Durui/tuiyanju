@@ -222,6 +222,36 @@ async def test_a_broken_line_starts_over():
     assert not session.person("p1").absent
 
 
+async def test_a_report_in_a_code_fence_is_kept_whole():
+    text = "# 一句话\n在争谁来扛。\n\n## 动作\n先这样。\n\n```\n一张表\n```\n\n结尾。"
+    fake = Fake(lambda kind, who, n: stream(f"```markdown\n{text}\n```") if kind == "report" else None)
+    session, events = await perform(fake)
+    assert session.finished and session.report == text and events[-1]["type"] == "finished"
+    assert not await same_again(session, fake.log)
+
+
+async def test_a_session_without_a_report_is_not_finished():
+    fake = Fake(
+        lambda kind, who, n: stream("<think>写好了。</think>") if (kind, n) == ("report", 1) else None
+    )
+    session, events = await perform(fake)
+    assert not session.finished and events[-1] == {"type": "error", "code": "empty", "detail": "no report"}
+    session, events = await perform(fake, session=session)
+    assert session.finished and session.report and len(fake.of("report")) == 2
+
+
+@pytest.mark.parametrize("answer", [b"[]", b"oops", b'"yes"', b'{"choices": 3}', b'{"choices": [3]}', b'{"choices": [{"message": "x"}]}'])  # fmt: skip
+async def test_an_answer_of_the_wrong_shape_costs_one_room_and_not_the_session(answer):
+    def rule(kind, who, n):
+        head = {"content-type": "application/json"}
+        return (
+            httpx.Response(200, headers=head, content=answer) if (kind, who) == ("room", NAMES[1]) else None
+        )
+
+    session, _ = await perform(Fake(rule))
+    assert session.finished and [p.name for p in session.people if p.absent] == [NAMES[1]]
+
+
 async def test_malformed_json_gets_one_repair():
     broken = '{"surface": "他们说"不行"", "axes": ['
     fake = Fake(lambda kind, who, n: stream(broken) if (kind, n) == ("cast", 1) else None)

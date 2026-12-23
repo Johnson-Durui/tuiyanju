@@ -132,3 +132,30 @@ def test_a_latin_name_inside_another_word_is_not_a_name():
     cast = cast_answer(4)
     cast["people"][0]["name"], cast["people"][1]["knows"] = "Dan", "She teaches a dance class."
     assert read_cast(cast, 4, "en")["people"][1].knows == "She teaches a dance class."
+
+
+@pytest.mark.parametrize("wrong", [3, "x", {"left": "a"}, None, [3, "x"]])
+@pytest.mark.parametrize("field", ["axes", "people"])
+def test_a_cast_of_the_wrong_shape_is_sent_back(field, wrong):
+    with pytest.raises(ValueError, match=field):
+        read_cast(cast_answer(5) | {field: wrong}, 5, "zh")
+
+
+def english_cast(*names: str, **card: str) -> dict:
+    data = cast_answer(len(names))
+    for person, name in zip(data["people"], names, strict=True):
+        person["name"] = name
+    data["people"][1] |= card
+    return data
+
+
+def test_a_first_name_is_a_name_too():
+    names = ("Linda Marsh", "Geoff Pritchard", "Zhou Min", "Zhou Qian")
+    told = "Linda remortgaged the pub and told me. So did Ms Marsh's bank."
+    with pytest.raises(ValueError, match="Linda"):
+        read_cast(english_cast(*names, knows=told), 4, "en")
+    kept = read_cast(english_cast(*names, knows=told), 4, "en", last_try=True)["people"][1].knows
+    assert kept == "someone remortgaged the pub and told me. So did Ms someone's bank."
+    # What two of them share names nobody, and neither does a part of another word.
+    fine = "The Zhou family lives in Marshfield, next to the mines."
+    assert read_cast(english_cast(*names, knows=fine), 4, "en")["people"][1].knows == fine

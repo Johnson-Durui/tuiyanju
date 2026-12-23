@@ -17,7 +17,7 @@ import httpx
 from .config import LOOPBACK, Settings
 from .errors import LLMError, SetupError
 from .prompts import fill
-from .text import first_object
+from .text import first_object, objects
 
 T = TypeVar("T")
 
@@ -176,17 +176,14 @@ class LLM:
 
     async def _read(self, answer: httpx.Response) -> AsyncIterator:
         spoke, finish = False, None
-        if "json" in answer.headers.get("content-type", ""):  # it ignored stream: true
-            packets = [json.loads(await answer.aread())]
-        else:
-            packets = None
-        async for packet in _packets(answer) if packets is None else _each(packets):
+        whole = "json" in answer.headers.get("content-type", "")  # it ignored stream: true
+        async for packet in _whole(answer) if whole else _packets(answer):
             if packet.get("done"):
                 finish = finish or "stop"
             if packet.get("error"):
                 raise LLMError("server", self._hide(_message(packet["error"])), again=True)
-            for choice in packet.get("choices") or []:
-                piece = _content(choice.get("delta") or choice.get("message") or {})
+            for choice in objects(packet.get("choices")):
+                piece = _content(choice.get("delta") or choice.get("message"))
                 if piece:
                     spoke = True
                     yield piece
@@ -228,9 +225,15 @@ class LLM:
         return LLMError("cut", self._hide(str(error)), again=True)
 
 
-async def _each(items: list) -> AsyncIterator:
-    for item in items:
-        yield item
+async def _whole(answer: httpx.Response) -> AsyncIterator[dict]:
+    """The one packet of an answer that did not come as a stream."""
+    try:
+        packet = json.loads(await answer.aread())
+    except ValueError:
+        packet = None
+    if not isinstance(packet, dict):
+        raise LLMError("server", "the endpoint sent something that is not an answer", again=True)
+    yield packet
 
 
 async def _packets(answer: httpx.Response) -> AsyncIterator[dict]:
@@ -250,8 +253,8 @@ async def _packets(answer: httpx.Response) -> AsyncIterator[dict]:
             yield packet
 
 
-def _content(message: dict) -> str:
-    content = message.get("content")
+def _content(message: object) -> str:
+    content = message.get("content") if isinstance(message, dict) else None
     if isinstance(content, list):
         return "".join(part.get("text") or "" for part in content if isinstance(part, dict))
     return content if isinstance(content, str) else ""

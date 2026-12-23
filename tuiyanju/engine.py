@@ -239,17 +239,19 @@ async def report(session: Session, llm: LLM | None) -> Events:
         for event in told("report", session.report, {}):
             yield event
     else:
-        spoken = Spoken(session.lang)
+        spoken = Spoken(session.lang, tail=False)
         yield {"type": "report.start"}
         async for piece in need(llm).stream(prompts.report(session), act="report"):
             if piece is AGAIN:
-                spoken = Spoken(session.lang)
+                spoken = Spoken(session.lang, tail=False)
                 yield {"type": "report.start"}
             elif piece is CUT:
                 yield {"type": "warning", "code": "report_cut"}
             elif text := spoken.feed(piece):
                 yield {"type": "report.delta", "text": text}
         session.report, _ = spoken.close()
+        if not session.report:
+            raise LLMError("empty", "no report")
     yield {"type": "report.done", "report": session.report}
 
 

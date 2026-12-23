@@ -10,9 +10,10 @@ sentence back once and asks for a corrected answer.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from .session import QUORUM, Axis, Exit, Person, Room, Session, Stance, Turn
-from .text import find_quote, tidy
+from .text import find_quote, objects, tidy
 
 PERSON_FIELDS = ("name", "who", "stake", "fear", "knows", "blind", "voice")
 MOVES = {
@@ -79,9 +80,14 @@ def read_stance(data: object, axes: list[Axis]) -> Stance:
     return {axis.id: read_mark(given.get(axis.id)) for axis in axes}
 
 
-def names(text: str, name: str) -> bool:
-    """Whether a text calls someone by this name. Latin names must stand as whole words."""
-    return bool(re.search(rf"\b{re.escape(name)}\b", text)) if name.isascii() else name in text
+def parts(name: str) -> list[str]:
+    """First name and surname, where a space tells them apart: Linda, Marsh."""
+    return [part for part in name.split() if len(part) > 2] if " " in name else []
+
+
+def calling(name: str) -> re.Pattern:
+    """Finds a name in a text. Where words have spaces between them it must stand as a whole word."""
+    return re.compile(rf"\b{re.escape(name)}\b" if name[:1] < "\u2e80" else re.escape(name))
 
 
 def read_cast(data: dict, count: int, lang: str, *, last_try: bool = False) -> dict:
@@ -92,13 +98,13 @@ def read_cast(data: dict, count: int, lang: str, *, last_try: bool = False) -> d
     """
     axes = [
         Axis(id=f"a{i}", left=words(item.get("left"), lang), right=words(item.get("right"), lang))
-        for i, item in enumerate((x for x in data.get("axes") or [] if isinstance(x, dict)), 1)
+        for i, item in enumerate(objects(data.get("axes")), 1)
     ][:3]
     if len(axes) < 2 or not all(a.left and a.right for a in axes):
         raise ValueError("axes 要有 3 条，每条都要写 left 和 right")
 
     people = []
-    for i, item in enumerate((x for x in data.get("people") or [] if isinstance(x, dict)), 1):
+    for i, item in enumerate(objects(data.get("people")), 1):
         given = {field: words(item.get(field), lang) for field in PERSON_FIELDS}
         missing = [field for field in PERSON_FIELDS if not given[field]]
         if missing:
@@ -119,15 +125,18 @@ def read_cast(data: dict, count: int, lang: str, *, last_try: bool = False) -> d
         raise ValueError("有两个人重名，请换掉一个名字")
 
     someone = "那个人" if lang == "zh" else "someone"
+    shared = Counter(part for p in people for part in parts(p.name))
     for other in people:
+        called = [other.name, *(part for part in parts(other.name) if shared[part] == 1)]
         places = [(axis, end) for axis in axes for end in ("left", "right")]
         places += [(p, f) for p in people if p is not other for f in PERSON_FIELDS if f != "name"]
         for thing, field in places:
             text = getattr(thing, field)
-            if names(text, other.name) and not last_try:
-                raise ValueError(f"{other.name}的名字写进了别处：“{text[:40]}”。请改成不带名字的称呼")
-            if names(text, other.name):
-                setattr(thing, field, text.replace(other.name, someone))
+            for name in filter(lambda name: calling(name).search(text), called):
+                if not last_try:
+                    raise ValueError(f"{name}的名字写进了别处：“{text[:40]}”。请改成不带名字的称呼")
+                text = calling(name).sub(someone, text)
+            setattr(thing, field, text)
     return {
         "surface": words(data.get("surface"), lang),
         "real": words(data.get("real"), lang),

@@ -94,30 +94,35 @@ _TAIL = re.compile(
 # Anything at the end that could still turn into a tail, or whose punctuation is not settled yet.
 _MAYBE = re.compile(r"(?:\n[\s*#【\[「—-]*(?:立|立场|动|动作)?[\s*#】\]」:：—-]*|[\s*#=＝`{,.?!:;()\"“-]*)$")
 _THINK = re.compile(r"^\s*<think>.*?(?:</think>\s*|$)", re.S)
+_FENCE = re.compile(r"\s*```[^\n`]*(?:\n|$)")  # opens a code fence around the whole answer
 
 
 class Spoken:
     """Turns a raw model stream into the words that may be shown.
 
     Feed it pieces as they arrive and show whatever it returns. A <think> block, the tail, and
-    anything that might still become a tail are held back.
+    anything that might still become a tail are held back. A report has no tail: with `tail=False`
+    everything in it is kept.
     """
 
-    def __init__(self, lang: str = "zh") -> None:
-        self.lang = lang
+    def __init__(self, lang: str = "zh", *, tail: bool = True) -> None:
+        self.lang, self.tail = lang, tail
         self.raw = ""
         self.shown = ""
 
     def _split(self) -> tuple[str, str]:
+        """The words so far and the tail, without a <think> block or a fence around it all."""
         text = _THINK.sub("", self.raw)
-        if "<think>".startswith(text.strip()[:7]) and len(text.strip()) < 7:
-            return "", ""  # may still become a <think> block
-        tail = _TAIL.search(text)
+        if fence := _FENCE.match(text):
+            text = re.sub(r"\n\s*```\s*$", "", text[fence.end() :])
+        tail = _TAIL.search(text) if self.tail else None
         return (text[: tail.start()], text[tail.start() :]) if tail else (text, "")
 
     def feed(self, piece: str) -> str:
         self.raw += piece
         words, tail = self._split()
+        if words.strip() in ("<", "<t", "<th", "<thi", "<thin", "<think", "`", "``"):
+            return ""  # may still become a <think> block or a fence
         if not tail:
             words = words[: _MAYBE.search(words).start()]
         words = tidy(words.lstrip(), self.lang)
@@ -127,14 +132,17 @@ class Spoken:
 
     def close(self) -> tuple[str, dict]:
         """The finished words, and whatever could be read from the tail ({} if nothing could)."""
-        text = _THINK.sub("", self.raw)
-        tail = _TAIL.search(text)
-        words = text[: tail.start()] if tail else text
+        words, tail = self._split()
         try:
-            data = first_object(text[tail.start() :]) if tail else {}
+            data = first_object(tail) if tail else {}
         except ValueError:
             data = {}
         return tidy(words.strip(), self.lang), data
+
+
+def objects(value: object) -> list[dict]:
+    """The objects in a list. Whatever else a model or an endpoint puts there counts as nothing."""
+    return [one for one in value if isinstance(one, dict)] if isinstance(value, list) else []
 
 
 def first_object(text: str) -> dict:

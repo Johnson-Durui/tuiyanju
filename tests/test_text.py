@@ -99,3 +99,21 @@ def test_first_object():
     for bad in ("没有", '{"a": "他说"行""}', "[1, 2]"):
         with pytest.raises(ValueError):
             first_object(bad)
+
+
+@pytest.mark.parametrize("step", [1, 4, 1000])
+@pytest.mark.parametrize("fence", ["```markdown\n", "```\n", "\n```md \n", ""])
+def test_a_report_has_no_tail_and_may_come_in_a_code_fence(fence, step):
+    body = '# 一句话\n在争谁来扛。\n\n标题\n===\n\n## 动作\n先这样。\n\n```\n一张表\n```\n\n{"a"}结尾。'
+    raw = f"{fence}{body}" + ("\n```\n" if fence else "")
+    spoken = Spoken("en", tail=False)
+    shown = "".join(spoken.feed(raw[i : i + step]) for i in range(0, len(raw), step))
+    assert spoken.close() == (body, {})
+    assert len(shown) > 40 and body.startswith(shown)
+
+
+def test_words_in_a_code_fence_are_words_too():
+    spoken = Spoken("zh")
+    assert spoken.feed("```") == spoken.feed("text") == ""
+    spoken.feed('\n我先说。\n===立场===\n{"line": "不退"}\n```')
+    assert spoken.close() == ("我先说。", {"line": "不退"})
