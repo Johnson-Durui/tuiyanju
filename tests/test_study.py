@@ -331,6 +331,34 @@ def test_the_published_numbers_come_from_the_published_data(tmp_path):
         assert (tmp_path / name).read_text("utf-8") == (STUDY / name).read_text("utf-8"), name
 
 
+def test_what_we_say_about_the_numbers_is_what_they_say():
+    result = json.loads((STUDY / "result.json").read_text("utf-8"))
+    judge = {name: tuple(won.values()) for name, won in result["judge"].items()}  # apart, together, neither
+    told = [round(result["measures"]["told"][arm] / 2) for arm in run.ARMS]  # percent of fifty people
+    chinese, english = ((STUDY / name).read_text("utf-8") for name in ("README.md", "README.en.md"))
+    assert (told, judge["rooms/people"], judge["table/people"][:2], judge["table/facts"][:2]) == (
+        [15, 21],
+        (1, 4, 5),
+        (3, 4),
+        (8, 2),
+    )
+    for words in (
+        "五十件里 15 件，合写 21 件",
+        "合写赢 4 个，分开赢 1 个，5 个分不出；桌上是 4 比 3",
+        "8 比 2",
+    ):
+        assert words in chinese
+    flat = re.sub(r"\s+", " ", english)
+    for words in (
+        "15 times out of 50, against 21",
+        "4 times, separate calls once",
+        "difference 5 times",
+        "4 to 3",
+        "8 to 2",
+    ):
+        assert words in flat
+
+
 def test_the_published_control_can_be_replayed():
     data = STUDY / "data"
     results = json.loads((data / "control.json").read_text("utf-8"))

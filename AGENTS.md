@@ -19,7 +19,7 @@ rooms, then at one table, then alone again. The page draws this as a floor plan.
 | `web/words.json` | every interface string, Chinese and English |
 | `web/runs/` | recorded sessions |
 | `docs/design.md` | how the page looks and moves, and why |
-| `study/` | does keeping people apart change anything? protocol, raw outputs, result |
+| `study/` | does it help to ask people separately? plan, raw outputs, result: hardly, so do not claim that it does |
 
 ## Rules
 
