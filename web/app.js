@@ -46,7 +46,12 @@ const actions = {
   download: () => download(`${now.session.id}.json`, `${JSON.stringify(now.raw, null, 1)}\n`, 'application/json'),
   open: (id) => go(typeof id === 'string' ? id : ''),
   pick: () => $('.file').click(),
-  preview: (id) => { if (home.preview !== id) { home.preview = id; prepare(id).then((entry) => { if (entry && home.preview === id) show(entry); }); } },
+  preview: async (id) => {
+    if (home.preview === id) return;
+    home.preview = id;
+    const entry = await prepare(id);
+    if (entry && mode === 'start' && home.preview === id) show(entry); // by now something else may be open
+  },
   follow, turned: () => { following = true; if (scrollY > column.offsetTop) scrollTo(0, 0); },
 };
 
@@ -161,10 +166,14 @@ function go(address) {
   return route();
 }
 
+let asked = 0; // a session takes a moment to load: the last click counts
+
 async function route() {
+  const turn = ++asked;
   const [id, act, item] = decodeURIComponent(location.hash.slice(1)).split('/');
   if (!id) return showStart();
   const entry = await prepare(id);
+  if (turn !== asked) return;
   if (!entry) { trouble = 'error.gone'; return go(''); }
   trouble = '';
   const same = mode === 'session' && now === entry;
@@ -444,7 +453,7 @@ async function showStart() {
   scrollTo(0, 0);
   home.preview = home.runs[0].id;
   const entry = await prepare(home.preview);
-  if (mode === 'start' && entry) { show(entry); entry.t = reduced.matches ? entry.times.rooms[0].start + 20 : 2.2; entry.speed = 1; page.forget(); }
+  if (mode === 'start' && entry?.id === home.preview) { show(entry); entry.t = reduced.matches ? entry.times.rooms[0].start + 20 : 2.2; entry.speed = 1; page.forget(); }
   if (!server) return;
   const [status, here] = await Promise.all([ask('status'), ask('sessions')]);
   home = { ...home, status: status.data, here: Array.isArray(here.data) ? here.data.slice(0, 12) : [] };
@@ -469,9 +478,9 @@ async function refresh() {
   for (const part of [page, dock, spread]) part.forget();
   if (mode === 'start') return showStart();
   if (now.source === 'run') {
-    const { t, playing, speed } = now;
+    const [{ t, playing, speed }, turn, spoken] = [now, asked, lang];
     const entry = await prepare(now.id);
-    if (entry && entry !== now) { show(entry); Object.assign(entry, { t: 0, playing, speed, view: fresh() }); const act = actAt(score(entry.session), t); entry.t = Math.min(t, act.end); loadCalls(entry); }
+    if (entry && entry !== now && turn === asked && spoken === lang) { show(entry); Object.assign(entry, { t: 0, playing, speed, view: fresh() }); const act = actAt(score(entry.session), t); entry.t = Math.min(t, act.end); loadCalls(entry); }
   }
   stale = true;
 }

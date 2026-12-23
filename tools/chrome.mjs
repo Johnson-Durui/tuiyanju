@@ -19,12 +19,13 @@ export const found = [process.env.CHROME, ...(PLACES[process.platform] ?? [])].f
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png' };
 
-/** The folder as a plain web server on this machine, the way GitHub Pages serves it. */
-export async function serve(folder) {
+/** The folder as a plain web server on this machine, the way GitHub Pages serves it. `answers` can put something else at a path. */
+export async function serve(folder, answers = {}) {
   const root = path.resolve(folder);
   const server = http.createServer((request, response) => {
     const name = decodeURIComponent(new URL(request.url, 'http://x').pathname);
     const file = path.join(root, name.endsWith('/') ? `${name}index.html` : name);
+    if (answers[name]) { response.writeHead(200, { 'content-type': TYPES[path.extname(name)] ?? TYPES['.json'] }).end(answers[name]); return; }
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) { response.writeHead(404).end(); return; }
     response.writeHead(200, { 'content-type': `${TYPES[path.extname(file)] ?? 'application/octet-stream'}; charset=utf-8` }).end(fs.readFileSync(file));
   });
@@ -133,15 +134,20 @@ async function openPage(send, pages, { width = 1280, height = 800, scale = 1, ph
       await tell('Input.dispatchKeyEvent', { type: 'keyDown', key, code, text });
       await tell('Input.dispatchKeyEvent', { type: 'keyUp', key, code });
     },
-    /** Click in the middle of an element, as soon as it is there. */
-    async click(selector) {
+    /** Put the pointer on the middle of an element, as soon as it is there. */
+    async point(selector) {
       const [x, y] = await page.until((which) => {
         const node = document.querySelector(which);
         node?.scrollIntoView({ block: 'nearest' });
         const box = node?.getBoundingClientRect();
         return box?.width ? [box.left + box.width / 2, box.top + box.height / 2] : null;
       }, selector);
-      for (const type of ['mousePressed', 'mouseReleased']) await tell('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+      await tell('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      return { x, y };
+    },
+    async click(selector) {
+      const place = await page.point(selector);
+      for (const type of ['mousePressed', 'mouseReleased']) await tell('Input.dispatchMouseEvent', { type, ...place, button: 'left', clickCount: 1 });
     },
     async file(selector, ...files) {
       const { root } = await tell('DOM.getDocument');

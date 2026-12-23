@@ -81,6 +81,92 @@ for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 
   });
 }
 
+const open = (page) => page.run(() => [tuiyanju.session.id, location.hash.slice(1).split('/')[0]]);
+const start = async (page, scroll) => {
+  await page.until((count) => document.querySelectorAll('.shelf a').length === count, shelf.length);
+  await page.run((top) => scrollTo(0, top), scroll);
+};
+const settled = (page) => page.run(() => new Promise((done) => { setTimeout(done, 700); }));
+
+// Opening something scrolls to the top, and that puts the shelf under a pointer that has not moved.
+for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
+  test(`what somebody opens is what they get, wherever the pointer rests, at ${size.width} px`, options, async () => {
+    for (const scroll of [120, 480]) {
+      for (const { id } of shelf) {
+        await visit('', size, async (page) => {
+          await start(page, scroll);
+          await page.click(`.shelf a[href="#${id}"]`);
+          await ready(page);
+          await settled(page);
+          assert.deepEqual(await open(page), [id, id], `the recording that was clicked, ${scroll} px down`);
+        });
+      }
+    }
+    await visit('', size, async (page) => {
+      await start(page, 2000);
+      await page.point('.start footer button');
+      await page.file('.file', here(`../web/runs/${shelf.at(-1).id}.json`));
+      await ready(page);
+      await settled(page);
+      assert.deepEqual([await page.run(() => tuiyanju.session.topic), (await open(page))[1]], [shelf.at(-1).topic, 'file']);
+    });
+  });
+}
+
+test('a question of one\'s own opens its own session, wherever the pointer rests', options, async () => {
+  const mine = { ...first, id: 'mine', topic: '小区要不要装电梯？' };
+  const say = (value) => JSON.stringify(value);
+  const local = await serve(here('../web'), {
+    '/config.js': 'export const server = true;', '/api/status': say({ ready: true, model: 'fake', models: [] }),
+    '/api/sessions': say({ id: 'mine' }), '/api/sessions/mine': say(mine), '/api/sessions/mine/calls': '[]',
+  });
+  const page = await browser.open({ width: 1440, height: 900 });
+  try {
+    await page.goto(local.url);
+    await start(page, 0);
+    await page.until(() => document.querySelector('.ask .go').innerText.includes('fake')); // the server has answered
+    await page.run((topic) => { const field = document.querySelector('#topic'); field.value = topic; field.dispatchEvent(new Event('input')); scrollTo(0, 2000); }, mine.topic);
+    await page.click('.ask button[type=submit]');
+    await ready(page);
+    await settled(page);
+    assert.deepEqual(await open(page), ['mine', 'mine']);
+    assert.ok((await words(page)).includes(mine.topic));
+    assert.deepEqual(page.trouble, []);
+  } finally {
+    await page.close();
+    local.close();
+  }
+});
+
+test('what somebody opened stays open, even if something else arrives late', options, () => visit('', {}, async (page) => {
+  const [mine, passed, slow, last] = shelf.map((run) => run.id);
+  await start(page, 0);
+  await page.run((late) => {
+    const { fetch } = window;
+    window.asked = [];
+    window.arrived = [];
+    window.fetch = async (...request) => {
+      const id = late.find((one) => String(request[0]).endsWith(`/${one}.json`));
+      if (id) window.asked.push(id);
+      const answer = await fetch(...request);
+      if (id) { await new Promise((done) => { setTimeout(done, 1500); }); setTimeout(() => window.arrived.push(id), 300); }
+      return answer;
+    };
+  }, [passed, slow]);
+
+  await page.run((id) => document.querySelector(`.shelf a[href="#${id}"]`).dispatchEvent(new PointerEvent('pointerenter')), passed);
+  await page.run((id) => { location.hash = `#${id}`; }, mine);
+  await ready(page);
+  await page.until((id) => window.arrived.includes(id), passed);
+  assert.deepEqual(await open(page), [mine, mine], 'a preview does not push away what is open');
+
+  await page.run((id) => { location.hash = `#${id}`; }, slow);
+  await page.until((id) => window.asked.includes(id), slow);
+  await page.run((id) => { location.hash = `#${id}`; }, last);
+  await page.until((id) => window.arrived.includes(id), slow);
+  assert.deepEqual(await open(page), [last, last], 'the last click counts');
+}));
+
 test('a link leads to one line at the table, and the arrow keys go on from there', options, () => visit(`#${first.id}/table/5`, {}, async (page) => {
   await ready(page);
   const line = () => page.run(() => document.querySelector('.script li.now, .script li:not([hidden]):last-of-type')?.innerText ?? '');
