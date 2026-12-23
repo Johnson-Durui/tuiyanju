@@ -1,9 +1,11 @@
 [中文](README.md) · English
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero.en.night.webp">
   <img src="docs/media/hero.en.day.webp" width="100%" alt="Tuiyanju. Some things go unsaid once everyone sits down. Next to it the floor plan of a house: a round table in the middle, five rooms around it.">
 </picture>
+</p>
 
 **[Open the page and listen in](https://johnson-durui.github.io/tuiyanju/)**　·　[Start one of your own](#start-one-of-your-own)　·　[How a session goes](#how-a-session-goes)　·　[What it cannot do](#what-it-cannot-do)
 

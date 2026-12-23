@@ -1,9 +1,11 @@
 中文 · [English](README.en.md)
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero.zh.night.webp">
   <img src="docs/media/hero.zh.day.webp" width="100%" alt="推演局。有些话，上了桌就没人说了。旁边是一栋房子的平面图：中间一张圆桌，周围五间屋。">
 </picture>
+</p>
 
 **[打开网页，旁听一场](https://johnson-durui.github.io/tuiyanju/)**　·　[自己开一场](#自己开一场)　·　[一场是怎么走的](#一场是怎么走的)　·　[它做不到什么](#它做不到什么)
 
