@@ -54,14 +54,15 @@ export function wrap(text, wide) {
   return lines;
 }
 
-/** The beginning of a text in at most `rows` lines, cut at a pause if there is one. */
+/** The beginning of a text in at most `rows` lines, cut at a pause if there is one, and never inside a word. */
 export function excerpt(text, wide, rows = 3) {
   const lines = wrap(text, wide);
   if (lines.length <= rows) return lines;
-  const kept = lines.slice(0, rows).join('');
+  const kept = lines.slice(0, rows).join('').trimEnd();
   const pause = Math.max(...['，', '。', '；', '？', '！', ', ', '. '].map((mark) => kept.slice(0, -2).lastIndexOf(mark)));
-  const dots = kept.at(-1) < '\u2000' ? '…' : '……';
-  return wrap(kept.slice(0, pause > kept.length * 0.6 ? pause : -2) + dots, wide).slice(0, rows);
+  const latin = kept.at(-1) < '\u2000';
+  const cut = pause > kept.length * 0.6 ? pause : latin ? kept.lastIndexOf(' ') : -2;
+  return wrap(kept.slice(0, cut) + (latin ? '…' : '……'), wide).slice(0, rows);
 }
 
 /** A name in the space there is: on one line, else on two if it has two parts and may break, else smaller. */

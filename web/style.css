@@ -186,10 +186,12 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 
 .marks { margin-top: 3rem; }
 .marks .why { margin-bottom: 1.5rem; font: 400 1.0625rem/1.85 var(--serif); }
-.marks .axis { margin-top: 1.5rem; }
-.marks .ends { display: flex; justify-content: space-between; gap: 1.5rem; margin-left: 4.6em; font-size: 0.875rem; line-height: 1.5; }
+.marks .axis { display: grid; grid-template-columns: fit-content(9.5em) 1fr; margin-top: 1.5rem; font-size: 0.875rem; } /* names, lines */
+.marks .ends { grid-column: 2; display: flex; justify-content: space-between; gap: 1.5rem; line-height: 1.5; }
 .marks .ends span:last-child { text-align: right; }
-.marks li { display: grid; grid-template-columns: 4.6em 1fr; align-items: center; height: 1.625rem; font-size: 0.875rem; color: var(--soft); }
+.marks ul, .marks li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.marks li { align-items: center; height: 1.625rem; color: var(--soft); }
+.marks .of { min-width: 4.6em; padding-right: 0.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .marks li.me { color: var(--ink); font-weight: 600; }
 .marks .track { container-type: inline-size; position: relative; height: 100%; margin: 0 7px; background: linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat, repeating-linear-gradient(90deg, #cfc4b2 0 1px, transparent 1px calc((100% - 1px) / 4)) 0 50% / 100% 0.45rem no-repeat; }
 .marks b { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; border: 1.5px solid #a4988a; background: #faf7f0; }
@@ -209,7 +211,7 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
 .report .body h2:first-child { margin-top: 0; }
 .report .body p { font: 400 1.125rem/1.95 var(--serif); }
 .report .body p + p { margin-top: 0.8em; }
-.report .body .answer-line { font: var(--large) clamp(1.5rem, 2.1vw, 1.875rem)/1.65 var(--serif); }
+.report .body .answer-line { text-wrap: balance; font: var(--large) clamp(1.5rem, 2.1vw, 1.875rem)/1.65 var(--serif); }
 .report .item { display: grid; grid-template-columns: 1.6em 1fr; }
 .report .item b { color: var(--soft); font-weight: 400; }
 .person { cursor: default; border-bottom: 1px dotted #b7ab9b; }

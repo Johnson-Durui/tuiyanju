@@ -341,6 +341,11 @@ test('what a slip said is cut to the lines that fit into the room', () => {
     assert.ok(lines.at(-1).endsWith('……') && slip.startsWith(lines.join('').slice(0, -2)));
   }
   assert.deepEqual(excerpt('不说了。', 9, 1), ['不说了。']);
+  const english = 'He said a number and I wrote it on a beer mat and nobody asked me what it was';
+  for (let wide = 6; wide < 12; wide += 0.5) {
+    const [, said, dots] = excerpt(english, wide, 3).join('').match(/^(.*?)(…)$/);
+    assert.ok(english.startsWith(`${said} `) && dots, `cut between two words: ${said}`);
+  }
 });
 
 test('lines on the table stay on the table and never move', () => {

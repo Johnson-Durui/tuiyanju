@@ -66,6 +66,12 @@ for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 
         await shows('tuiyanju.times.doors + 1.9');
         await shows('tuiyanju.times.turns.at(-1).end', ...session.turns.map((turn) => turn.text));
         await shows('tuiyanju.times.slips[0].end - 0.05', person.exit.unsaid);
+        const [rows, broken] = await page.run(() => {
+          const names = [...document.querySelectorAll('.marks .of')];
+          return [names.length, names.filter((name) => name.offsetHeight > name.parentElement.offsetHeight).map((name) => name.innerText)];
+        });
+        assert.ok(rows >= 3 * 4, 'everybody stands on every axis');
+        assert.deepEqual(broken, [], `${session.id} at a slip has every name on one line`);
         await shows('tuiyanju.times.end', session.report.match(/^#+ (.+)$/m)[1]);
         assert.equal(await page.run(() => document.documentElement.dataset.sky), 'day');
       });
