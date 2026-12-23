@@ -133,12 +133,13 @@ async function openPage(send, pages, { width = 1280, height = 800, scale = 1, ph
       await tell('Input.dispatchKeyEvent', { type: 'keyDown', key, code, text });
       await tell('Input.dispatchKeyEvent', { type: 'keyUp', key, code });
     },
+    /** Click in the middle of an element, as soon as it is there. */
     async click(selector) {
-      const [x, y] = await page.run((which) => {
+      const [x, y] = await page.until((which) => {
         const node = document.querySelector(which);
-        node.scrollIntoView({ block: 'nearest' });
-        const box = node.getBoundingClientRect();
-        return [box.left + box.width / 2, box.top + box.height / 2];
+        node?.scrollIntoView({ block: 'nearest' });
+        const box = node?.getBoundingClientRect();
+        return box?.width ? [box.left + box.width / 2, box.top + box.height / 2] : null;
       }, selector);
       for (const type of ['mousePressed', 'mouseReleased']) await tell('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
     },
