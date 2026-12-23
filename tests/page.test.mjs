@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { hear, known } from '../web/live.js';
 import { TABLE, answer, at, door, plan } from '../web/plan.js';
 import { actAt, sceneAt, score, stops } from '../web/score.js';
-import { atTheTable, leaks, locate, moved, origin, read, sentences } from '../web/session.js';
+import { atTheTable, called, leaks, locate, moved, origin, read, sentences } from '../web/session.js';
 import { excerpt, fit, wrap } from '../web/stage.js';
 import { blocks, findQuote, isSend, quoted } from '../web/text.js';
 
@@ -323,6 +323,13 @@ test('a name that does not fit is broken in two, and only then made smaller', ()
   assert.deepEqual(fit('Shen Guohua', 20, 130, false).lines, ['Shen Guohua'], 'in a room there is something below the name');
   assert.ok(fit('Shen Guohua', 20, 130, false).size < 20);
   assert.ok(fit('Konstantinopolitanis', 20, 10).size >= 14, 'but never too small to read');
+});
+
+test('where there is no room for whole names, people go by their first', () => {
+  const names = (from, ...given) => called({ translated_from: from, people: given.map((name) => ({ name })) });
+  assert.deepEqual(names(null, 'Linda Marsh', 'Geoff Pritchard', 'Mrs Nair', 'Li Wei', '周敏'), ['Linda', 'Geoff', 'Mrs Nair', 'Li Wei', '周敏']);
+  assert.deepEqual(names(null, 'Linda Marsh', 'Linda Okafor', 'Priya Nair'), ['Linda Marsh', 'Linda Okafor', 'Priya'], 'two Lindas keep their whole names');
+  assert.deepEqual(names('zh', 'Zhou Changshun', 'Zhou Qian', 'He Lei', 'Kong Li'), ['Changshun', 'Qian', 'Lei', 'Kong Li'], 'the family name comes first');
 });
 
 test('lines of Chinese do not begin with a closing mark', () => {

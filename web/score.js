@@ -5,6 +5,8 @@
 // sceneAt()  is a pure function of the document, the times and t. Playing, pausing, jumping, a live
 //            session and the pictures in the README all go through it.
 
+import { called } from './session.js';
+
 const RATE = { zh: 13.5, ja: 13.5, ko: 15 }; // characters a second at 1x
 const PAUSE = { '。': 0.34, '！': 0.34, '？': 0.4, '.': 0.3, '!': 0.3, '?': 0.35, '，': 0.1, '；': 0.2, '：': 0.12, ',': 0.1, '…': 0.12, '\n': 0.3 };
 
@@ -126,6 +128,7 @@ export function sceneAt(session, times, t, view = {}) {
   const settled = t >= doors + OPENING;
   const slipNow = act === 'leave' ? times.slips.findLast((slip) => t >= slip.start) : null;
 
+  const short = called(session);
   const people = session.people.map((person, i) => {
     const room = times.rooms[i];
     const slip = times.slips.find((one) => one.by === person.id);
@@ -135,7 +138,7 @@ export function sceneAt(session, times, t, view = {}) {
     const read = Boolean(slip && (t >= slip.end - 0.2 || view.opened?.has(person.id)));
     const noted = slip?.marks.length && (read || t >= slip.words + 0.2);
     return {
-      name: person.name, absent: Boolean(person.absent),
+      name: person.name, short: short[i], absent: Boolean(person.absent),
       light: lamp * (0.4 + 0.6 * progress),
       words: act === 'rooms' && person.room ? person.room.text.slice(0, said(room.marks, t - room.start)) : '',
       door: span(t, doors + i * 0.22, 0.9) - span(t, home + 1.7 + i * 0.1, 0.8),

@@ -66,11 +66,11 @@ export function excerpt(text, wide, rows = 3) {
 }
 
 /** A name in the space there is: on one line, else on two if it has two parts and may break, else smaller. */
-export function fit(name, size, space, breaks = true) {
+export function fit(name, size, space, breaks = true, least = 0.72) {
   const wide = (part) => ems(part) * size * (name < '\u2000' ? 1.25 : 1.04); // names are bold
   const middle = name.lastIndexOf(' ');
   const lines = breaks && wide(name) > space && middle > 0 ? [name.slice(0, middle), name.slice(middle + 1)] : [name];
-  return { lines, size: size * Math.max(0.72, Math.min(1, space / Math.max(...lines.map(wide), 1))) };
+  return { lines, size: size * Math.max(least, Math.min(1, space / Math.max(...lines.map(wide), 1))) };
 }
 
 export function createStage(svg, { choose = () => {}, enter = () => {}, jump = () => {} } = {}) {
@@ -263,8 +263,12 @@ export function createStage(svg, { choose = () => {}, enter = () => {}, jump = (
       ? { x: block.x + block.w / 2, y: block.y + block.h / 2 + size * 0.35, anchor: 'middle', space: block.w + 24, lift: 0.5 }
       : { x: block.x, y: block.y + size, anchor: 'start', space: block.w + 12, breaks: false, lift: 0 };
     // At the table the first place where the name can stand in full size, or else where it is largest.
-    const places = (walk < 0.5 ? [home] : seat(room.axis, size, space)).map((place) => ({ ...place, ...fit(person.name ?? '', size, place.space, place.breaks) }));
+    // On a phone that is the first name, and never smaller than 12 px.
+    const seated = walk >= 0.5;
+    const [called, least] = small && seated ? [person.short, 0.92] : [person.name, 0.72];
+    const places = (seated ? seat(room.axis, size, space, small) : [home]).map((place) => ({ ...place, ...fit(called ?? '', size, place.space, place.breaks, 0) }));
     const name = places.reduce((best, place) => (place.size > best.size ? place : best));
+    name.size = Math.max(name.size, size * least);
     part.name.forEach((node, i) => set(node, {
       text: name.lines[i] ?? '', x: f(name.x), y: f(name.y + (i - (name.lines.length - 1) * name.lift) * name.size * 1.2), 'text-anchor': name.anchor, 'font-size': f(name.size),
       opacity: f(clamp(walk < 0.5 ? 1 - walk * 3.5 : (walk - 0.85) / 0.15)), class: `name ${light > 0.02 || walk ? 'lit' : ''} ${state}`,
@@ -276,7 +280,7 @@ export function createStage(svg, { choose = () => {}, enter = () => {}, jump = (
   }
 
   /** Where a name can stand at the table, clear of the person, the walls and the lines, and how much room is there. */
-  function seat(axis, size, half) {
+  function seat(axis, size, half, small) {
     const away = Math.cos((axis * Math.PI) / 180);
     const steep = Math.abs(away) > 0.35 && Math.abs(away) < 0.8; // between a corner and the middle
     const spots = steep ? [at(axis, SEAT + 8, 34), at(axis, SEAT + 8, -34)] : [at(axis, SEAT + 36)];
@@ -284,10 +288,16 @@ export function createStage(svg, { choose = () => {}, enter = () => {}, jump = (
     const side = steep ? -Math.sign(away) : Math.abs(away) < 0.35 ? 0 : Math.sign(away);
     const space = steep ? Math.abs(x) - 5 : side ? half - Math.abs(x) - 6 : Infinity; // to the middle, or to the edge
     const beside = { x, y: y + size * 0.35, anchor: ['end', 'middle', 'start'][side + 1], space, lift: 0.5 };
-    if (steep || !side) return [beside];
-    const [px, py] = at(axis, SEAT); // better below or above the person, between the table and the wall
+    const [px, py] = at(axis, SEAT);
     const down = py > 0 ? -1 : 1;
-    return [{ x: px + side * 18, y: py + down * (22 + size * 0.5) + size * 0.35, anchor: 'middle', space: HALL - TABLE - 10, lift: down > 0 ? 0 : 1 }, beside];
+    const off = (way) => py + way * (22 + size * 0.5) + size * 0.35;
+    const line = { y: off(-down), breaks: false, lift: 0 }; // on a phone a single line has more room at the far side of the chair
+    if (steep) return small ? [{ ...beside, ...line, x: px - side * 18, space: Math.abs(px) + 13 }, beside] : [beside];
+    if (!side) return [beside];
+    // Better below or above the person, between the table and the wall.
+    const ring = { x: px + side * 18, y: off(down), anchor: 'middle', space: HALL - TABLE - 10, lift: down > 0 ? 0 : 1 };
+    const edge = Math.sqrt(TABLE ** 2 - Math.min(TABLE, Math.abs(line.y) - size * 0.8) ** 2) + 6;
+    return small ? [ring, { ...line, x: side * edge, anchor: side > 0 ? 'start' : 'end', space: half - edge - 6 }, beside] : [ring, beside];
   }
 
   function drawAnswers(part, scene, px) {

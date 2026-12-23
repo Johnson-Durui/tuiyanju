@@ -8,6 +8,16 @@ const text = (value, most = 20000) => (typeof value === 'string' ? value.slice(0
 const list = (value) => (Array.isArray(value) ? value : []);
 
 /** A clean copy of a session, or an error if this is not one. */
+/**
+ * What people are called where there is no room for a whole name: Linda, not Linda Marsh. Chinese
+ * names in a translation begin with the family name. Whoever shares a first name keeps the whole.
+ */
+export function called({ people, translated_from: from }) {
+  const short = people.map(({ name }) => name.split(' ').at(from === 'zh' ? -1 : 0));
+  const clear = (name) => name.length > 2 && !/^(mrs|miss|prof)/i.test(name) && short.indexOf(name) === short.lastIndexOf(name);
+  return people.map(({ name }, i) => (clear(short[i]) ? short[i] : name));
+}
+
 export function read(raw) {
   if (raw?.version !== 3 || !text(raw.topic)) throw new Error('not a session');
   const axes = list(raw.axes).slice(0, 3).map((axis, i) => ({ id: `a${i + 1}`, left: text(axis?.left, 60), right: text(axis?.right, 60) }));
