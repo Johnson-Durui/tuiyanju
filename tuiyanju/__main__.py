@@ -23,9 +23,9 @@ GUIDE = """
   python -m tuiyanju "小区要不要禁止外卖骑手进门？"
   python -m tuiyanju "要不要招应届生？" --context "140 人的软件公司……" --save out.json
   python -m tuiyanju serve                                 打开网页版
-  python -m tuiyanju replay web/runs/delivery.json         把录好的一场再放一遍
+  python -m tuiyanju replay out.json                       把存下来的一场再放一遍
   python -m tuiyanju resume out.json                       断在半路的，接着往下走
-  python -m tuiyanju check  web/runs/delivery.json         拿调用记录把这一场从头核对一遍
+  python -m tuiyanju check  out.json                       拿调用记录把这一场从头核对一遍
 """
 
 
