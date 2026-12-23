@@ -8,6 +8,7 @@ import re
 import pytest
 
 from tuiyanju import __main__ as cli
+from tuiyanju.session import write
 from tuiyanju.terminal import Terminal, width
 
 from .fake import NAMES, Fake, alone, client, perform, refuse, stream
@@ -143,9 +144,17 @@ def test_ask_replay_and_check(endpoint, tmp_path, capsys):
     assert cli.main(["check", str(path)]) == 0
     assert capsys.readouterr().out.count("✓") == 2
 
-    path.write_text(path.read_text(encoding="utf-8").replace("没说的", "都说了"), encoding="utf-8")
+    write(path, path.read_text(encoding="utf-8").replace("没说的", "都说了"))
     assert cli.main(["check", str(path)]) == 1
     assert "✗ 16 次调用" in capsys.readouterr().out
+
+
+def test_a_place_that_cannot_be_written_to_is_named(endpoint, tmp_path, capsys):
+    (tmp_path / "taken").write_text("a file, not a folder", encoding="utf-8")
+    assert cli.main(["要不要？", "--size", "short", "--save", str(tmp_path / "taken" / "door.json")]) == 2
+    err = capsys.readouterr().err
+    assert "记录存不进文件" in err and "taken" in err
+    assert [r["kind"] for r in endpoint.fake.requests] == ["cast"]  # nothing more is paid for
 
 
 def test_what_broke_off_can_go_on(endpoint, tmp_path, capsys, monkeypatch):

@@ -9,11 +9,14 @@ Axes are called a1, a2, a3. People are called p1, p2, … in the order they were
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+from .errors import CannotSave
 
 Move = Literal["push", "add", "yield"]  # 顶、补、让
 QUORUM = 3  # fewer people than this is not a table
@@ -132,15 +135,31 @@ class Session(Part):
         return early
 
     def save(self, path: str | Path) -> Path:
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(self.model_dump(), ensure_ascii=False, indent=1)
-        path.write_text(text + "\n", encoding="utf-8", newline="\n")
-        return path
+        write(path, json.dumps(self.model_dump(), ensure_ascii=False, indent=1))
+        return Path(path)
 
     @classmethod
     def load(cls, path: str | Path) -> Session:
         return cls.model_validate_json(Path(path).read_text(encoding="utf-8-sig"))
+
+
+def write(path: str | Path, text: str) -> None:
+    """Put a whole file in place, or leave what was there before.
+
+    On Windows a virus scanner or a sync client may hold a file it has just seen. That passes, so try again.
+    """
+    path = Path(path)
+    draft = path.with_name(f"{path.name}.part")
+    for pause in (0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 0):
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            draft.write_text(f"{text}\n", encoding="utf-8", newline="\n")
+            draft.replace(path)
+            return
+        except OSError as error:
+            if not (pause and isinstance(error, PermissionError)):
+                raise CannotSave(error.errno, error.strerror, str(path)) from error
+            time.sleep(pause)
 
 
 def log_path(path: str | Path) -> Path:
@@ -149,8 +168,7 @@ def log_path(path: str | Path) -> Path:
 
 
 def save_log(path: str | Path, calls: list[dict]) -> None:
-    text = json.dumps(calls, ensure_ascii=False, indent=1)
-    log_path(path).write_text(text + "\n", encoding="utf-8", newline="\n")
+    write(log_path(path), json.dumps(calls, ensure_ascii=False, indent=1))
 
 
 def load_log(path: str | Path) -> list[dict]:

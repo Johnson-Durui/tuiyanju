@@ -30,7 +30,7 @@ from tuiyanju import answers, engine, prompts  # noqa: E402
 from tuiyanju.config import Settings  # noqa: E402
 from tuiyanju.errors import LLMError, SetupError  # noqa: E402
 from tuiyanju.llm import LLM, connect  # noqa: E402
-from tuiyanju.session import SIZES, Part, Person, Room, Session, Turn, load_log, save_log  # noqa: E402
+from tuiyanju.session import SIZES, Part, Person, Room, Session, Turn, load_log, save_log, write  # noqa: E402
 from tuiyanju.text import Spoken, find_quote  # noqa: E402
 
 ARMS = ("apart", "together")
@@ -285,8 +285,7 @@ async def one(topic: dict, settings: Settings, folder: Path, gate: asyncio.Semap
         def keep() -> None:
             if case.apart.people:
                 case.apart.recorded.calls = len(llm.log)
-                text = json.dumps(case.model_dump(), ensure_ascii=False, indent=1)
-                path.write_text(text + "\n", encoding="utf-8", newline="\n")
+                write(path, json.dumps(case.model_dump(), ensure_ascii=False, indent=1))
             save_log(path, llm.log)
 
         try:

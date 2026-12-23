@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field, ValidationError
 from . import __version__
 from .config import LOOPBACK, Settings, asset
 from .engine import new_session, play
-from .errors import SetupError
+from .errors import CannotSave, SetupError
 from .llm import LLM, connect
 from .rate_limit import RateLimiter
 from .session import SIZES, Session, load_log, save_log
@@ -64,12 +64,12 @@ class Run:
         self.task = asyncio.create_task(self._play())
 
     def _add(self, event: dict) -> None:
-        if self.folder and self.session.people and not event["type"].endswith((".start", ".delta")):
-            path = self.session.save(self.folder / f"{self.session.id}.json")
-            save_log(path, self.llm.log)
         self.events.append(event)
         self._news.set()
         self._news = asyncio.Event()
+        if self.folder and self.session.people and not event["type"].endswith((".start", ".delta")):
+            path = self.session.save(self.folder / f"{self.session.id}.json")
+            save_log(path, self.llm.log)
 
     async def _play(self) -> None:
         last: dict = {}
@@ -78,6 +78,10 @@ class Run:
                 self._add(last)
         except asyncio.CancelledError:
             last = {"type": "error", "code": "stopped", "detail": ""}
+            self._add(last)
+        except CannotSave as error:  # do not go on paying for what will be lost
+            self.folder = None
+            last = {"type": "error", "code": "disk", "detail": error.strerror}
             self._add(last)
         except Exception as error:  # noqa: BLE001  the page must hear about it, whatever it is
             last = {"type": "error", "code": "internal", "detail": type(error).__name__}

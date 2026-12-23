@@ -14,7 +14,7 @@ from . import __version__
 from .check import leaks, same_again
 from .config import LOOPBACK, Settings
 from .engine import new_session, play
-from .errors import SetupError
+from .errors import CannotSave, SetupError
 from .llm import LLM, connect
 from .session import SIZES, Session, load_log, save_log
 from .terminal import Terminal, say
@@ -167,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if asyncio.run((resume if command else ask)(args, settings)) else 1
     except SetupError as error:
         print(say("zh", "error." + error.code), *error.choices, sep="\n  ", file=sys.stderr)
+    except CannotSave as error:
+        print(say("zh", "error.disk", detail=error), file=sys.stderr)
     except (OSError, ValueError) as error:
         print(f"{say('zh', 'error.file')}\n{error}", file=sys.stderr)
     except KeyboardInterrupt:

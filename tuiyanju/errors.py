@@ -1,4 +1,4 @@
-"""The two ways a session can fail to go on. Codes are translated by the interface (web/words.json)."""
+"""The ways in which a session can fail to go on. Codes are translated by the interface (web/words.json)."""
 
 from __future__ import annotations
 
@@ -22,3 +22,7 @@ class LLMError(RuntimeError):
     def for_all(self) -> bool:
         """Nobody else would get through either. The session stops here and can go on later."""
         return self.code in ("unreachable", "denied", "busy")
+
+
+class CannotSave(OSError):
+    """A session cannot be written down: no permission, a full disk, something else in the way."""

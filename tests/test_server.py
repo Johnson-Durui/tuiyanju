@@ -222,6 +222,17 @@ async def test_rate_limit_cannot_be_dodged_with_a_header(tmp_path):
         assert answer.json()["code"] == "slow_down" and int(answer.headers["retry-after"]) > 0
 
 
+async def test_a_session_that_cannot_be_saved_stops_and_says_so(tmp_path):
+    (tmp_path / "sessions").write_text("a file, not a folder", encoding="utf-8")
+    fake = Fake()
+    async with visitor(app_with(fake, tmp_path)) as http:
+        id = (await http.post("/api/sessions", json=QUESTION)).json()["id"]
+        events = [event for _, event in parse((await http.get(f"/api/sessions/{id}/events")).text)]
+    assert events[-2]["type"] == "cast", "what was paid for has reached the page"
+    assert (events[-1]["type"], events[-1]["code"]) == ("error", "disk")
+    assert [request["kind"] for request in fake.requests] == ["cast"], "and nothing more is asked for"
+
+
 async def test_without_a_model_the_page_is_told_why(tmp_path):
     async def connector(_):
         raise SetupError("no_model", ["a", "b"])

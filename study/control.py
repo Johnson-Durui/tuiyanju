@@ -26,7 +26,7 @@ from run import EVIDENCE, Case, knows, read_evidence  # noqa: E402
 from tuiyanju.config import Settings  # noqa: E402
 from tuiyanju.errors import LLMError, SetupError  # noqa: E402
 from tuiyanju.llm import connect  # noqa: E402
-from tuiyanju.session import Session, load_log, save_log  # noqa: E402
+from tuiyanju.session import Session, load_log, save_log, write  # noqa: E402
 
 SEEDS = HERE / "planted.jsonl"
 
@@ -71,8 +71,7 @@ async def main(argv: list[str] | None = None, **options) -> int:
             knows(scene), EVIDENCE, lambda data: read_evidence(data, scene), act=f"control {seed['id']}"
         )
         done[seed["id"]] = sort(evidence, seed)
-        text = json.dumps([done[key] for key in sorted(done)], ensure_ascii=False, indent=1)
-        path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        write(path, json.dumps([done[key] for key in sorted(done)], ensure_ascii=False, indent=1))
 
     try:
         await asyncio.gather(*(one(seed) for seed in seeds if seed["id"] not in done))
