@@ -44,22 +44,40 @@ def excerpt(text: str) -> list[str]:
     return [re.sub(r"^[^：:。.，,]{2,30}[：:]\s*", "", line) for line in lines]
 
 
-def test_the_excerpt_was_really_said():
-    run, text = everything(session("delivery.json")), read(CHINESE)
+@pytest.mark.parametrize(
+    ("name", "recording", "report"),
+    [
+        (CHINESE, "delivery.json", "报告把这几块拼到一起：“(.+?)”"),
+        (ENGLISH, "pub.json", "“([^”]+)” says the report, “([^”]+)”"),
+    ],
+)
+def test_the_excerpt_was_really_said(name, recording, report):
+    run, text = everything(session(recording)), read(name)
     lines = excerpt(text)
-    assert len(lines) == 4
-    for line in lines:
+    assert len(lines) == 3
+    [ending] = re.findall(report, text)
+    for line in [*lines, *([ending] if isinstance(ending, str) else ending)]:
         assert bare(line) in run, line
-    [report] = re.findall("报告最后写道：“(.+?)”", text)
-    assert bare(report) in run
 
 
-def test_the_translated_excerpt_is_the_one_the_page_shows():
-    if not (ROOT / "web/runs/en/delivery.json").exists():
-        pytest.skip("the recording has no English version yet")
-    run = everything(session("en/delivery.json"))
-    for line in excerpt(read(ENGLISH)):
-        assert bare(line) in run, line
+@pytest.mark.parametrize("name", [CHINESE, ENGLISH])
+def test_the_numbers_of_the_study_are_the_measured_ones(name):
+    result, text = json.loads(read("study/result.json")), read(name)
+    people = len(result["topics"]) * SIZES["normal"].people
+    told = {arm: round(result["measures"]["told"][arm] * people / 100) for arm in ("apart", "together")}
+    sentence = {
+        CHINESE: f"五十件里 {told['apart']} 件，一次写完是 {told['together']} 件",
+        ENGLISH: f"{told['apart']} times out of 50, against {told['together']}",
+    }
+    assert people == 50 and sentence[name] in text
+    strange, length, cost = result["measures"]["strange"], result["measures"]["length_table"], result["cost"]
+    assert strange["apart"] == strange["together"] == 0
+    assert result["judge"]["rooms/people"]["together"] >= result["judge"]["rooms/people"]["apart"]
+    assert result["judge"]["table/people"]["together"] >= result["judge"]["table/people"]["apart"]
+    assert result["judge"]["table/facts"]["apart"] > result["judge"]["table/facts"]["together"]
+    assert length["apart"] > length["together"]
+    assert cost["together"]["calls"] == 2
+    assert cost["together"]["characters"] < 0.4 * cost["apart"]["characters"]
 
 
 @pytest.mark.parametrize("name", [CHINESE, ENGLISH, "study/README.md", "study/README.en.md", "CHANGELOG.md"])

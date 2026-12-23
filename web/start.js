@@ -33,6 +33,7 @@ export function createStart(host, actions) {
       earlier,
       form(server, status),
       h('footer', {}, h('span', {}, say('start.how')),
+        h('span', {}, say('start.study'), h('a', { href: `${REPOSITORY}/blob/main/study/README${document.documentElement.lang === 'en' ? '.en' : ''}.md` }, say('start.study.link'))),
         h('button', { type: 'button', class: 'quiet', onclick: actions.pick }, say('start.file')),
         h('a', { href: REPOSITORY }, 'GitHub'))));
   }

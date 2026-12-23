@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { launch, serve } from './chrome.mjs';
 
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
-const RUN = 'delivery'; // the session in the pictures
-const WHO = 'p4'; // and the person whose slip the film ends with
+const RUNS = { zh: 'delivery', en: 'pub' }; // the session in the pictures is the one that README quotes
+const WHO = 'p1'; // and the person whose slip the film ends with
 const LANGS = { zh: 'zh-CN', en: 'en-US' };
 
 const WORDS = JSON.parse(fs.readFileSync(here('../web/words.json'), 'utf8'));
@@ -27,8 +27,8 @@ const wanted = process.argv.slice(2);
 const wants = (what) => !wanted.length || wanted.includes(what);
 
 /** Load the session in the page and wait until it stands. */
-async function stand(page, url) {
-  await page.goto(`${url}#${RUN}`);
+async function stand(page, url, lang) {
+  await page.goto(`${url}#${RUNS[lang]}`);
   await page.until(() => window.tuiyanju?.session && document.documentElement.dataset.mode === 'session');
   await page.run(async () => { tuiyanju.seek(0); await document.fonts.ready; });
 }
@@ -50,7 +50,7 @@ const POSTER = `
 /** The name and the line on the left, the house on the right, at one moment. */
 async function poster(browser, url, { lang, file, when, width, height, house, big, line, ink, format }) {
   const page = await browser.open({ width, height, scale: format === 'webp' ? 2 : 1, lang: LANGS[lang] });
-  await stand(page, url);
+  await stand(page, url, lang);
   await page.run(async (css, { brand, words }) => {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css);
@@ -84,12 +84,12 @@ const SCENES = [
   { seconds: 2.2, moment: (times, u) => times.doors + times.opening * u },
   { seconds: 2.2, moment: (times, u) => times.turns[0].start + (times.turns.findLast((turn) => turn.by === WHO).end - times.turns[0].start) * (1 - (1 - u) ** 2.2) },
   { seconds: 1.4, moment: (times, u) => times.home + times.going * u },
-  { seconds: 2.4, moment: (times, u) => { const slip = times.slips.find((one) => one.by === WHO); return slip.start + (slip.end - 0.1 - slip.start) * Math.min(1, u * 1.5); } },
+  { seconds: 4, moment: (times, u) => { const slip = times.slips.find((one) => one.by === WHO); return slip.start + (slip.end - 0.1 - slip.start) * Math.min(1, u * 2.5); } },
 ];
 
 async function film(browser, url, { lang, file, width, height }) {
   const page = await browser.open({ width, height, lang: LANGS[lang] });
-  await stand(page, url);
+  await stand(page, url, lang);
   const times = await page.run(() => JSON.parse(JSON.stringify(tuiyanju.times, (key, value) => (value instanceof Float32Array ? null : value))));
   const frames = fs.mkdtempSync(path.join(os.tmpdir(), 'tuiyanju-film-'));
   let count = 0;
@@ -141,7 +141,7 @@ const STRIP = `
 
 async function strip(browser, url, { lang, file }) {
   const page = await browser.open({ width: 1200, height: 460, scale: 2, lang: LANGS[lang] });
-  await stand(page, url);
+  await stand(page, url, lang);
   await page.run(async (css, steps, moments) => {
     const times = moments.map((moment) => eval(moment)); // at once, the page itself does not allow it
     const [{ createStage }, { sceneAt }] = await Promise.all([import('/stage.js'), import('/score.js')]);

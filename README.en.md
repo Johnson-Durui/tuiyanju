@@ -7,7 +7,7 @@
 </picture>
 </p>
 
-**[Open the page and listen in](https://johnson-durui.github.io/tuiyanju/)**　·　[Start one of your own](#start-one-of-your-own)　·　[How a session goes](#how-a-session-goes)　·　[What it cannot do](#what-it-cannot-do)
+**[Open the page and listen in](https://johnson-durui.github.io/tuiyanju/)**　·　[Start one of your own](#start-one-of-your-own)　·　[Is it better than one call?](#is-it-better-than-one-call)　·　[What it cannot do](#what-it-cannot-do)
 
 When several people have to settle something together, only part of it makes it to the table. Tuiyanju (推演局) puts a contested question to a few people who each stand to gain or lose. First each of them talks behind a closed door. Then they sit down at one table. Afterwards each is asked again, alone. Lay the three records side by side and you can see what the table never heard.
 
@@ -15,27 +15,27 @@ All of them are played by a language model. Try it before the real conversation:
 
 ![A session: five people talk in five closed rooms, the doors open, it gets light, they sit down at the table, and afterwards slips of paper come out from under the doors](docs/media/session.en.webp)
 
-<sub>A real session, recorded in Chinese and sped up here. [Listen from the start](https://johnson-durui.github.io/tuiyanju/#delivery)</sub>
+<sub>A real session, sped up here. [Listen from the start](https://johnson-durui.github.io/tuiyanju/#pub)</sub>
 
 ## One person, three times
 
-Should a housing estate keep food couriers outside the gate? Last month a child was knocked down by an electric scooter, right at the door. Luo Jianping is a courier who has been riding here for more than two years. His words, translated from the recording:
+Should the last pub in a village be turned into flats? Linda Marsh owns it, stands behind the bar six nights a week and has an offer from a builder. The planning officer at the table wants to see twelve months of trying to sell it as a pub first.
 
 > **Behind the door**
 >
-> I'm in and out of here twenty times a day, and in more than two years I've never touched anyone. Every bump, every corner, I know them with my eyes shut. I'm fast, and I know what I'm doing.
+> What I haven't told anybody is I remortgaged Ray's half of the building last winter. Ray's my husband, he's dead. It went on the heating and the brewery. I signed it at the kitchen table and then I came down and opened up, because it was Friday.
 >
 > **At the table**
 >
-> The child's mother asks him: And if it were your child standing there, would you still open the throttle like that?
->
-> He says: Mine is back in our home town and has never stood in a doorway like this one. I can't put myself next to you there.
+> I didn't know about any twelve months, Priya, and I'm glad I've been told, but I haven't got a year. I'm not going into why. You walk that dog past every morning, Geoff. We do let dogs in.
 >
 > **Afterwards**
 >
-> She asked whether I'd still ride that fast if my own child stood there, and I got out of it by talking about home. The truth is, when I have two minutes left I open the throttle too, not much less than that young fellow.
+> There's no letter, Geoff. He said a number and I wrote it on a beer mat. And I haven't got a year because I remortgaged Ray's half last winter, for the heating and the brewery. Five months, if the bank's in a good mood. I nearly said it. Then I made the crack about the dog.
 
-All five people at that table swallowed something. The mother never said that her son had run out from between two cars blocking the way, one of them a neighbour's. “The cars blocked the view, the couriers were racing the clock, the people who had ordered were pushing them,” says the report. “Yet the talk at the table was almost all about the couriers.”
+All five people at that table swallowed something. Geoff, who chairs the parish council, never mentioned that four years ago eleven households had pledged £14,500 to buy the place together. Darren, the cook, didn't say that he lives over the kitchen and would lose his room along with his job. “Each held a piece that someone else needed,” says the report, “and the council is about to discuss the pub without any of them.”
+
+Three more were recorded in Chinese and have an English version: [should an estate keep delivery riders out](https://johnson-durui.github.io/tuiyanju/#delivery), [do we still hire graduates now that we use AI](https://johnson-durui.github.io/tuiyanju/#graduates), and [my parents want to sell their flat to pay my deposit](https://johnson-durui.github.io/tuiyanju/#hometown).
 
 ## Start one of your own
 
@@ -76,12 +76,22 @@ A session with five people and nine lines at the table takes about 21 calls. If 
 
 The prompts are in [`prompts/`](prompts), one file for each step (in Chinese). Change one and the next session uses it.
 
-Whether asking people separately makes any difference can be tested too: the same people and the same questions, against one call that writes everybody. How the two are compared, and what would count against us, was written down beforehand in [`study/`](study/README.en.md).
+## Is it better than one call?
+
+One call per person is expensive. If one call writes everybody, the monologues and the conversation take 2 calls and less than 40 percent of the text. We first wrote down what would count against us, and then ran [ten topics](study/README.en.md) with Claude Opus 5.6:
+
+- Written in one go, nobody at the table said anything they could not know either.
+- As for sounding like different people, one call does as well.
+- Asked separately, the fact nobody else knew slipped out a little less often: 15 times out of 50, against 21. The lines at the table were also longer, and more concrete in the eyes of a blind judge.
+
+So if a convincing scene is all you want, write it in one call. Tuiyanju still asks separately, because that can be checked: what each person has seen is there in the requests, word for word.
+
+Only this one model was tried, on ten topics in Chinese, each run once. The data, the code and every request are in [`study/`](study/README.en.md), and `python study/analyse.py` works it all out again.
 
 ## What it cannot do
 
 - The people are played by a model. Their ages, numbers and stories are made up. It can point to a side you had forgotten; it cannot replace asking real people, and it is no opinion poll.
-- How good it is depends on the model. The sessions on the page were recorded with Claude Opus 5.6.
+- How good it is depends on the model. The four sessions on the page were recorded with Claude Opus 5.6. Once the prompts were final, each was played once, and none was picked from several.
 - Quotes, and what “nobody said at the table”, are compared word for word. It does not notice the same thing said in other words.
 - A session takes a few minutes, and what it costs depends on your model.
 - With a local Ollama, raise the context to 16k or more first, for example `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`. With less than 24 GB of video memory the default is 4k, and the second half of a session does not fit into that.
