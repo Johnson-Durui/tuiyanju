@@ -320,6 +320,8 @@ test('a name that does not fit is broken in two, and only then made smaller', ()
   assert.deepEqual(fit('Shen Guohua', 20, 300).lines, ['Shen Guohua']);
   assert.deepEqual(fit('Shen Guohua', 20, 90), { lines: ['Shen', 'Guohua'], size: 20 });
   assert.ok(fit('Shen Guohua', 20, 60).size < 20);
+  assert.deepEqual(fit('Shen Guohua', 20, 130, false).lines, ['Shen Guohua'], 'in a room there is something below the name');
+  assert.ok(fit('Shen Guohua', 20, 130, false).size < 20);
   assert.ok(fit('Konstantinopolitanis', 20, 10).size >= 14, 'but never too small to read');
 });
 
@@ -328,6 +330,7 @@ test('lines of Chinese do not begin with a closing mark', () => {
   assert.equal(lines.join(''), '膝盖、胳膊肘全破了，哭了二十多分钟。');
   for (const line of lines) assert.doesNotMatch(line, /^[，。、]/);
   assert.deepEqual(wrap('one two three', 4), ['one two ', 'three']);
+  assert.deepEqual(wrap('我字写不好……', 5), ['我字写不', '好……']);
 });
 
 test('what a slip said is cut to the lines that fit into the room', () => {

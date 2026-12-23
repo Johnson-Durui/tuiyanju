@@ -36,11 +36,12 @@ function set(node, attributes) {
 const ems = (text) => [...text].reduce((sum, c) => sum
   + (c >= '\u2000' && !'‘’'.includes(c) ? 1 : /[iljtfrI1.,:;!'‘’| ]/.test(c) ? 0.34 : /[mwMW@]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.7 : 0.54), 0);
 
-/** Break text into lines of `wide` ems. Chinese may break anywhere, except before a closing mark. */
+/** Break text into lines of `wide` ems. Chinese may break anywhere, except before a closing mark. Those may hang over
+    a little, but …… is too long for that and takes the character before it along. */
 export function wrap(text, wide) {
   const lines = [''];
   let used = 0;
-  for (const piece of text.replace(/\s*\n\s*/g, ' ').match(/[\u0021-\u024f]+|[^]/gu) ?? []) {
+  for (const piece of text.replace(/\s*\n\s*/g, ' ').match(/[\u0021-\u024f]+|[^]……|[^]/gu) ?? []) {
     const size = ems(piece);
     if (used + size > wide && !/^[，。？！：；、）”’》…—,.?!:;)\s]/.test(piece)) {
       lines.push('');
@@ -63,11 +64,11 @@ export function excerpt(text, wide, rows = 3) {
   return wrap(kept.slice(0, pause > kept.length * 0.6 ? pause : -2) + dots, wide).slice(0, rows);
 }
 
-/** A name in the space there is: on one line, else on two if it has two parts, else smaller. */
-export function fit(name, size, space) {
-  const wide = (part) => ems(part) * size * (name < '\u2000' ? 1.2 : 1.04); // names are bold
+/** A name in the space there is: on one line, else on two if it has two parts and may break, else smaller. */
+export function fit(name, size, space, breaks = true) {
+  const wide = (part) => ems(part) * size * (name < '\u2000' ? 1.25 : 1.04); // names are bold
   const middle = name.lastIndexOf(' ');
-  const lines = wide(name) > space && middle > 0 ? [name.slice(0, middle), name.slice(middle + 1)] : [name];
+  const lines = breaks && wide(name) > space && middle > 0 ? [name.slice(0, middle), name.slice(middle + 1)] : [name];
   return { lines, size: size * Math.max(0.72, Math.min(1, space / Math.max(...lines.map(wide), 1))) };
 }
 
@@ -259,9 +260,9 @@ export function createStage(svg, { choose = () => {}, enter = () => {}, jump = (
     const words = small || walk > 0 ? [] : note ? excerpt(person.note, wide, rows) : wrap(person.words ?? '', wide).slice(-Math.min(rows, 2));
     const home = small
       ? { x: block.x + block.w / 2, y: block.y + block.h / 2 + size * 0.35, anchor: 'middle', space: block.w + 24, lift: 0.5 }
-      : { x: block.x, y: block.y + size, anchor: 'start', space: Infinity, lift: 0 };
+      : { x: block.x, y: block.y + size, anchor: 'start', space: block.w + 12, breaks: false, lift: 0 };
     // At the table the first place where the name can stand in full size, or else where it is largest.
-    const places = (walk < 0.5 ? [home] : seat(room.axis, size, space)).map((place) => ({ ...place, ...fit(person.name ?? '', size, place.space) }));
+    const places = (walk < 0.5 ? [home] : seat(room.axis, size, space)).map((place) => ({ ...place, ...fit(person.name ?? '', size, place.space, place.breaks) }));
     const name = places.reduce((best, place) => (place.size > best.size ? place : best));
     part.name.forEach((node, i) => set(node, {
       text: name.lines[i] ?? '', x: f(name.x), y: f(name.y + (i - (name.lines.length - 1) * name.lift) * name.size * 1.2), 'text-anchor': name.anchor, 'font-size': f(name.size),
