@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1070" role="img" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<title>Six small charts comparing separate calls with one call: Said what they could not know: apart 0, together 0; Private fact came out at the table: apart 30, together 42; Admitted the other was right: apart 19, together 21; Used the same words as others: apart 0.5, together 0.2; Distance between two people: apart 1.7, together 1.8; Exact numbers in the monologues: apart 2.2, together 1.9</title>
+<rect width="960" height="1070" fill="#15110d"/>
+<text x="40" y="64" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Said what they could not know</text>
+<text x="40" y="96" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">lines out of nine</text>
+<path d="M110 296H390M110 156H390" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="250.0" y="149" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">1</text>
+<text x="250.0" y="317" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0M110 296.0L390 296.0" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M110 296.0L390 296.0" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="110" cy="296.0" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="96" y="305.0" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">0</text>
+<text x="110" y="326" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="390" cy="296.0" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="404" y="305.0" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">0</text>
+<text x="390" y="326" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="500" y="64" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Private fact came out at the table</text>
+<text x="500" y="96" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">percent of the five people</text>
+<path d="M570 296H850M570 156H850" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="710.0" y="149" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">80</text>
+<text x="710.0" y="317" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M570 156.0L850 191.0M570 261.0L850 226.0M570 261.0L850 226.0M570 261.0L850 191.0M570 261.0L850 261.0M570 226.0L850 226.0M570 261.0L850 261.0M570 296.0L850 296.0M570 261.0L850 191.0M570 191.0L850 156.0" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M570 243.5L850 222.5" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="570" cy="243.5" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="556" y="252.5" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">30</text>
+<text x="570" y="326" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="850" cy="222.5" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="864" y="231.5" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">42</text>
+<text x="850" y="326" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="40" y="394" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Admitted the other was right</text>
+<text x="40" y="426" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">percent of the answers</text>
+<path d="M110 626H390M110 486H390" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="250.0" y="479" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">40</text>
+<text x="250.0" y="647" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M110 538.5L390 538.5M110 582.2L390 582.2M110 538.5L390 582.2M110 582.2L390 494.8M110 582.2L390 494.8M110 582.2L390 582.2M110 582.2L390 494.8M110 582.2L390 538.5M110 538.5L390 582.2M110 494.8L390 626.0" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M110 560.4L390 551.6" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="110" cy="560.4" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="96" y="569.4" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">19</text>
+<text x="110" y="656" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="390" cy="551.6" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="404" y="560.6" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">21</text>
+<text x="390" y="656" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="500" y="394" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Used the same words as others</text>
+<text x="500" y="426" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">percent of a monologue</text>
+<path d="M570 626H850M570 486H850" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="710.0" y="479" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">2</text>
+<text x="710.0" y="647" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M570 581.9L850 607.1M570 626.0L850 626.0M570 607.8L850 626.0M570 591.0L850 616.9M570 521.0L850 593.1M570 607.1L850 626.0M570 617.6L850 626.0M570 607.8L850 518.9M570 513.3L850 616.9M570 626.0L850 626.0" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M570 590.3L850 608.5" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="570" cy="590.3" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="556" y="599.3" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">0.5</text>
+<text x="570" y="656" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="850" cy="608.5" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="864" y="617.5" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">0.2</text>
+<text x="850" y="656" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="40" y="724" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Distance between two people</text>
+<text x="40" y="756" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">0 same place, 4 opposite ends</text>
+<path d="M110 956H390M110 816H390" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="250.0" y="809" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">3</text>
+<text x="250.0" y="977" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M110 884.6L390 872.0M110 878.1L390 881.3M110 853.3L390 853.3M110 868.7L390 872.0M110 893.9L390 887.4M110 859.4L390 859.4M110 887.4L390 887.4M110 872.0L390 865.9M110 881.3L390 878.1M110 872.0L390 872.0" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M110 875.3L390 872.9" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="110" cy="875.3" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="96" y="884.3" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">1.7</text>
+<text x="110" y="986" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="390" cy="872.9" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="404" y="881.9" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">1.8</text>
+<text x="390" y="986" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="500" y="724" font-size="25" font-weight="600" text-anchor="start" fill="#f3e8d6">Exact numbers in the monologues</text>
+<text x="500" y="756" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">per hundred characters</text>
+<path d="M570 956H850M570 816H850" stroke="#45392e" stroke-width="1" fill="none"/>
+<text x="710.0" y="809" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">4</text>
+<text x="710.0" y="977" font-size="17" font-weight="400" text-anchor="middle" fill="#b9a88f">0</text>
+<path d="M570 874.1L850 883.5M570 855.2L850 881.1M570 876.5L850 870.2M570 900.7L850 889.9M570 833.5L850 856.6M570 862.2L850 870.6M570 889.1L850 906.6M570 912.2L850 915.0M570 897.2L850 906.3M570 896.9L850 908.8" stroke="#8a765f" stroke-width="1.5" fill="none"/>
+<path d="M570 879.7L850 888.8" stroke="#f0b35f" stroke-width="4" fill="none"/>
+<circle cx="570" cy="879.7" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="556" y="888.7" font-size="26" font-weight="600" text-anchor="end" fill="#f3e8d6">2.2</text>
+<text x="570" y="986" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">apart</text>
+<circle cx="850" cy="888.8" r="7" fill="#f0b35f" stroke="#15110d" stroke-width="2"/>
+<text x="864" y="897.8" font-size="26" font-weight="600" text-anchor="start" fill="#f3e8d6">1.9</text>
+<text x="850" y="986" font-size="20" font-weight="400" text-anchor="middle" fill="#b9a88f">together</text>
+<text x="40" y="1030" font-size="20" font-weight="400" text-anchor="start" fill="#b9a88f">A thin line is one topic, the strong line the average of 10.</text>
+</svg>

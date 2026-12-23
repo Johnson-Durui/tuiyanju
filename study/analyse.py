@@ -26,6 +26,7 @@ from tuiyanju.session import Session, load_log  # noqa: E402
 from tuiyanju.text import fold  # noqa: E402
 
 RUN = 6  # characters in a row that make two texts "say the same"
+WROTE = {"apart": ("room", "turn"), "together": ("all rooms", "all turns")}  # the calls behind each arm
 
 # ── what is counted in the monologues ────────────────────────────────────────
 
@@ -131,7 +132,16 @@ def verdict(case: Case, what: str, question: str) -> str:
     return winners.pop() if len(winners) == 1 else "neither"
 
 
-def summarise(cases: list[Case], logs: list[list[dict]]) -> dict:
+def cost(logs: list[list[dict]], arm: str) -> dict[str, float]:
+    """What one topic takes: how many calls, and how many characters went in and out."""
+    calls = [call for log in logs for call in log if call["act"] in WROTE[arm]]
+    characters = sum(
+        len(call["answer"] or "") + sum(len(part["content"]) for part in call["messages"]) for call in calls
+    )
+    return {"calls": round(len(calls) / len(logs), 1), "characters": round(characters / len(logs))}
+
+
+def summarise(cases: list[Case], logs: list[list[dict]], control: list[dict] = ()) -> dict:
     values = {arm: [measure(case, arm) for case in cases] for arm in ARMS}
     measures = {}
     for name in values["apart"][0]:
@@ -160,6 +170,12 @@ def summarise(cases: list[Case], logs: list[list[dict]]) -> dict:
         # Was the first arm really apart? Looked up in the requests themselves.
         "leaks": sum(len(leaks(case.apart, log)) for case, log in zip(cases, logs, strict=True)),
         "unproved": {arm: sum(case.checked[arm]["unproved"] for case in cases) for arm in ARMS},
+        "control": {
+            "planted": len(control),
+            "found": sum(bool(one["found"]) for one in control),
+            "others": sum(len(one["others"]) for one in control),
+        },
+        "cost": {arm: cost(logs, arm) for arm in ARMS},
         "measures": measures,
         "judge": judged,
     }
@@ -186,6 +202,9 @@ SAY = {
         "head": "| 代码数的 | 分开 | 合写 | {n} 个话题里 |", "more": "分开高 {apart}，合写高 {together}，一样 {equal}",
         "judged": "| 模型盲评，两种顺序都选它才算 | 分开 | 合写 | 分不出 |",
         "made": "{models}，{dates}，{n} 个话题，{calls} 次调用。",
+        "control": "把别人的底细埋一句到合写的桌上，再照样找一遍：埋了 {planted} 句，找到 {found} 句，误报 {others} 句。",
+        "cost": "写完一个话题的独白和对话，分开要 {apart[calls]:g} 次调用，来回 {apart[characters]:,} 个字；"
+        "合写要 {together[calls]:g} 次，{together[characters]:,} 个字。",
         "alt": "六张小图比较分开调用和一次写完：",
         "lines": "每条细线是一个话题，粗线是 {n} 个话题的平均。",
     },
@@ -208,6 +227,11 @@ SAY = {
         "more": "apart higher in {apart}, together in {together}, equal in {equal}",
         "judged": "| Blind verdict, counted only if it holds in both orders | apart | together | no difference |",
         "made": "{models}, {dates}, {n} topics, {calls} calls.",
+        "control": "With one private fact of somebody else planted in each table that came out of one call, and the "
+        "same search again: {planted} planted, {found} found, {others} false alarms.",
+        "cost": "Writing the monologues and the conversation of one topic takes {apart[calls]:g} calls apart, "
+        "{apart[characters]:,} characters in and out, and {together[calls]:g} calls together, "
+        "{together[characters]:,} characters.",
         "alt": "Six small charts comparing separate calls with one call:",
         "lines": "A thin line is one topic, the strong line the average of {n}.",
     },
@@ -234,6 +258,9 @@ def table(result: dict, lang: str) -> str:
         "dates": " – ".join(result["dates"]),
         "calls": result["calls"],
     }
+    lines += ["", say["cost"].format(**result["cost"])]
+    if result["control"]["planted"]:
+        lines += ["", say["control"].format(**result["control"])]
     return "\n".join([*lines, "", say["made"].format(n=n, **facts)])
 
 
@@ -338,7 +365,8 @@ def main(argv: list[str] | None = None) -> int:
     made.add_argument("--data", type=Path, default=HERE / "data")
     made.add_argument("--out", type=Path, default=HERE)
     args = made.parse_args(argv)
-    files = sorted(path for path in args.data.glob("*.json") if not path.name.endswith(".calls.json"))
+    control = args.data / "control.json"
+    files = sorted(path for path in args.data.glob("*.json") if "." not in path.stem and path != control)
     cases = [Case.model_validate_json(path.read_text(encoding="utf-8")) for path in files]
     whole = [case for case in cases if len(case.judged) == 4 and len(case.checked) == 2]
     for case in cases:
@@ -348,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
         print("  没有可以算的数据。先跑 python study/run.py", file=sys.stderr)
         return 1
     logs = [load_log(path) for path, case in zip(files, cases, strict=True) if case in whole]
-    result = summarise(whole, logs)
+    result = summarise(whole, logs, json.loads(control.read_text("utf-8")) if control.is_file() else [])
     put(args.out / "result.json", json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     for lang in SAY:
         for sky in INKS:

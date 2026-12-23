@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from xml.etree import ElementTree
@@ -11,7 +12,8 @@ from xml.etree import ElementTree
 import pytest
 
 from tuiyanju import prompts
-from tuiyanju.session import Axis, Person, Room, Session, Turn
+from tuiyanju.session import Axis, Person, Room, Session, Turn, load_log
+from tuiyanju.text import first_object
 
 from .fake import NAMES, Fake, no_sleep, stream
 
@@ -19,6 +21,7 @@ STUDY = Path(__file__).parents[1] / "study"
 sys.path.insert(0, str(STUDY))
 
 import analyse  # noqa: E402
+import control  # noqa: E402
 import run  # noqa: E402
 
 MARKS = '{"stance": {"a1": 1, "a2": 0, "a3": -1}, "line": "底线"}'
@@ -242,6 +245,42 @@ def test_evidence_counts_only_if_it_is_where_the_judge_says():
     assert len(run.read_evidence(told, table)["told"]) == 1, "one person has one secret"
 
 
+class Finder(Writer):
+    """Finds the planted line, and reports line 3 again although by then everybody has heard it."""
+
+    def check(self, ask: str) -> str:
+        find = {"n": 2, "words": "密knows何", "of": "何丽娟", "source": "密knows何"}
+        return json.dumps({"told": [], "strange": [find, {**find, "n": 3}]})
+
+
+async def test_a_planted_secret_is_found(tmp_path, monkeypatch):
+    await study(Writer(), tmp_path)
+    case = run.Case.model_validate_json((tmp_path / "01.json").read_text("utf-8"))
+    owner = next(person.id for person in case.apart.people if person.name == "何丽娟")
+    seed = {"id": "01", "n": 2, "of": owner, "add": "，密knows何。"}
+    monkeypatch.setattr(control, "SEEDS", tmp_path / "planted.jsonl")
+    lines = [json.dumps(one, ensure_ascii=False) for one in (seed, {**seed, "id": "02"})]
+    control.SEEDS.write_text("\n".join(lines), encoding="utf-8")
+    options = ["--data", str(tmp_path), "--model", "fake-1", "--base-url", "http://fake.test/v1"]
+    fake = Finder()
+    for _ in range(2):  # the second time there is nothing left to ask
+        assert await control.main(options, transport=fake.transport, sleep=no_sleep) == 0
+    assert [request["kind"] for request in fake.requests] == ["check"]
+    assert "密knows何。" in fake.requests[0]["text"]
+    [result] = json.loads((tmp_path / "control.json").read_text("utf-8"))
+    assert [one["n"] for one in result["found"]] == [2]
+    assert result["others"] == [] and result["unproved"] == 1
+    data = json.loads((tmp_path / "01.json").read_text("utf-8"))
+    assert data == json.loads(case.model_dump_json()), "the data stay as they are"
+
+    (tmp_path / "README.md").write_text("<!-- results -->\n<!-- /results -->\n", encoding="utf-8")
+    assert analyse.main(["--data", str(tmp_path), "--out", str(tmp_path)]) == 0
+    assert "埋了 1 句，找到 1 句，误报 0 句" in (tmp_path / "README.md").read_text("utf-8")
+
+    with pytest.raises(ValueError, match="knows this"):
+        control.plant(case, {**seed, "n": next(turn.n for turn in case.turns if turn.by == owner)})
+
+
 def test_the_measures():
     same = "上个月我在门口数过一回，"
     twins = scene(same + "人很多。", same + "车很少。", "完全不同的一段话，讲的是别的事情。")
@@ -280,3 +319,26 @@ def test_the_topics():
     topics = [json.loads(line) for line in (STUDY / "topics.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [topic["id"] for topic in topics] == [f"{n:02}" for n in range(1, 11)]
     assert all(topic["topic"].endswith("？") and topic["context"].endswith("。") for topic in topics)
+
+
+def test_the_published_numbers_come_from_the_published_data(tmp_path):
+    for page in STUDY.glob("README*.md"):
+        shutil.copy(page, tmp_path)
+    assert analyse.main(["--out", str(tmp_path)]) == 0
+    made = sorted(path.name for path in tmp_path.iterdir())
+    assert len(made) == 7
+    for name in made:
+        assert (tmp_path / name).read_text("utf-8") == (STUDY / name).read_text("utf-8"), name
+
+
+def test_the_published_control_can_be_replayed():
+    data = STUDY / "data"
+    results = json.loads((data / "control.json").read_text("utf-8"))
+    seeds = [json.loads(line) for line in control.SEEDS.read_text("utf-8").splitlines()]
+    answered = {call["act"]: call for call in load_log(data / "control.json") if not call["error"]}
+    assert len(answered) == len(seeds) == len(results) == 10
+    for seed, result in zip(seeds, results, strict=True):
+        case = run.Case.model_validate_json((data / f"{seed['id']}.json").read_text("utf-8"))
+        scene, call = control.plant(case, seed), answered[f"control {seed['id']}"]
+        assert call["messages"] == run.knows(scene)
+        assert control.sort(run.read_evidence(first_object(call["answer"]), scene), seed) == result
