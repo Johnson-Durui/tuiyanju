@@ -210,7 +210,11 @@ function remember(scene) {
 
 /** A finished live session is a recording like any other as soon as somebody jumps in it. */
 function settle() {
-  if (now.live && now.live.state !== 'running') { now.live = null; now.source = 'here'; rescore(now); }
+  if (!now.live || now.live.state === 'running') return;
+  now.trouble ??= now.live.trouble; // why it stopped is known only to whoever was listening
+  now.live = null;
+  now.source = 'here';
+  rescore(now);
 }
 
 /** Put the clock on a moment. A single line is shown complete and waits, an act plays from its beginning. */
@@ -389,7 +393,7 @@ function draw(seconds) {
   const state = {
     session, times, t: now.t, scene, view, live, lang, source: now.source, playing: now.playing && now.t < limit(), speed: now.speed,
     planned: now.planned, still: reduced.matches, receipts: Boolean(now.calls),
-    trouble: bad && { ...bad, text: say(bad.code === 'report_cut' ? 'warning.report_cut' : `error.${bad.code}`, bad), again: server && now.source === 'here' ? resume : null },
+    trouble: bad && { ...bad, text: say(bad.code === 'report_cut' ? 'warning.report_cut' : `error.${bad.code}`, bad), again: server && now.source === 'here' && !session.finished ? resume : null },
   };
   page.draw(state);
   dock.draw(state);
