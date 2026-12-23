@@ -51,6 +51,39 @@
    "by": "Linda Marsh",
    "words": "What I haven't told anybody is I remortgaged Ray's half of the building last winter.",
    "calls": true
+  },
+  {
+   "id": "delivery",
+   "lang": "en",
+   "topic": "Should our estate keep delivery riders out and have all food left on a rack at the main gate?",
+   "people": 5,
+   "room": 2,
+   "by": "Han Zhiguo",
+   "words": "I have been through the management's accident book. Four entries in two years. Deliveries, only the one, last month. The other three were residents' own scooters.",
+   "calls": true,
+   "translated": true
+  },
+  {
+   "id": "graduates",
+   "lang": "en",
+   "topic": "Now that our company uses AI, do we still hire graduates this year?",
+   "people": 5,
+   "room": 5,
+   "by": "Wei Dong",
+   "words": "Review? The stuff after ten at night, not quite half of it, I ran my eye over it and clicked approve.",
+   "calls": true,
+   "translated": true
+  },
+  {
+   "id": "hometown",
+   "lang": "en",
+   "topic": "My parents want to sell the family flat to pay the deposit on a place for me. Should I accept?",
+   "people": 5,
+   "room": 3,
+   "by": "Zhou Qian",
+   "words": "She said, don't you tell your brother. I said oh, and went back to my room and closed the page about the entrance exam.",
+   "calls": true,
+   "translated": true
   }
  ]
 }

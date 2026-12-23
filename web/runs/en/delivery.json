@@ -1,0 +1,286 @@
+{
+ "version": 3,
+ "id": "delivery",
+ "lang": "en",
+ "translated_from": "zh",
+ "topic": "Should our estate keep delivery riders out and have all food left on a rack at the main gate?",
+ "context": "1,200 households. From the south gate to the farthest block is about six minutes on foot. Last month a child was knocked down at the entrance to a block by a food courier's electric scooter. No serious injury. The residents' group chat has been arguing about it for a month.",
+ "size": "normal",
+ "recorded": {
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "how": "21 separate model calls: every monologue, every line at the table and every slip is its own.",
+  "calls": 21
+ },
+ "finished": true,
+ "surface": "On the surface it's about whether delivery scooters may come into the estate, and whether food goes to your door or to a rack at the south gate.",
+ "real": "Underneath it's about who pays for safety downstairs: who gets landed with the last six minutes on foot, the price of a lost meal and the abuse at the barrier, and whether anybody speaks up for the ones who can't bear it.",
+ "axes": [
+  {
+   "id": "a1",
+   "left": "Children's safety downstairs comes first",
+   "right": "Daily life has to work as well"
+  },
+  {
+   "id": "a2",
+   "left": "One rule for everybody",
+   "right": "Exceptions for those who struggle"
+  },
+  {
+   "id": "a3",
+   "left": "You were paid, so bring it to the door",
+   "right": "You ordered it, you walk a few steps"
+  }
+ ],
+ "people": [
+  {
+   "id": "p1",
+   "name": "Zhou Min",
+   "age": 36,
+   "who": "Works the payments window at a hospital, on rotating shifts. Lives in a block in the middle of the estate. The boy who was hit last month is her son.",
+   "stake": "If it goes through, her son can play downstairs by himself after school and she can stop checking her phone at work. If it doesn't, somebody has to be with him every day, and she has to beg her boss for other shifts, which costs her more than 800 yuan a month in night pay.",
+   "fear": "That people will use the words 'no serious injury' to turn the page, and only think of doing something when the next child is badly hurt.",
+   "knows": "The scooter wasn't speeding. The rider had stopped at the entrance without switching off, was looking down at his phone to ask for the door number, his hand caught the throttle, and it shot forward by itself. The whole group chat says he was going too fast. She saw it, and she hasn't put them right.",
+   "blind": "After a night shift she often orders in as well, right up to her door. She has always felt that the danger comes with other people's orders, and has never counted her own.",
+   "voice": "Talks fast, in short sentences, with times and details, as if she were checking a receipt at her window. When she gets heated she asks back: 'So when, then?' No patience for big principles.",
+   "why": "It began with her child. Whether she gives any ground decides whether anyone in the group chat still dares to talk about a compromise.",
+   "absent": false,
+   "room": {
+    "text": "The seventeenth of last month. Ten to five in the afternoon. My son was coming home from school and a delivery scooter hit him, right at our entrance. I was just behind him, ten metres or so. Took a big patch of skin off his knee. Three hundred and twenty for the X-ray.\n\nThe whole group chat says it was speeding. I haven't said a word. But I saw it. The scooter was standing still. He hadn't switched it off. He had his head down, on the phone, asking for the door number, his hand caught the throttle and it shot off by itself. I didn't say so, because the minute I do, somebody says well, it was an accident then, and that's that. But if a parked one can run a child over, what good is a speed limit?\n\nNow somebody has to be with him every single day. My mother-in-law did a week of it. Her legs hurt, she's stopped. So I have to go and beg my boss for other shifts. That's more than eight hundred a month in night pay. Nearly ten thousand a year. Who's making that up to me?\n\nSomebody keeps posting \"no serious injury\" in the group. I see those words and I could scream. So when, then? When I'm at my window taking the deposit for my own son's hospital bed?\n\nSouth gate to the last block, six minutes. I do two or three people at my window in that time. Soup's gone cold? Microwave. What the old people with bad legs do, I haven't worked out yet. Just don't make an exception. Make one, and they all come riding in again.",
+    "stance": {
+     "a1": -2,
+     "a2": -1,
+     "a3": 1
+    },
+    "line": "Delivery scooters can't ride up to the entrances any more"
+   },
+   "exit": {
+    "stance": {
+     "a1": -2,
+     "a2": 0,
+     "a3": 1
+    },
+    "moved_by": "p5",
+    "moved_quote": "Yesterday lunchtime I ordered winter melon soup. Stick in one hand, soup in the other, and no hand left for the rail on the stairs.",
+    "unsaid": "The scooter was standing still that day. He hadn't switched it off. He had his head down, on the phone, asking for the door number, and it only shot off when his hand caught the throttle. Sun Liang was sitting right across from me. It was on the tip of my tongue and I swallowed it. I was afraid Chairman Han would come in with \"so it was an accident\", and then it's nobody's job again.",
+    "next": "Go through the rota and see which days this week I can be downstairs at half past four to meet him."
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Han Zhiguo",
+   "age": 61,
+   "who": "Retired from the equipment department of a state-owned company, now chairs the owners' committee. Every morning he sees residents in a small office upstairs in the management building.",
+   "stake": "How the proposal is worded and when it goes to a vote both pass through his hands. If it works, his word counts for something. If it goes wrong, he can forget about collecting enough votes for the lift overhaul after New Year, the one thing he most wants to get done as chairman.",
+   "fear": "That the estate splits into two camps, and from then on half of it votes against whatever anybody puts forward.",
+   "knows": "He has been through the management's accident book. In two years there are four entries for electric scooters hitting people. Three were residents' own scooters; only last month's was a delivery. He closed the book, put it back, and told no one.",
+   "blind": "He takes his own silence for steadiness, and can't see that people have long read it as a bad conscience.",
+   "voice": "Slow, likes to count off one, two, three. Often says 'let's go by the procedure' and 'you have to look at this from both ends'. Talks about rules and about what comes first. Asked something awkward, he says he'll go away and look into it; he seldom says a plain yes or no.",
+   "why": "He decides which options get printed on the ballot, and the accident book he has seen could turn the whole argument round.",
+   "absent": false,
+   "room": {
+    "text": "Let's go by the procedure on this. I have three points.\n\nFirst. The day the child was hurt I went down to see. He was sitting on the entrance steps, crying, with a hole in the knee of his trousers. His grandmother took hold of my sleeve and asked me, Chairman Han, are you going to do something or aren't you. I said I would, I said I'd look into it. That was a month ago. Every day somebody calls me out by name in the group chat, and I don't answer. If the chairman takes sides first, how is anybody to run a vote after that?\n\nSecond. You have to look at this from both ends. South gate to the last block, I've walked it with a watch. Six minutes, people say. My knees are bad; it took me nearly nine. Old Zhou in block three can hardly walk and depends on the lunch that's brought to him. Send him to a rack at the gate and the soup is cold. People like that should be put on a list, and theirs should be brought up.\n\nThird. I have been through the management's accident book. Four entries in two years. Deliveries, only the one, last month. The other three were residents' own scooters. I closed it and put it back and haven't mentioned it to a soul, because if I do, both sides start all over again. But a proposal that speaks only of deliveries doesn't sit right with me either. Should it perhaps say that no scooter of any kind rides up to the entrances? I shall have to look into that.\n\nIn any case there's no hurry about a vote. After New Year I need the numbers for the lift overhaul. If we tear each other to pieces now over a boxed lunch, whose door do I knock on for a signature then?",
+    "stance": {
+     "a1": -1,
+     "a2": 1,
+     "a3": 0
+    },
+    "line": "Nothing goes to an early vote until the proposal covers everything"
+   },
+   "exit": {
+    "stance": {
+     "a1": -1,
+     "a2": 1,
+     "a3": 0
+    },
+    "moved_by": null,
+    "moved_quote": null,
+    "unsaid": "The stone bollards were me. I signed for them last autumn. The block on the north side complained about the noise and came to see me twice. Sun Liang asked me to my face who had them put there, and I looked into my tea and didn't take it up. And that those three entries in the book were residents' own scooters, I didn't dare mention that either.",
+    "next": "At the office first thing tomorrow, before anything else, find the form I signed last year for the bollards and look at it."
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Liu Changshun",
+   "age": 53,
+   "who": "Day guard at the south gate, seven in the morning to seven at night. Works the barrier, signs people in, looks after whatever gets left there.",
+   "stake": "If there really is a ban, stopping riders, minding the rack and hunting for lost meals all land on him, for not a yuan more. If there isn't, he can go on lifting the barrier the way he always has and sit down to a hot lunch.",
+   "fear": "That one day somebody shouts at him until he can't hold it in and he lays a hand on them, and the job, and the bed that comes with it, are gone the same day.",
+   "knows": "One lunchtime he kept a tally in chalk on the wall of his hut. Between half past eleven and one, more than 190 delivery scooters came in, and he was the only man on the gate. If he really stopped them one by one, the queue would reach the road.",
+   "blind": "He waves people through when he knows the face, and thinks that's just being decent. It has never struck him that in his hands the rule turned into a matter of who you know long ago.",
+   "voice": "Loud and rambling. Likes to start with 'take yesterday' and strings one example after another. Laughs at himself a little; every grumble ends with 'I'm just the man on the gate.'",
+   "why": "However well a rule is written, in the end he stands at the gate alone and carries it out. Only he knows whether it can be done.",
+   "absent": false,
+   "room": {
+    "text": "Take yesterday. Just gone twelve, I've barely got the lid off my lunch, and there's three of them outside leaning on the horn. Out I go with a mouthful of potato to lift the barrier, and when I'm back it's stone cold. Ban them, you say. Fine! Who stops them? Me. Who minds the rack? Me. Somebody walks off with the wrong hotpot, who gets the earful? Me again. Any more money in it? Nobody's mentioned that.\n\nOne lunchtime I kept a tally in chalk on the wall of the hut. Half eleven to one, a hundred and ninety-odd deliveries came in, and one of me on the gate. Stop them one at a time and the queue's out on the main road.\n\nThat kid getting hit, I don't feel good about it either. When I see one going fast I shout at him. But the ones who come every day, I know them all. There's a lad who calls out Uncle Liu whenever he sees me, brought me iced water in the summer. Keep him outside? I can't get the words out. And there's an old lady in block nine who can barely walk. You want her coming down to the gate for a bowl of porridge?\n\nI'm loud and I've got a temper. Somebody jabbing a finger in my face every lunchtime, one day I can't hold it and give him a shove, and that's the job gone, same day. I live here too, it comes with the job. Where do I take my bedding? If you really want a rack, get me another man for lunchtimes first. No man, don't come to me. Ah, what am I telling you all this for. I'm just the man on the gate.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": -1
+    },
+    "line": "No extra man at lunchtime, no me stopping scooters on my own"
+   },
+   "exit": {
+    "stance": {
+     "a1": 0,
+     "a2": 2,
+     "a3": -1
+    },
+    "moved_by": "p1",
+    "moved_quote": "From half past four to six, not one scooter comes in. They walk.",
+    "unsaid": "When Chairman Han told me to write him a note I went hot in the face. I don't write well, and I was scared that once it's on paper it counts as me saying I'll stop them. Around half four there's fewer of them, I might manage it. But if somebody really jabs a finger in my face I'm scared I'll hit him. I didn't dare say that one.",
+    "next": "Find a bit of paper and write the note, one extra man at lunchtime and one at half past four, take it over tomorrow morning"
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Sun Liang",
+   "age": 29,
+   "who": "Delivery rider, more than two years in this part of town. At lunch and dinner he has six or seven orders on the scooter at a time.",
+   "stake": "A rack would save him seven or eight minutes an order, four or five more orders every lunchtime. But if a meal goes missing or cold after he's put it down, or the customer insists on having it brought up, the refund and the bad review are his as well.",
+   "fear": "That a meal disappears after he has tapped 'delivered' and he can't prove a thing, that enough complaints pile up to get his account suspended, and that he can't pay the loan on his scooter.",
+   "knows": "Last autumn the lane on the north side of the estate was closed off with two stone bollards. Ever since, every scooter for the blocks at the back has had to go round past the slide and the entrances. They never used to go that way at all.",
+   "blind": "He keeps saying he rides carefully and has never touched anyone. Looking at his phone for the next order while he rides doesn't count for him, because everybody around him does it.",
+   "voice": "Starts on the sums the moment he opens his mouth: minutes, yuan, orders, one string of numbers after another. Leaves sentences unfinished, often begins with 'do the sums, mate', and when he gets to the platform he gives a sour laugh and goes no further.",
+   "why": "The ban is about him, yet he's no owner here and has no vote. And he isn't altogether against it, which nobody expected.",
+   "absent": false,
+   "room": {
+    "text": "Do the sums, mate. South gate to the last block, six minutes. There and back, twelve. And I've still got six orders on the scooter. Put it on a rack, I save seven, eight minutes an order, that's four, five more orders a lunchtime, four yuan something each, so twenty-odd yuan. Course I'd use the rack.\n\nBut a meal goes missing, whose is that? Last month, a different estate, a rack there too. Fish with pickled cabbage, forty-six yuan. I took the photo, I tapped delivered, the customer comes down and says there's nothing there. I paid. Eleven orders I did that lunchtime, four or five of them for nothing. Appeal? The platform... heh, never mind. My loan's thirteen hundred a month. One week suspended and I can't make it.\n\nAnd then there's customers who put \"MUST be brought upstairs\" in the notes, and the gate won't let me in. Who gets the bad review? Me, who else.\n\nThat thing with the kid, I heard about it. Wasn't me. Two years and more, I've never touched anyone. But here's something I bet nobody's brought up in your group. Last autumn somebody blocked the lane on the north side with two stone bollards. For the back blocks we always went that way, two minutes, nowhere near the slide. Now it's all round by the slide and past the entrances. Twelve o'clock, that's dozens of scooters squeezing through there. Shift one of those bollards, wouldn't that do it too?\n\nIf you really want a rack, fine, put up a camera. I take my photo, I'm off, and if it goes missing after that, don't come to me.",
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 1
+    },
+    "line": "I'll use the rack and take a photo, but if it goes missing I'm not paying"
+   },
+   "exit": {
+    "stance": {
+     "a1": 0,
+     "a2": 1,
+     "a3": 1
+    },
+    "moved_by": "p1",
+    "moved_quote": "My son's out of school at half past four, that's exactly when he gets to our door, and it's schoolbags in front of him and schoolbags behind.",
+    "unsaid": "Zhou Min, that afternoon on the seventeenth I went past your door twice as well. I didn't dare say it at the table, I thought you'd pin it on me. Walking in at ten to five, all right, I said yes to that. But say they give me five orders and three are at the back. Once round on foot is close on twenty minutes. What they dock me for being late, who gives me that?",
+    "next": "Be outside the south gate at half past ten tomorrow and see if they give me Auntie's order."
+   }
+  },
+  {
+   "id": "p5",
+   "name": "He Guifen",
+   "age": 72,
+   "who": "Retired textile worker. Lives alone on the fourth floor of the block farthest from the south gate, has walked with a stick since her stroke, and orders one meal a day on her phone, at lunchtime.",
+   "stake": "Without a ban, a hot meal is put into her hands every day. With one, it's the better part of an hour there and back, and in wind and rain nothing but plain buns, or else leaving the home she has lived in for twenty years.",
+   "fear": "Having to ask people for a favour every day just to eat, her son finding out that she can't manage by herself, and being put in a home.",
+   "knows": "This spring she slipped in the kitchen and lay there for nearly an hour, unable to get up. The young man who brought her food heard something, called to her to push the key out under the door, came in and helped her to her feet. She has told nobody and is keeping it even from her son.",
+   "blind": "She thinks that by keeping quiet she isn't being a burden. She doesn't know that because she says nothing, everybody does their sums as if there were no one like her on the estate.",
+   "voice": "Soft and slow. Starts with 'I'm fine, you decide', goes round by way of small everyday things, and only then lets the truth out. She doesn't argue; she just tells you how some day or other went, and stops short where it matters.",
+   "why": "She isn't in the residents' group chat. In a month of arguing nobody has asked her, and for her that six-minute walk simply can't be done.",
+   "absent": false,
+   "room": {
+    "text": "I'm fine, you decide. A child was hurt, something has to be done about that. It makes me shake inside just to hear it.\n\nI'm in the very last block, fourth floor, twenty years now. At lunchtime I order one meal on the phone, a bit over ten yuan, one meat, one vegetable, and it's still too hot to hold when it comes. I eat half and warm up the other half at night. When I was minding looms at the mill I walked miles and miles in a shift, and my legs never knew what tired was. Now I've got a stick. To that rack at the south gate and back is the better part of an hour, and the food's long cold. And soup to carry on top of that, I can't hold it. If it rains I'd just have a plain bun. Ask a neighbour to bring it, one day, two days, yes. Every day, I couldn't bring myself to ask.\n\nThis spring I slipped in the kitchen... I was down for nearly an hour. I couldn't get up. The young man with the food heard something at the door and called to me, Auntie, push the key out under the door. So I shuffled over, bit by bit. He came in and got me up, and he put my lunch on the table for me.\n\nI've not told anybody about that. My son doesn't know either. Don't you tell him. If he knew, he'd put me in a home.\n\nScooters not to ride in, that's all right. Let them walk in, up to my door, would that do? That's all I wanted to say. You decide.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": -1
+    },
+    "line": "My food has to be able to reach my door on the fourth floor"
+   },
+   "exit": {
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 0
+    },
+    "moved_by": "p4",
+    "moved_quote": "By the time I've done yours, the five after you are eating it cold",
+    "unsaid": "When Sun Liang said that somebody else would leave it at the gate and go, my palms went cold. In the spring, when I was lying on the kitchen floor, it was the young man with the food who heard me from the door. If I slip again, who's going to hear... I nearly said it. Then I was afraid it would get back to my son, and I swallowed it.",
+    "next": "Order at half past ten tomorrow morning, no soup to begin with, and see if it's Sun Liang who comes."
+   }
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "by": "p1",
+   "text": "I'll start. The seventeenth of last month, ten to five in the afternoon, at the entrance, the boy who got hit is my son. I was just behind him, ten metres or so, and I couldn't grab him. Big patch of skin off his knee, three hundred and twenty for the X-ray. In the group somebody keeps posting \"no serious injury\". Whoever it is knows who they are. Now somebody has to be with him every day after school. My mother-in-law did a week, her legs hurt, she can't do any more. So no scooters inside. Leave it at the south gate. Or tell me, when, then? When I'm at my window taking the deposit for my own son's hospital bed?",
+   "to": null,
+   "move": null,
+   "quote": null,
+   "why": "opens"
+  },
+  {
+   "n": 2,
+   "by": "p3",
+   "text": "Zhou Min, the business with your boy, I feel bad about it too. When I see one going fast I shout at him. But leave it at the south gate, you say, and at the south gate there's one of me! One lunchtime I kept a tally in chalk on the wall of the hut. Half eleven to one, a hundred and ninety-odd deliveries came in. I stop this one, the one behind's leaning on his horn, the queue's out on the main road, and you can't even turn in when you get home from work. Then somebody takes the wrong meal off the rack and it's me they come to. Get me another man for lunchtimes first, then talk about stopping them. I'm just the man on the gate.",
+   "to": "p1",
+   "move": "push",
+   "quote": "So no scooters inside. Leave it at the south gate.",
+   "why": "first"
+  },
+  {
+   "n": 3,
+   "by": "p2",
+   "text": "Changshun, I have to say a word about what comes first here. One: another man costs money. Whether that's from the management or from the shared fund, the owners have to sign for it. When we changed the barrier at the south gate the year before last, I went from door to door with a list. It took me more than a month to get enough names. And another thing: Zhou Min's boy was hit at ten to five in the afternoon. If you only get a man for lunchtimes, then at that hour it's still just you in the hut. Write me a note, how many extra hours, from when to when, bring it to my office in the morning, and I'll look into it.",
+   "to": "p3",
+   "move": "push",
+   "quote": "Get me another man for lunchtimes first, then talk about stopping them.",
+   "why": "first"
+  },
+  {
+   "n": 4,
+   "by": "p5",
+   "text": "I'm fine, you decide. Zhou Min, your mother-in-law's legs hurting so she can't fetch him, I know what that's like. No scooters inside, I agree to that. It's only what you said after it, the south gate... I'm in the very last block, fourth floor, with a stick. Down to the south gate and back again is the better part of an hour. Yesterday lunchtime I ordered winter melon soup. Stick in one hand, soup in the other, and no hand left for the rail on the stairs. The scooter stays outside and the young man walks in, up to my door, would that do? At lunchtime it's the one meal I have... There. You go on.",
+   "to": "p1",
+   "move": "add",
+   "quote": "So no scooters inside. Leave it at the south gate.",
+   "why": "first"
+  },
+  {
+   "n": 5,
+   "by": "p4",
+   "text": "Do the sums with me, Auntie. South gate to your block, six minutes. There and back, twelve, and that's not counting your four flights. I've got six orders on the scooter. By the time I've done yours, the five after you are eating it cold, and it's four yuan something an order. Those blocks at the back, we never used to go past the slide for them at all. North lane, two minutes, there. Last autumn it got blocked with two stone bollards, and that's why it's all round past the entrances now. Chairman Han, who had those bollards put there? Can one of them be shifted?",
+   "to": "p5",
+   "move": "push",
+   "quote": "The scooter stays outside and the young man walks in, up to my door",
+   "why": "first"
+  },
+  {
+   "n": 6,
+   "by": "p5",
+   "text": "You're right, Sun Liang. Making the five after me eat theirs cold, I wouldn't enjoy mine either. I was only thinking, those six orders of yours, that's right at noon, isn't it? I have my breakfast early, a bowl of porridge, and by ten I'm hungry. If I order at half past ten, is there room on your scooter then? Bring it early, I'll put a bowl over it and tuck it under the quilt, I can wait. And don't you climb all four floors. I'll hold on to the rail and come down to the second to meet you, I can manage down to the second... I won't order soup any more.",
+   "to": "p4",
+   "move": "add",
+   "quote": "I've got six orders on the scooter. By the time I've done yours, the five after you are eating it cold",
+   "why": "addressed"
+  },
+  {
+   "n": 7,
+   "by": "p4",
+   "text": "There is, Auntie. Half past ten I've got one order on, two at the most, sometimes none at all, I'm just sitting there outside the south gate. That time of day I'll walk in, fine by me. Two more floors is a minute, don't you come down to the second. With a stick, if you fall, whose fault's that? And have your soup, I can carry it. There's just one thing you've not counted. You order, and it doesn't have to come to me. Who gets it, that's the platform... heh. They send somebody else, he doesn't know you, he parks outside, sees it's six minutes on foot, leaves it at the gate and he's off. You order at half past ten and you get me, I'll bring it to your door. You get somebody else, that I really can't promise.",
+   "to": "p5",
+   "move": "yield",
+   "quote": "If I order at half past ten, is there room on your scooter then?",
+   "why": "addressed"
+  },
+  {
+   "n": 8,
+   "by": "p1",
+   "text": "Sun Liang, when it's quiet you'll walk in, you say. So what about ten to five? How many have you got on then? My son's out of school at half past four, that's exactly when he gets to our door, and it's schoolbags in front of him and schoolbags behind. At lunchtime he eats at school. How Auntie gets hers, you two sort that out, I won't stand in the way. From half past four to six, not one scooter comes in. They walk. And forget your bollards for now. Shift them, you come round by the north, and don't you still end up parked at an entrance? That's where he got hit, at the entrance. Two steps from the stairs.",
+   "to": "p4",
+   "move": "push",
+   "quote": "That time of day I'll walk in, fine by me",
+   "why": "quiet"
+  },
+  {
+   "n": 9,
+   "by": "p4",
+   "text": "Do the sums with me. Ten to five I've got two, three orders on. Walk in, all right, I'll take that. After half past five it's six or seven, and then I really can't afford to walk. The bollards, you've missed a step there. Parked at an entrance, yes. Whose entrance? For the last block I used to come in from the north, two minutes, and I never went near yours in the middle. Now for one order at the back I go past your door once on the way in and once on the way out. Seven orders on the scooter, three or four of them for the back. You work out how many scooters go past your door for nothing.",
+   "to": "p1",
+   "move": "push",
+   "quote": "Shift them, you come round by the north, and don't you still end up parked at an entrance?",
+   "why": "addressed"
+  }
+ ],
+ "report": "# In one sentence\nKeep the scooters farther from the children, and settle who carries the extra walking and the extra man on the gate.\n\n# What they argue about, and what's underneath\nThe group chat is arguing about whether riders may come in. Yet once they sat down at the table, not one of them was against protecting the children. Zhou Min wanted the scooters away from the entrances, and He Guifen said at once: \"No scooters inside, I agree to that\". What they got stuck on is the bill that comes afterwards. Leave the food at the south gate, and He Guifen with her stick needs the better part of an hour there and back. Have the riders walk in, and the meals for the next customers on Sun Liang's scooter go cold, and he gets docked for being late.\n\nStopping scooters takes people, too. Liu Changshun stands at the gate alone at lunchtime. By his own count, more than a hundred and ninety deliveries came in within an hour and a half. He wants another man first; Han Zhiguo says another man costs money, and money needs the owners' signatures. Zhou Min's family is already paying: her mother-in-law fetched the boy until her legs hurt, and her own change of shifts costs more than 800 yuan a month in night pay. Everyone is afraid that the bill will end up with them.\n\n# What happened at the table\nWhat changed things was the second time Zhou Min spoke: \"From half past four to six, not one scooter comes in. They walk.\" She had opened by wanting everything left at the south gate. Here that shrank to an hour and a half, and how lunch gets in she wouldn't stand in the way of.\n\nIt was He Guifen who made the opening. She told them about yesterday's winter melon soup: \"Stick in one hand, soup in the other, and no hand left for the rail on the stairs.\" Zhou Min took that in and gave ground: those who struggle can be an exception. He Guifen gave way as well. When Sun Liang said \"By the time I've done yours, the five after you are eating it cold\", she offered to order at half past ten and to do without the soup.\n\nSun Liang was won over by Zhou Min's \"schoolbags in front of him and schoolbags behind\" and agreed to walk in at ten to five. Liu Changshun moved a little towards the children too, because there are fewer scooters at half past four and he thinks he might be able to hold them.\n\nHan Zhiguo didn't move. He spoke only once at the table, told Liu Changshun to write a note, and said he would \"look into it\". When Sun Liang asked who had the bollards put there, he didn't take it up.\n\nOne thing is still open. Sun Liang says \"After half past five it's six or seven, and then I really can't afford to walk\". Zhou Min wants it to hold until six. That half hour is still hanging in the air.\n\n# What nobody said at the table\nZhou Min kept one thing back: the scooter was standing still that day. It wasn't switched off, the rider was looking down, on the phone, his hand caught the throttle, and only then did it shoot forward. She's afraid somebody will call it an accident, and then it's nobody's job again.\n\nHan Zhiguo kept back two. He signed for the stone bollards himself last autumn, because the block on the north side complained about the noise. And the accident book has four entries in two years, three of them residents' own scooters.\n\nSun Liang admits that he, too, went past Zhou Min's door twice on the afternoon of the seventeenth. He was afraid it would be pinned on him and didn't dare say so. In his room he had said that it wasn't him who hit the boy.\n\nPut these pieces together and the accident looks different. A scooter that stands at an entrance without being switched off can hurt someone. With the north lane blocked, everything for the blocks at the back goes round through the middle. Residents' own scooters have had accidents too. A rule only for deliveries leaves out a large part. A call for speed limits does nothing about a scooter that is standing still. The people who knew this were all sitting at the table, each of them swallowed it, and so everybody went on arguing about whether to let riders in.\n\nWhat the other two kept back is fear. Liu Changshun is afraid that if somebody jabs a finger in his face he'll hit them. He Guifen slipped in the kitchen in spring and lay there for nearly an hour, until the young man with her food heard something and helped her up. She's afraid it will get back to her son and he'll put her in a home. If the food goes on a rack, she also loses the one person who comes to her door every day.\n\nTheir reasons for keeping quiet are much alike: whoever tells the truth is the first to suffer for it.\n\n# Who holds the cards\nThe loudest is Zhou Min. It was her child, and the hours she proposed became the only plan at the table that anybody nodded to. But she can't get the money, and she has nobody to send.\n\nThe one who can really change the outcome is Han Zhiguo. The bollards, the vote, the signatures for another man all go through his hands. If he drags his feet, whatever the others have agreed comes to nothing.\n\nThe one nobody can get round is Liu Changshun. However finely the rule is written, he's the one who stands at the gate and stops them. He Guifen speaks softly, but a plan that leaves her without a meal won't hold.\n\nOne more is missing from the table: the platform. It hands out the orders and docks the pay for being late. What Sun Liang has agreed to doesn't count once another rider gets the order.\n\n# If you were one of them\n**1. For Han Zhiguo**\n- First step this week: put the signed form for the bollards and the accident book on the table for everyone to see, then go and talk to the block on the north side, move one bollard, and try it for a week.\n- What it costs: a scolding from both sides, and the north block may be at your door a third time.\n- When to stop: if there are no fewer scooters at the entrance of the middle block, or something dangerous happens on the north side, put it back.\n\n**2. For Zhou Min**\n- First step this week: say out loud that it was \"parked, and not switched off\", and ask for one more rule: whoever parks switches off and takes out the key, residents' scooters included. Start by trying half past four to half past five.\n- What it costs: somebody will say it was an accident, and after half past five the boy still needs someone with him.\n- When to stop: if scooters still ride up to the entrances after a few days of this, drop the trial and go back to the table.\n\n**3. For Liu Changshun**\n- First step this week: do write the note. Say clearly that it's one extra man at lunchtime and one at half past four, and add a last line: \"Until they're here, I stop nobody by myself.\"\n- What it costs: it's there in black and white, and people will come to you with it later.\n- When to stop: when the queue reaches the road, or you feel you can't keep your temper down, let them through and call the management.\n\n# What's fact and what's guesswork\n- **Fact**: The material given says 1,200 households, about six minutes on foot from the south gate to the farthest block, a child knocked down by a delivery scooter at the entrance to a block last month, no serious injury. Figures like the hundred and ninety-odd scooters and the four accidents were given by the characters themselves, and nobody has checked them.\n- **Inference**: That moving a bollard means fewer scooters past the middle block, that Liu Changshun can hold them alone at half past four, that a meal ordered at half past ten gets up to the fourth floor. None of the three has been tried.\n- **Feelings**: Zhou Min flares up at the words \"no serious injury\", Liu Changshun is afraid for his job, He Guifen is afraid of the home. That will steer how they choose, but it can't prove which plan is right.\n\nAll these people are played by a model and can't be used as survey data. If you really want to make a rule, go and ask the real residents, guards and riders on your own estate."
+}

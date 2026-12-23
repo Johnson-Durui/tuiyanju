@@ -1,0 +1,286 @@
+{
+ "version": 3,
+ "id": "graduates",
+ "lang": "en",
+ "translated_from": "zh",
+ "topic": "Now that our company uses AI, do we still hire graduates this year?",
+ "context": "A software company with 140 people that has taken on 8 graduates every year. This year two teams tried letting AI write code, and a team lead said 'one experienced developer with AI does the work of three'. The number of places gets decided tomorrow.",
+ "size": "normal",
+ "recorded": {
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "how": "21 separate model calls: every monologue, every line at the table and every slip is its own.",
+  "calls": 21
+ },
+ "finished": true,
+ "surface": "On the surface they argue about whether to take the usual 8 graduates this year, a few fewer, or none at all.",
+ "real": "Underneath it's about who gets the money that AI saves, who gets the extra work and the risk that come with it, and who pays for raising the experienced people of the years to come.",
+ "axes": [
+  {
+   "id": "a1",
+   "left": "Save this year's accounts first",
+   "right": "Raise the people for five years from now"
+  },
+  {
+   "id": "a2",
+   "left": "The trial worked, so act on it",
+   "right": "See the hidden bill first, then act"
+  },
+  {
+   "id": "a3",
+   "left": "Numbers have to follow the situation",
+   "right": "Once you've said it, it has to count"
+  }
+ ],
+ "people": [
+  {
+   "id": "p1",
+   "name": "Zhao Guoping",
+   "age": 51,
+   "who": "Founder and managing director. Out with clients by day, back in the office at night to read reports and sign. Tomorrow's number is his decision.",
+   "stake": "Without graduates he saves well over a million yuan a year and has a little more cash to breathe. But if he has judged it wrong, two or three years from now there's nobody senior he has raised himself, and he has to fight for people on the market at a high price.",
+   "fear": "Taking people on, and half a year later having to ask them in person to leave.",
+   "knows": "Last week his biggest client asked him to dinner and said straight out: you're using AI to write code now, so next year's renewal has to come down twenty per cent. He hasn't told anyone in the company.",
+   "blind": "He treats 'fewer people' as money already in his hand. He has never wondered how that figure was measured, or asked who ended up with the work that was saved.",
+   "voice": "Short sentences, the figure first and then the conclusion. Likes to say 'Do the sums for me'. When somebody's reasoning gets long he cuts in: 'So where does the money come from?'",
+   "why": "He signs for the places, and only he knows that a client has already started using AI to push the price down.",
+   "absent": false,
+   "room": {
+    "text": "Let me start with a figure. One graduate, salary plus social insurance plus computer and desk, a hundred and fifty, a hundred and sixty thousand a year. Eight of them, over 1.2 million. Both team leads told me, one experienced developer with AI does the work of three. So that's 1.2 million I save this year. Do the sums for me. Is that right or isn't it?\n\nThere's something I haven't told anyone in the company yet. Last week our biggest client asked me to dinner. The fish had just come when he said, you're all writing code with AI now, so next year's renewal comes down twenty per cent. I smiled and drank to his health, and then I went home and didn't sleep all night. He takes off twenty per cent and I take on eight more people. So where does the money come from?\n\nThe year before last there was a young man, seven months with us, and his project was gone. I had the talk with him myself. He asked me, Mr Zhao, what did I do wrong? I had no answer. I don't want to say those things eight more times.\n\nBut old Zhou came to us straight from university as well. Nine years of bringing him on, and now our biggest systems all rest on him. Get one like that from outside and he opens at five, six hundred thousand, and he may not even stay. When I think of that I'm not so sure of myself.\n\nTomorrow I'll start with two. Two at most. The other six, we'll talk about when the client has signed.",
+    "stance": {
+     "a1": -1,
+     "a2": -1,
+     "a3": -2
+    },
+    "line": "Until the renewal is signed, no more than two places"
+   },
+   "exit": {
+    "stance": {
+     "a1": -1,
+     "a2": 0,
+     "a3": -2
+    },
+    "moved_by": "p2",
+    "moved_quote": "What I said about three people, I was talking about that project. Please don't go and multiply it by nine.",
+    "unsaid": "When Feng Kai told me not to multiply by nine, my face went hot. That's exactly what I'd done. The big client wants twenty per cent off next year, and I sat at that table and kept it in. Kong Li asked who signs the letters, and I didn't take that up either. That kid has turned everyone else down. I'm afraid it'll be me having the talk again.",
+    "next": "Ring Kong Li, get the names of those three interns first, and keep the eight on hold for now."
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Feng Kai",
+   "age": 36,
+   "who": "Development team lead with nine people. For the past six months he has had his team try out AI for writing code, and every week he reports upstairs on how it's going.",
+   "stake": "If the trial counts as a success, he has a chance of moving up to run two teams. But once the places are cut, next year's work will be handed down at the speed he reported, and whatever doesn't get done is his responsibility.",
+   "fear": "That one casual sentence of his, 'does the work of three', turns into a target in black and white, and that he's measured by it next year.",
+   "knows": "'The work of three' was worked out from one newly built report page. In the same month his team used AI to change the old settlement module and spent more than two weeks redoing it. In his weekly report he wrote only 'a few bumps'.",
+   "blind": "He feels he simply passed on good news as it was. He hasn't noticed that the half he left out is deciding whether other people stay or go.",
+   "voice": "Talks fast, likes examples from his own team, often starts with 'To be fair' or 'It depends'. When he's pressed he pulls back and adds, 'I was talking about that project.'",
+   "why": "The whole thing rests on that sentence of his, and only he knows how much air there is in it.",
+   "absent": false,
+   "room": {
+    "text": "To be fair, AI is good stuff. The other week young Zhou in my team did a new report page. For a job like that I used to put down three people, one for the front, one for the back, and one more to test. He did it alone with AI in four days. In the weekly meeting I said in passing that it does the work of three, and I was talking about that project. And yesterday HR comes and asks me whether my nine people can be planned as twenty-something next year. I broke out in a sweat. I said, don't write that down yet.\n\nIt depends. New pages are fast, old code is slow. In the same month we changed the settlement module. That stuff is ten years old and more. After AI had been at it everything looked right, and then the accounts were a few cents out. More than two weeks of redoing it, and Chen gave up two weekends. I did put that in my weekly report. I wrote \"a few bumps\". Nobody came and asked me.\n\nHire or not, I think we can take fewer. Instead of eight, four or five. The trial did show something, I stand by that. None at all, I won't have that. Settlement has to be changed again next year, and if Chen takes a day off, who do I go to? And another thing. Set the number however you like, but don't take that sentence of mine to plan next year's work. If it really has to go in a table, then write it out in full: a report page, four days, done by young Zhou.",
+    "stance": {
+     "a1": -1,
+     "a2": 0,
+     "a3": -1
+    },
+    "line": "Don't make 'the work of three' my target for next year"
+   },
+   "exit": {
+    "stance": {
+     "a1": -1,
+     "a2": 1,
+     "a3": -1
+    },
+    "moved_by": "p5",
+    "moved_quote": "I get to work in the morning and AI's piled up another screenful for me to review.",
+    "unsaid": "The two weeks and more of redoing settlement, I didn't bring that up just now. I only said it wasn't much faster. Chen gave up two weekends and I wrote \"a few bumps\" in my weekly report. If Mr Zhao had asked me then and there which bumps, I really wouldn't have known what to say.",
+    "next": "First go to HR and see whether that sentence about three people has gone into the table."
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Luo Yuting",
+   "age": 22,
+   "who": "Final-year student, five months as an intern in the development team. Comes in by metro every day, more than an hour, to fix small bugs and write missing tests.",
+   "stake": "If she's kept on, she has her first proper job and the rent is taken care of. If she isn't, more than half of the autumn hiring season is over and she has to start sending out applications from scratch.",
+   "fear": "That you're a new graduate only once, that she waits it away for nothing, and that afterwards the campus programmes won't take her and everyone else finds her too inexperienced.",
+   "knows": "Last month, while adding tests, she found that the refund code AI had written lost the odd cents. Two people had looked at it before her and approved it. She quietly put it right and wrote just one line in the commit message.",
+   "blind": "She thinks that as long as the work is good, she'll be kept on. She hasn't seen that whether they want people this time has little to do with how well she does.",
+   "voice": "Apologises before she speaks: 'Sorry, I may have this wrong.' Her sentences break off, but when it comes to which day and which line of code she's very exact. No big principles.",
+   "why": "If the places are cut, she is the first to fall through, and whether newcomers are of any use, she holds a real example in her hands.",
+   "absent": false,
+   "room": {
+    "text": "Sorry, I may have this wrong, I'm only an intern, I've been here five months.\n\nOn the afternoon of the seventeenth last month I was adding tests for refunds. An order for a hundred yuan, three items, split evenly, 33.33 each. Refund them all and it's 99.99. One cent short. AI wrote that part. It divides and simply cuts off the rest, and the line that puts the odd cents back wasn't there. I scrolled up. Two people had looked at it before me and both had clicked approve. I thought I'd got it wrong, so I got my phone out and did it again. Then I added two lines, so the missing cent goes on the last item, and in the commit message I just wrote \"fix rounding in refunds\". I didn't tell anyone. I was afraid they'd think I was telling on somebody.\n\nThe team lead says one experienced developer with AI does the work of three, and maybe that's true. I've never led anyone, I wouldn't know. But the one who saw it that day was me... and a day of me as an intern doesn't cost much.\n\nAt the interview they told me, do well and you can stay. So I hardly applied anywhere in the autumn. In October there was a written test, but there was a bug to fix that day, and I didn't go. Two of my roommates have signed by now. My landlord asked me whether I'm keeping the room in January. I said I'd let him know in a couple of days. I've said that twice already.\n\nIf you're not hiring, could you tell me tomorrow? Please don't say \"we'll see\". I'm a new graduate for this one year. By June the campus programmes won't want me, and everybody else will say I've got no experience.\n\nSorry, that was a lot. That test of mine still hasn't finished running.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 2
+    },
+    "line": "You said do well and you can stay, so it has to count"
+   },
+   "exit": {
+    "stance": {
+     "a1": 2,
+     "a2": 2,
+     "a3": 2
+    },
+    "moved_by": "p2",
+    "moved_quote": "it took him the best part of half a year just to learn the settlement tables",
+    "unsaid": "Kong Li said somebody turned down another offer. That one isn't me. I'm the one who didn't go to the written test in October, I haven't even got anything to turn down. I wanted to ask Mr Zhao what time it gets decided tomorrow and whether I'm on the list. I'd already opened my mouth, and then it came out as punching orders again.",
+    "next": "First let the test that hasn't finished run to the end, then go through the refunds that went out last month"
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Kong Li",
+   "age": 33,
+   "who": "In HR, in charge of campus hiring. Every year she goes round four universities, gives the talks, collects the CVs, sends out the offers and does the paperwork.",
+   "stake": "If hiring goes on as usual, the ties with the universities that she has built up over six years are still there. If it stops, she has to ring people one by one to turn them down, and her own job may not be kept either.",
+   "fear": "That what she said in the company's name won't be honoured, and that the next time she walks into a university no teacher will believe her.",
+   "knows": "The places hadn't been approved yet when she told three interns, as in every other year, 'it's as good as settled, just write your thesis'. One of them turned down another company's offer because of it.",
+   "blind": "She backs herself up with 'we do it this way every year', and doesn't admit that it was she who made a promise ahead of the decision.",
+   "voice": "Goes by process and by date, item by item: 'First, second.' Polite, but asks again and again, 'Who signs for this?' and 'Who sends out the letters?'",
+   "why": "She's the one who carries out campus hiring and who has to face people when the company goes back on its word, and only she knows what it has already promised.",
+   "absent": false,
+   "room": {
+    "text": "Let me take it in order.\n\nFirst, the dates. The talks at the four universities were all done in September and October, I've got two big boxes of CVs, and everything's typed in. In other years the number had long been decided by now. This year it's dragged on until tomorrow, and I have to say that first.\n\nSecond, the people. There are three interns in the teams at the moment, and I told them \"it's as good as settled, just write your thesis\". We do it this way every year, six years now, and nothing's ever gone wrong. One of them, a girl, turned down another company's offer last month, and when she had, she sent me a message: Li, now I can relax. I've gone back to that message a good few times these last two days.\n\nThird, if we really do stop, who sends out the letters? Who signs for this? The team lead says one experienced developer with AI does the work of three. So is he going to ring the students? In the end it'll be me again. At the careers office, the first year, Zhou left me waiting in the corridor for an hour. Now the biggest lecture hall gets kept for me. If my word doesn't count this time, how do I show my face there next year?\n\nIf we can't fill eight, wouldn't five do? Four would do as well, I can go back and explain that. But these three have to be kept.\n\nI've got my own reasons too. If there's no more campus hiring, is my job still there? Nobody's talked to me about it, and I haven't dared to ask.",
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 2
+    },
+    "line": "Those three interns have to be taken on as promised"
+   },
+   "exit": {
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 2
+    },
+    "moved_by": null,
+    "moved_quote": null,
+    "unsaid": "That girl turned the other company down because I'd told her \"it's as good as settled, just write your thesis\". At the table I only said she's waiting for our letter. I didn't dare say that those were my words. We've said it like that every year. Mr Zhao didn't take up what I said, and I didn't go on asking who signs.",
+    "next": "Put the three interns in a table of their own and get Mr Zhao to sign it tomorrow morning before the meeting"
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Wei Dong",
+   "age": 44,
+   "who": "Thirteen years a programmer, in charge of the company's oldest system, settlement. Writes code with AI by day, never turns his phone off at night, and has to get up whenever something breaks.",
+   "stake": "Without newcomers his own place is safer, and there might even be a rise in it. But the work of three people is all on him, and there'll never be anyone to take a night for him.",
+   "fear": "That the system goes down one night while he's in hospital, and there's no second person in the whole company who can make sense of it.",
+   "knows": "In the last two months AI has written so much code that of the parts he reviewed after ten at night, he approved not quite half after a single glance. Some of that is already running at a client.",
+   "blind": "He grumbles that nobody can take over from him, and forgets that the newcomers he was given in past years were all sent on their way with his 'quicker if I do it myself'.",
+   "voice": "Says little. After a long silence one line comes out, with a cold little laugh and a question back: 'Want to try it?' Likes to compare things with fixing cars or building houses, doesn't care to give figures, and goes quiet when he's done.",
+   "why": "Everybody quotes 'one experienced developer does the work of three', and nobody has gone and asked that developer whether he's holding up.",
+   "absent": false,
+   "room": {
+    "text": "One does the work of three? Let him come and sit where I sit for a night. See how he likes it.\n\nLast Wednesday, gone two in the morning, settlement got stuck. My wife gave me a kick and said, your phone's going. I sat in the loo with it till it was nearly light, I was afraid the lamp would wake the kid. In the morning, off to work as usual, and AI's piled up another screenful waiting for me to review.\n\nReview? The stuff after ten at night, not quite half of it, I ran my eye over it and clicked approve. Some of that's already running at the client's. I've told nobody. And when the team lead was doing his sums he didn't come and ask me either. The car's going faster, fine. Who's looked at the brake pads?\n\nHire or don't hire, strictly speaking it's no worry of mine. If they don't, I sit a bit safer, could even be a rise in it at the end of the year. But last month my chest felt tight, I went to hospital for a check-up, and I'm lying there with the phone in my hand. The nurse told me to put it down. I didn't. That old thing, who can make sense of it except me?\n\nIf we're hiring, then two who can stand late nights, and put them with me. A few came, years back. None of them stuck it. That's kids nowadays, too old and too dirty for them. It's like fixing an old Jetta. Nobody likes crawling under the car.\n\nDecide the number tomorrow? What's the rush. First get somebody to go through everything I clicked past, and when that's been looked at, then talk about how many people one man's worth.\n\nThat's it.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 0
+    },
+    "line": "That phone at night, there has to be a second person who can answer it"
+   },
+   "exit": {
+    "stance": {
+     "a1": 2,
+     "a2": 2,
+     "a3": 0
+    },
+    "moved_by": "p3",
+    "moved_quote": "I can pick a few orders and punch them through, and where they don't match I'll write down the line number for you.",
+    "unsaid": "When I told Yuting not to ask why, that was me not getting my mouth open. Those bits that went out last month, that was me at night, couldn't keep my eyes open, one look and approve. They're running at the client's right now. If she really does punch up a mistake, how do I tell the team lead?",
+    "next": "Go through what I approved at night last month and find Yuting a few refunds that cross a month"
+   }
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "by": "p3",
+   "text": "Sorry, let me say something first, I may have this wrong. On the afternoon of the seventeenth last month I was adding tests for refunds. An order for a hundred yuan, three items, split evenly, refund them all and it's 99.99. One cent short. AI wrote that part, it divides and simply cuts off the rest. I added two lines, so that cent goes on the last item. I wrote one line in the commit message and didn't tell anyone. I'm not blaming anybody... It's just, work like this, I can do it.",
+   "to": null,
+   "move": null,
+   "quote": null,
+   "why": "opens"
+  },
+  {
+   "n": 2,
+   "by": "p1",
+   "text": "Yuting, you were right to put that cent back. Some years ago a client was three cents out on his accounts and sat on my final payment for two months. I went there four times to get it. But you say work like this, you can do it, and there I have to stop you. You can do it, I believe that. What I sign tomorrow is eight people. One person, salary, social insurance, desk, a hundred and fifty, a hundred and sixty thousand a year. Eight, over 1.2 million. Do the sums for me. Adding tests, fixing small bugs, how much work like that is there in a year? Enough for eight people? And if there isn't, where does the money come from?",
+   "to": "p3",
+   "move": "push",
+   "quote": "It's just, work like this, I can do it.",
+   "why": "first"
+  },
+  {
+   "n": 3,
+   "by": "p4",
+   "text": "Mr Zhao, eight is the number from other years. This year we can go down, four or five would be fine, I'll explain it to the universities. I have two things to add. First, the dates. The four universities were finished in October, the CVs are all typed in, and in other years the number had long been decided by now. Second, there are three interns in the teams at the moment. One of them turned down another company's offer last month and is waiting for our letter. Please look at these three separately, don't mix them in with the eight just yet. And if we really don't keep a single one, who sends out the letters? Who signs for this?",
+   "to": "p1",
+   "move": "add",
+   "quote": "What I sign tomorrow is eight people.",
+   "why": "first"
+  },
+  {
+   "n": 4,
+   "by": "p2",
+   "text": "Mr Zhao, to be fair, eight is too many. Four or five seems right to me. But if you only count adding tests and fixing small bugs, there's a step missing in your sum. Young Zhou's report page was done in four days, but that was new, written from nothing, of course it's fast. The settlement stuff is ten years old and more. After AI's been at it everything looks right, and somebody still has to go through the accounts payment by payment. That part really isn't much faster. Right now it all hangs on Wei Dong, and on Chen in my team. The day Chen's off, I don't know who I'd put in his place. What I said about three people, I was talking about that project. Please don't go and multiply it by nine.",
+   "to": "p1",
+   "move": "push",
+   "quote": "how much work like that is there in a year? Enough for eight people?",
+   "why": "first"
+  },
+  {
+   "n": 5,
+   "by": "p5",
+   "text": "You're worried about Chen having a day off? When I'm off, who've you got? Chen checks accounts in the daytime, fine. The phone at night, he's never answered it once. Last Wednesday, gone two, settlement got stuck. I sat in the loo with it till it was nearly light, didn't even dare put the lamp on, it'd have woken the kid. I get to work in the morning and AI's piled up another screenful for me to review. Your four or five, is a single one of them for me? A few came, years back, none of them stuck it. An old Jetta, who likes crawling under that. If we're really hiring, first give me two who can stand late nights.",
+   "to": "p2",
+   "move": "add",
+   "quote": "The day Chen's off, I don't know who I'd put in his place.",
+   "why": "first"
+  },
+  {
+   "n": 6,
+   "by": "p2",
+   "text": "No. I'll own up to that. I worked out four or five for my own team, and when I said it I honestly hadn't thought of your end. And Chen's never answered the phone at night, you're right about that too. But you want two who can stand late nights, and a graduate can't take that on in the first year. The young man they put in my team the year before last, it took him the best part of half a year just to learn the settlement tables. Two in the morning, would you let him touch it on his own? If you ask me, out of the four or five one goes to you. In the daytime they start by reviewing that AI screenful with you, and the phone stays with you a while longer. The ones who didn't stick it with you, was that the late nights, or was there nobody to teach them?",
+   "to": "p5",
+   "move": "yield",
+   "quote": "Your four or five, is a single one of them for me?",
+   "why": "addressed"
+  },
+  {
+   "n": 7,
+   "by": "p5",
+   "text": "Teach them? When have I got time to teach anybody. The one who came three years ago, he had to fix the rounding on a handling fee and he kept asking me all afternoon. I said leave it, I'll do it myself, and it was done in no time. Two months on he wants to leave, and I didn't stop him. That's my fault too, is it? Have them review with me in the daytime, you've made that too easy. They don't even know the tables, what are they going to see, sitting next to me? You learn to fix cars by taking an old one apart first. Nobody goes off to inspect cars on day one. If you really give me one, then have AI pile up less for a start, or when am I supposed to teach them? Will you do it?",
+   "to": "p2",
+   "move": "push",
+   "quote": "In the daytime they start by reviewing that AI screenful with you",
+   "why": "addressed"
+  },
+  {
+   "n": 8,
+   "by": "p3",
+   "text": "Sorry, Wei Dong, I may have this wrong. I don't know the tables, that's true, the settlement ones, I've never touched a single one. But on the seventeenth, that refund code, I couldn't see it just by looking either. It was the test that came out one cent short. I thought I'd got it wrong, got my phone out and did it again, and only then scrolled up to the line with the division. That screenful of yours, I can't review it. I can pick a few orders and punch them through, and where they don't match I'll write down the line number for you. Whatever I need to ask, I'll save it up. I'll only ask you once a day.",
+   "to": "p5",
+   "move": "push",
+   "quote": "They don't even know the tables, what are they going to see, sitting next to me?",
+   "why": "quiet"
+  },
+  {
+   "n": 9,
+   "by": "p5",
+   "text": "Punch them through, fine. But don't pick the orders yourself. The ones you pick are bound to be the easy ones, you can punch till it's dark and they'll all be right. This settlement car runs fine on the flat. It's when it goes uphill that it rattles. Refunds that cross a month, half refunded and then the handling fee gets changed, I'll find you a few of those. And don't start with today's screenful either. Start with what already went out last month. Don't ask why, just punch. Only once a day? The first table alone, you'll have to ask me three times. Ask, then. Just not while I'm eating.",
+   "to": "p3",
+   "move": "add",
+   "quote": "I can pick a few orders and punch them through, and where they don't match I'll write down the line number for you",
+   "why": "addressed"
+  }
+ ],
+ "report": "# In one sentence\nEverybody can see the wages saved. Who owns up to the rework, the nights and the promises already made?\n\n# What they argue about, and what's underneath\nOn the surface they argue about places. Zhao Guoping wants to press it down to two, Feng Kai says four or five, Wei Dong wants two who can stand late nights, and Kong Li wants to make sure of the three interns first. Everybody gave a number, but the numbers count different things.\n\nZhao Guoping counts wages: eight people, over 1.2 million yuan a year. Feng Kai counts work: the new report page was done in four days, and the settlement code, ten years old and more, \"really isn't much faster\". Wei Dong counts the phone at night, which at present only he answers. What Kong Li holds is a word that has already been given, and three students are waiting for it to be kept.\n\nSo what they're really fighting over is this: the money AI saves goes to the company, and who gets the trouble it adds? For now that trouble falls on Wei Dong's nights and Chen's weekends. If hiring stops, it will fall on Luo Yuting's graduation as well.\n\n# What happened at the table\nWhat changed things was this from Feng Kai: \"What I said about three people, I was talking about that project. Please don't go and multiply it by nine.\" Zhao Guoping had leaned towards acting once the trial showed something; after that he moved back to the middle. The hardest reason he had was taken back by the very man who had said it. But that's the only place where he gave way. No more than two places until the renewal is signed: that line didn't move.\n\nFeng Kai got a push as well. Wei Dong said: \"I get to work in the morning and AI's piled up another screenful for me to review.\" Only then did Feng Kai admit that he hadn't thought of the settlement side when he said four or five.\n\nWei Dong had been grumbling that newcomers don't stick it and that he has no time to teach them. Luo Yuting didn't fight for a place. She only said: \"I can pick a few orders and punch them through, and where they don't match I'll write down the line number for you.\" He still talked tough, but he promised to find her some orders, and once the table had broken up he was readier to raise new people. Luo Yuting, for her part, had taken in what Feng Kai said, \"it took him the best part of half a year just to learn the settlement tables\", and believes more than before that people have to be raised early.\n\nKong Li wasn't won over. She asked: \"if we really don't keep a single one, who sends out the letters? Who signs for this?\" Zhao Guoping didn't take it up. What she wanted was a signature, and nobody at the table gave her one.\n\n# What nobody said at the table\nZhao Guoping is keeping something back: the biggest client wants twenty per cent off next year, and the reason is precisely \"you're all writing code with AI now\". Everyone thinks the boss wants to save a bit more. In fact he's worrying about money that won't be coming in.\n\nFeng Kai is keeping back the rework. After the change the settlement module was a few cents out, redoing it took more than two weeks, and in his weekly report he wrote \"a few bumps\". At the table he only said that it wasn't much faster.\n\nWhat Wei Dong keeps back is the most dangerous. There's code from last month that he approved at night when he couldn't keep his eyes open, and it's running at the client's now. He has Luo Yuting check it, and tells her \"Don't ask why\".\n\nKong Li didn't dare admit that \"it's as good as settled, just write your thesis\" came from her. Luo Yuting wanted to ask whether she's on the list, opened her mouth, and went back to punching orders.\n\nPut it all together, and the man who has to sign tomorrow is holding a ledger with pages missing. The boss doesn't know how long the old code took to redo, nor that some code went out without being read. The team leads don't know that the client wants a lower price, and still take the places for a question of hands. Everybody is afraid that their own page looks bad, and so everybody told only half.\n\nOne thing matters even more. The client wants a lower price because of AI, the company wants to hire fewer people because of AI, and whether anyone has properly checked what AI writes, only Wei Dong knows. If something really does go wrong, the renewal will be harder still to talk about. And the one who's checking now is an intern who doesn't know yet whether she can stay.\n\n# Who holds the cards\nThe loudest voice at the table is a sentence: \"the work of three\". It went from the weekly meeting to HR, and on into the boss's sums, and Feng Kai runs after it and can't get it back.\n\nThe one who can change the outcome is Zhao Guoping, because he signs. But his hand is held by the big client who wasn't there.\n\nWei Dong says it's no worry of his, but the settlement system can't do without him. If he falls ill one day, no table of places, however it's written, will fix what breaks that night.\n\nLuo Yuting carries the least weight, and there's no way round her either. She's the one who put that cent back, and last month's orders are waiting for her to punch them through.\n\n# If you were one of them\n**For Zhao Guoping.** First step: tomorrow morning, take the three interns out of the eight places, write down for each of them whether they stay or not, and sign it. Then tell both team leads and Kong Li that the client wants twenty per cent off. What it costs: if all three stay, by your own sums that's 450,000 to 480,000 yuan a year, and it breaks your line of \"two at most\". When to stop: if the renewal falls through, stop the other places. What has been signed for the students still stands.\n\n**For Wei Dong.** First step: this week, make a list of everything you approved at night after one look. Tell Feng Kai first, then tell Luo Yuting what it is she's checking. What it costs: you may get told off, and AI will have to pile up less for a few days. When to stop: as soon as a single order doesn't match, let no new code out, and first deal with what's running at the client's.\n\n**For Luo Yuting.** First step: ask Kong Li straight out tomorrow, am I on the list, and what day do I get it in writing? Send out your CV the same week. What it costs: asking will be awkward, and your evenings will go into it as well. When to stop: once you have an offer with a signature on it, stop applying. If all you've heard by the weekend is still \"we'll see\", stop waiting and plan as if this job weren't there.\n\n# What's fact and what's guesswork\n**Facts (within the material only):** one person did the report page in four days; redoing settlement took more than two weeks; the cent missing from refunds was put back by Luo Yuting; three interns were told \"it's as good as settled\".\n\n**Inference:** whether \"the work of three\" holds for any other project, nobody has tested; the client's twenty per cent is so far only something said over dinner; whether there are mistakes in the code that went out at night, you only know when it's been checked.\n\n**Feelings:** Zhao Guoping is afraid of having to let somebody go again, Kong Li of losing her job, Wei Dong of being found out, Luo Yuting of missing her one year as a new graduate.\n\nOne reminder: all these people are played by a model, and the model wrote their words too. It can help you think a question through, but it can't be used as survey data."
+}

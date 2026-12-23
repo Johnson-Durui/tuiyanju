@@ -1,0 +1,286 @@
+{
+ "version": 3,
+ "id": "hometown",
+ "lang": "en",
+ "translated_from": "zh",
+ "topic": "My parents want to sell the family flat to pay the deposit on a place for me. Should I accept?",
+ "context": "I'm 29, have worked in the provincial capital for six years, and rent. The flat in our home county town would sell for over 400,000 yuan. My parents say that once it's sold they'll move in with me, or go back to the old house in the village. I also have a younger sister in her third year at university.",
+ "size": "normal",
+ "recorded": {
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "how": "21 separate model calls: every monologue, every line at the table and every slip is its own.",
+  "calls": 21
+ },
+ "finished": true,
+ "surface": "On the surface: should the flat back home be sold, and should the 400,000 or so go into a deposit in the provincial capital.",
+ "real": "Underneath: once the parents have handed over the last place they can fall back on, where do they live when they're old, who looks after them, and who pays back what they've given, and how.",
+ "axes": [
+  {
+   "id": "a1",
+   "left": "Help him settle while we still can",
+   "right": "Never cut off the way back home"
+  },
+  {
+   "id": "a2",
+   "left": "The whole family under one roof",
+   "right": "Everyone under a roof of their own"
+  },
+  {
+   "id": "a3",
+   "left": "Whoever needs it most comes first",
+   "right": "Both children get the same"
+  }
+ ],
+ "people": [
+  {
+   "id": "p1",
+   "name": "Zhou Changshun",
+   "age": 57,
+   "who": "Drives a small delivery truck for a building-supplies shop in the county town. The flat back home is in his name.",
+   "stake": "If it sells, he feels he has done his job as a father, but there's no longer any home in his name where he has the say. If it doesn't, he has a place to live in town, and feels he owes something to his eldest, who rents in the provincial capital.",
+   "fear": "That in his whole life he'll have been no help to his children, and that when he's old people will say he never amounted to much.",
+   "knows": "He quietly went and asked at an estate agent's. The flat upstairs on the same staircase was listed at 430,000, stayed listed for eleven months and in the end went for 340,000. He hasn't mentioned it at home and still talks of over 400,000.",
+   "blind": "He says it's for the children, and it's also to prove something to himself. When his son says he doesn't want it, he hears that it isn't enough.",
+   "voice": "Short sentences, quick to close a matter, often says 'That's settled, then' and 'What's there to discuss'. Doesn't care to give reasons. Pressed hard, he brings up how he started out with nothing, and when it comes to sums of money he goes vague.",
+   "why": "Whether the flat is sold, and at what price, needs his nod and his signature in the end, and only he knows that the 400,000 isn't real.",
+   "absent": false,
+   "room": {
+    "text": "Sell it. What's there to discuss. It's my name on the deeds, I decide.\n\nOur eldest rang last month and said, Dad, don't sell it, I don't want it. I didn't sleep all night. He thinks it's too little, I can hear that. Four hundred thousand and a bit isn't much in the capital, no, but his mother and I saved that up one load at a time.\n\nI've been to that room he rents, once, to bring him cured pork. You can't turn round in the kitchen. I ate my dinner sitting on the edge of the bed. Twenty-nine, and four moves in six years.\n\nWhat will it fetch? Four hundred thousand or so, somebody upstairs sold theirs as well. Don't ask me for details. If it's a bit short I'll think of something, I've got a few years of driving left in me.\n\nThe little one's in her third year. Her fees I can manage with my deliveries. Her business can wait till she's graduated, first comes the eldest. Her mother says I've got a favourite. Then I've got a favourite.\n\nWhere do we live once it's sold? Back to the old house in the village, I can do the roof tiles myself. A day or two at his place, all right. Any longer and I can't stand it, can't have a drink without watching somebody's face. Only the old house is still in my father's name. Never mind. As long as there's somewhere to sleep.\n\nI left home at nineteen with sixty yuan in my pocket. Nobody paid a deposit for me. My son's not going through that as well. That's settled, then. After New Year it goes on the market.",
+    "stance": {
+     "a1": -2,
+     "a2": 1,
+     "a3": -1
+    },
+    "line": "This flat has to be sold, and I'm paying that deposit, full stop"
+   },
+   "exit": {
+    "stance": {
+     "a1": -1,
+     "a2": 1,
+     "a3": -1
+    },
+    "moved_by": "p5",
+    "moved_quote": "That beam's as thick as a soup bowl is wide. I propped it up with two fir poles, and they're there to this day.",
+    "unsaid": "The one upstairs was listed at 430,000, sat there for eleven months and went for 340,000. I know, I went and asked at the agent's. When young He did his sums for me just now with four hundred thousand or so, I didn't make a sound. Xiuzhen asked where the money for the repairs is coming from, and I had no answer to that either. There's ten thousand or so left on my card.",
+    "next": "If I run into old Chen when I deliver the cement tomorrow, ask him what it costs to change a beam and build a toilet, work and materials."
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Liu Xiuzhen",
+   "age": 54,
+   "who": "Runs a breakfast stall outside the food market in the county town. Gets up soon after three every morning to make the dough, and sells until ten.",
+   "stake": "If they sell and move, the pitch she's had for more than ten years, her regulars and the 3,000 yuan or so a month that she earns herself are gone, and from then on she has to hold out her hand for money. If they don't, she can carry on, but her eldest has to go on renting.",
+   "fear": "That once she lives at her child's she's just one more mouth to feed, and has to watch somebody's face even to buy a spring onion.",
+   "knows": "A woman who used to have the stall next to hers sold her home and went to live with her son in the capital. Eight months later she came back by herself, carrying her bag, and rented a room behind the market for 180 a month. She asked her not to tell anybody.",
+   "blind": "In her heart she doesn't want to, but all she says is 'I'm easy, it's up to you', and waits for the others to notice. When nobody notices, she feels wronged.",
+   "voice": "First 'I've no objection', and then an 'it's just that' comes after it. Likes to bring up people she knows from the market and goes the long way round before she gets to herself. Quick at small sums: what flour costs, how much is left at the end of the day, she has it all ready.",
+   "why": "Her daily life changes the most if they move, and the sale needs her signature too, yet the whole family takes it for granted that she agrees.",
+   "absent": false,
+   "room": {
+    "text": "I've no objection, sell or don't sell, it's up to you. It's just that old Zhou with the tofu asked me last week whether I'm keeping my pitch next year, and I've got a quick tongue, I said yes. So that's promised.\n\nA sack of flour's twenty-five kilos, ninety yuan or so, and I use more than half a sack a day. Three or five pancakes left over is a lot, we have those for lunch. It comes to three thousand or so a month, a bit less when there's a lot of rain. It isn't much, but I can buy a spring onion without telling anybody.\n\nThere's something I was asked not to tell, so I won't say who it is. The woman who used to have the stall next to mine sold her home and went to live with her son in the capital. Eight months, and she was back, carrying her own bag, and now she rents a room behind the market, a hundred and eighty a month. I've taken her pancakes twice. I asked her why she'd come back, and she said the water there didn't agree with her. I didn't ask any more. She would like to go back to her own home, only it's been somebody else's for a long time.\n\nOur eldest renting, that hurts me too. Four moves in six years, and one time they even lost his wok. Giving him money, I don't grudge him that. The little one's only in her third year. She says she doesn't want any, and when I hear that I don't feel right about it either.\n\nIf we really sell, what would I do there? Do they even let you put up a stall downstairs in the capital? I haven't asked. Anyway, I'm easy, you decide. Just tell me early when you have. I've still got two sacks of flour I haven't opened.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 1
+    },
+    "line": "I need a stall of my own, so I can buy a spring onion without holding out my hand"
+   },
+   "exit": {
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 2
+    },
+    "moved_by": "p3",
+    "moved_quote": "When I come home in the holidays with my suitcase, which door do I go in?",
+    "unsaid": "When Qianqian asked which door she goes in, I looked down and wiped the table and didn't dare answer. I don't know which door I go in myself. That woman who used to have the stall next to mine, she was back from the capital with her bag after eight months. I'd promised her not to tell, and I kept it in all evening.",
+    "next": "Tomorrow, when I've packed up the stall, go to old Zhou first and pay down the money for next year's pitch"
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Zhou Qian",
+   "age": 21,
+   "who": "In her third year at a university in another province. Works weekends in a milk-tea shop and lives at home in the county town during the holidays.",
+   "stake": "If the flat is sold, she has no room of her own to come back to in the holidays or after graduating, and the family has nothing left to put her through a master's. If it isn't, she still has somewhere to land, but will feel that she's the one who held her brother back.",
+   "fear": "That when it's her turn to need money there's nothing left at home, and she won't even have a reason to ask.",
+   "knows": "She wants to do a master's. In the summer she asked, as if in passing, what the fees would be. That evening her mother got out the savings book and showed her: 56,000, no more. And told her not to tell her brother.",
+   "blind": "She thinks that nobody asks her because nobody cares about her. But she has never told the family properly that she wants to go on studying.",
+   "voice": "Talks fast, laughs at herself a little, often starts with 'Fine' or 'I'm just saying', and then throws out a very sharp question. Fairness is what counts for her: she'll go through it item by item, what each of the two children got.",
+   "why": "She has hopes tied to this flat too, and nobody has asked her. And she knows what her parents really have in the bank.",
+   "absent": false,
+   "room": {
+    "text": "Fine, I'm just saying. Once the flat's sold, where do I come home to with my suitcase in the holidays? Sleep in my brother's living room in the capital, or go back to the old house in the village and squeeze in with Mum and Dad?\n\nNobody's asked me a single word about it so far. I only know because Mum let it slip on the phone, and the moment it was out she asked me how many shifts I've got at the tea shop this week.\n\nSo let's compare, item by item. My brother went to university and the family paid. I'm at university and the family pays, so that one's even. Now he's getting over four hundred thousand, and me? I shake milk tea at weekends, a whole day on my feet for a hundred and a bit, with plasters on my wrist. I've worked it out. To shake my way to four hundred thousand I'd need ten years and more, without eating or drinking. Hilarious.\n\nThere's something Mum told me not to tell my brother. In the summer I asked, just like that, roughly what a master's would cost. She didn't say anything at the time, and in the evening she got the savings book out and showed me. Fifty-six thousand. That's all that's left, fifty-six thousand. She said, don't you tell your brother. I said oh, and went back to my room and closed the page about the entrance exam.\n\nSo once the flat's gone, what's left at home? And when I need money, who do I ask?\n\nI know he's been renting for six years, too. Last time he moved he carried everything himself, one trip after another. If I say don't sell, it looks as if I'm the one who won't let him settle down. It drives me mad. Anyway, the books and the quilt in my room, nobody touches those for now.",
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 2
+    },
+    "line": "Before the flat gets sold, somebody has to ask me, to my face"
+   },
+   "exit": {
+    "stance": {
+     "a1": 2,
+     "a2": 1,
+     "a3": 2
+    },
+    "moved_by": "p5",
+    "moved_quote": "the beam in the west room's rotten. Last year it rained for two weeks and I went in to look. You scratch it with your hand and it crumbles.",
+    "unsaid": "Fine. I asked which door I go in, and after that it was all beams and tiles, and not one of you picked it up. Mum, there's fifty-six thousand in that savings book. Take out a few more thousand for the repairs and how much is left? When I asked what a master's costs in the summer, did you think I was asking for fun?",
+    "next": "Go to my room, pack the books and the quilt in a box, write my name on it and push it under the bed."
+   }
+  },
+  {
+   "id": "p4",
+   "name": "He Lei",
+   "age": 34,
+   "who": "Personal loans manager at a bank branch in the provincial capital. Spends his days in a small room behind the counter, checking proof of income and bank statements for home loans.",
+   "stake": "If the loan goes through, it counts towards his results this quarter. If it's approved and then the payments stop, he has to chase the money, write the explanation, and lose part of his bonus.",
+   "fear": "That a loan he signed for himself goes bad, and that they trace it back to him.",
+   "knows": "Last year he handled a case where the parents had sold their flat in a county town for the deposit. A year later the borrower changed jobs, had no income for four months, and came to the counter to ask whether he could stop paying for half a year. His parents sat waiting on the chairs in the hall and didn't say a word.",
+   "blind": "He looks only at how much of the income the monthly payment takes, and thinks that if the figure passes there's no problem. He doesn't see what isn't on a bank statement, such as two more old people who eat and need a doctor.",
+   "voice": "Orderly, likes to say 'According to the rules' and 'We only look at the documents', and counts things off one, two, three. Likes to quote ratios and numbers of years. When it gets to feelings he stops for a moment and says, 'That's not for me to judge.'",
+   "why": "The deposit is only the beginning. Whether the monthly payments for the next twenty or thirty years get approved, and whether they can be borne, has to pass his rules.",
+   "absent": false,
+   "room": {
+    "text": "I do personal loans. We only look at the documents.\n\nFirst, work out the monthly payment. A deposit of 420,000 on a flat for 1.3 million, that's a loan of 880,000, thirty years, three thousand eight, three thousand nine a month. You've been working for six years. If you take home ten thousand, that's not even forty per cent. With me that goes through.\n\nSecond, where the deposit comes from has to be written down clearly. The money from your parents' flat, keep the proof of the transfer, sign the statement that it's a gift, and don't move cash to and fro. It looks bad on the bank statement, and I'd have to send it back for you to fix.\n\nThird, keep money in hand. Don't sink all of the four hundred thousand into the deposit. Keep back six monthly payments, twenty-four thousand, on a card of its own.\n\nThat one I ran into last year. There was a case, the deposit came from the parents selling their flat in a county town as well, and I signed it. A year later he changed jobs, four months without income, and came to the counter to ask whether he could stop paying for half a year. His parents sat waiting on the chairs in the hall and didn't say a word. That day I went through his documents once more. When I approved it the ratio was thirty-six per cent. Nothing wrong with it. Afterwards I was the one who made the reminder calls, and I wrote the explanation, and they took it off my bonus all the same.\n\nSo if the job's secure and the figures pass, I think you can take it. Your parents moving in is all right too, it even saves a rent. If the job's up in the air, don't sign yet.\n\nAnd how your sister's share is worked out... that's not for me to judge. Settle that in the family first. Don't come and ask me once the loan's been paid out.",
+    "stance": {
+     "a1": -1,
+     "a2": -1,
+     "a3": 0
+    },
+    "line": "If you haven't kept back six monthly payments, don't come to sign"
+   },
+   "exit": {
+    "stance": {
+     "a1": 0,
+     "a2": -1,
+     "a3": 0
+    },
+    "moved_by": "p1",
+    "moved_quote": "The wages, we'll talk about that when it comes to it, I know him, I can owe him for two months and he won't come to the door for it.",
+    "unsaid": "When Uncle Zhou said he could owe the wages for two months, I knew there's no ready money in that family. If they have to owe four or five thousand, then the day the eldest misses a payment nobody can step in for him. I didn't say that. Last year's documents were all in order too, and it was me who signed. I can still see his parents sitting in that hall.",
+    "next": "Get out the documents of last year's case and see what was entered for the parents."
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Zhou Changgui",
+   "age": 62,
+   "who": "Farms an acre in the village and keeps a dozen or so goats. Lives next door to the old house and looks after it for his younger brother in the county town.",
+   "stake": "If his brother's family comes back to live, the hay and the tools he keeps in the old house have to go, and the yard the two houses share has to be divided again. If they don't, he can go on using it, but the money for repairs has always come out of his own pocket.",
+   "fear": "That over a wall and half a yard the two brothers fall out in their old age after all.",
+   "knows": "The beam in the west room of the old house rotted in last year's rainy season, and he has propped it up with two poles. Half the toilet has fallen down as well. As it is, nobody can live there. He hasn't dared to say so, for fear his brother thinks he wants to keep the house for himself.",
+   "blind": "He thinks he's looking after the house for his brother, and hasn't noticed that after so many years of using it, in his heart the yard has long been his own.",
+   "voice": "Slow, few words, long pauses. Often says 'Well, this business' and 'It's not for me to say'. Doesn't argue, only talks about things: how thick a beam is, how many tiles are missing, how many days' work a room takes.",
+   "why": "'If the worst comes to the worst, there's the old house in the village' is what the whole family falls back on, and only he knows that it has a hole in it.",
+   "absent": false,
+   "room": {
+    "text": "Well, this business... it's not for me to say. The flat's my brother's. Sell it or don't, it isn't my place to open my mouth.\n\nI'll only talk about the old house. They say once the one in town's sold they'll come back to the village. The west room, last year it rained for two weeks, I went in to get hay for the goats and looked up, and the beam was rotten. You scratch it with your hand and it crumbles. That beam's as thick as a soup bowl is wide. I found two fir poles and propped it up, and they're holding it to this day. Half the toilet's fallen down, there's thirty-odd tiles missing. You can't live there.\n\nI haven't told my brother. I'm afraid he'd think, is he after the house, is he trying to scare me off. The year before last I bought tiles and cement, two thousand six hundred, out of my own pocket, and I never mentioned that either.\n\nIf they really want to come back, it has to be repaired first. Change the beam, build a toilet, that's twenty-odd days' work, you won't get round it, and the materials are extra. If the four hundred thousand all goes to my nephew for his deposit, who pays for this? And the little one's still studying.\n\nMy hay and my ploughs have been in that west room for a good many years. If they want me to clear it, I'll clear it. Only the goat pen's right up against the yard wall, and that half of the yard... we'll see about that when it comes to it. The persimmon tree in the yard, I planted that.\n\nThe flat in town, don't be in a hurry to sell it. When the weather's dry, get my brother to come back and look at that beam.",
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 1
+    },
+    "line": "Till he's been back to look at that beam, the flat in town isn't to be sold"
+   },
+   "exit": {
+    "stance": {
+     "a1": 2,
+     "a2": 1,
+     "a3": 1
+    },
+    "moved_by": "p2",
+    "moved_quote": "Twenty-odd days' work, say two hundred a day, four or five thousand, that's a month and a half of pancakes for me, and the materials aren't even in it.",
+    "unsaid": "Changshun told me to take the goats a bit farther off, and I didn't answer. That pen's been up against the yard wall for years. Where would I take them? The tiles and the cement the year before last, that two thousand six hundred was mine, and I didn't say that either. If I'd said it, he might think I'd come to collect a debt, or to get the yard.",
+    "next": "Go into the west room and feel whether the two fir poles have worked loose, then carry a few bales of hay out."
+   }
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "by": "p1",
+   "text": "The flat gets sold. After New Year it goes on the market. It's my name on the deeds, what's there to discuss. I've been to that room our eldest rents, to bring him cured pork. You can't turn round in the kitchen. I ate my dinner sitting on the edge of the bed. Twenty-nine, and four moves in six years. I left home at nineteen with sixty yuan in my pocket, and nobody paid a deposit for me. My son's not going through that as well. It'll fetch four hundred thousand or so, and all of it goes to him. His mother and I move back to the old house, I can do the roof tiles myself. That's settled, then.",
+   "to": null,
+   "move": null,
+   "quote": null,
+   "why": "opens"
+  },
+  {
+   "n": 2,
+   "by": "p2",
+   "text": "I've no objection, giving it to our eldest, I don't grudge him that. It's just, you say we move back to the old house and you can do the tiles, so how do I get to my stall in the morning? I have to be up soon after three to make the dough. From the old house to the market on the three-wheeler, in the dark, on that bumpy road, with the dough basins and the stove on board, and by the time I'm there half the people buying vegetables have gone home. Last week old Zhou with the tofu asked me whether I'm keeping my pitch next year. I said yes, I've promised him. Three thousand or so a month, a bit less when it rains. Back at the old house that money's gone. Have you counted that in? I'm easy, you see to it.",
+   "to": "p1",
+   "move": "add",
+   "quote": "His mother and I move back to the old house, I can do the roof tiles myself",
+   "why": "first"
+  },
+  {
+   "n": 3,
+   "by": "p4",
+   "text": "Uncle Zhou, that step, \"all of it goes to him\", there I have to stop you. Buy a flat for 1.3 million, pay the deposit, and there's still a loan of 880,000, thirty years, three thousand eight, three thousand nine a month. Last year I handled a case, parents who'd sold their flat in a county town for the deposit as well. A year later the son changed jobs, four months with nothing coming in, and he came to the counter to ask whether he could stop paying for half a year. That's something I can't approve. Out of your four hundred thousand, first take off twenty-four thousand. That's six monthly payments. Put it on a card of its own, and nobody touches it.",
+   "to": "p1",
+   "move": "push",
+   "quote": "It'll fetch four hundred thousand or so, and all of it goes to him",
+   "why": "first"
+  },
+  {
+   "n": 4,
+   "by": "p3",
+   "text": "Fine, I'm just saying. Dad, when you say you'll move back to the old house, you've counted two people, you and Mum. And me? Those two nights at the old house last New Year, I squeezed into one bed with Mum and you slept on boards in the front room, have you forgotten? And I only know about the sale because Mum let it slip on the phone. My brother went to university and the family paid, I'm at university and the family pays, so that one's even. Now he gets the whole four hundred thousand, and what does it say on my side? When I come home in the holidays with my suitcase, which door do I go in?",
+   "to": "p1",
+   "move": "push",
+   "quote": "His mother and I move back to the old house, I can do the roof tiles myself.",
+   "why": "first"
+  },
+  {
+   "n": 5,
+   "by": "p5",
+   "text": "Changshun, sell or don't sell, that's not for me to say. You say you can do the tiles... Well, this business, the tiles are nothing, the beam in the west room's rotten. Last year it rained for two weeks and I went in to look. You scratch it with your hand and it crumbles. That beam's as thick as a soup bowl is wide. I propped it up with two fir poles, and they're there to this day. If you climb up there to do the tiles, I'm afraid it won't hold you. Half the toilet's fallen down as well. I should have told you long ago, and I didn't. Don't put it on the market yet. Come back when the weather's dry, and scratch at it with your own hand.",
+   "to": "p1",
+   "move": "add",
+   "quote": "His mother and I move back to the old house, I can do the roof tiles myself.",
+   "why": "first"
+  },
+  {
+   "n": 6,
+   "by": "p1",
+   "text": "Brother, the beam's rotten, and why didn't you say so before? That was last year, and you open your mouth today. All right, when it's dry I'll come and scratch at it, there I'll do as you say. Not put it on the market, there I won't. If the beam's bad, we change the beam. I take building stuff to people every day. The year before last I drove three fir beams over to a family across the river, and they were up in two days. The toilet, I'll bring a few bags of cement and we build it new. And when a flat goes on the market nobody comes for the keys the same day. It goes up, and I do the repairs meanwhile. What does it cost? It won't cost much, I'll pay for it myself. After New Year it still goes on the market.",
+   "to": "p5",
+   "move": "push",
+   "quote": "Don't put it on the market yet. Come back when the weather's dry",
+   "why": "addressed"
+  },
+  {
+   "n": 7,
+   "by": "p5",
+   "text": "Not saying so before, that's my fault. You've driven beams. You've never put one up, have you. Two days, that's when the tiles are already off and the walls are sound. In the west room the tiles have to come off first, one by one, then the rafters come out, and only then can you get the old beam down on the ground. Some will break coming off, and there's thirty-odd missing as it is. Then a toilet on top of that. I've counted it on my fingers, twenty-odd days' work, you won't get round it, and the materials are extra. You've got your deliveries in the daytime, so who's going to do it? I'm sixty-two. I can still hand up a tile. Getting a beam up there, I can't carry that.",
+   "to": "p1",
+   "move": "push",
+   "quote": "The year before last I drove three fir beams over to a family across the river, and they were up in two days",
+   "why": "addressed"
+  },
+  {
+   "n": 8,
+   "by": "p1",
+   "text": "No, I've never put one up. Those two days I stood at the bottom and pulled on a rope, you're right about that. Who's going to do it? We hire somebody. Old Chen, who's always in the shop for cement, he's got two apprentices and does nothing but old houses in the villages. I've been delivering to him for seven, eight years, he'll come if I call. Twenty-odd days' work, there's three of them, that's eight or nine days. Thirty-odd tiles short, I'll bring those along on the truck. The wages, we'll talk about that when it comes to it, I know him, I can owe him for two months and he won't come to the door for it. You don't have to carry any beam. Just take the goats a bit farther off, so they don't get a tile on the head.",
+   "to": "p5",
+   "move": "yield",
+   "quote": "You've driven beams. You've never put one up, have you.",
+   "why": "addressed"
+  },
+  {
+   "n": 9,
+   "by": "p2",
+   "text": "Getting old Chen, I've no objection. It's just, owing him for two months, don't you say that. He won't come to the door, but his wife's at my stall for pancakes every other day. She stands there and doesn't say a word, and do I take her money or don't I? Young Ma with the fish ran up forty-odd yuan for pancakes with me last year and dragged it out until December, and I went out of my way whenever I saw him, as if I was the one who owed him. Twenty-odd days' work, say two hundred a day, four or five thousand, that's a month and a half of pancakes for me, and the materials aren't even in it. You say you'll pay for it yourself. Out of what? I'm easy. First you go and ask, and come back with a number.",
+   "to": "p1",
+   "move": "push",
+   "quote": "I can owe him for two months and he won't come to the door for it",
+   "why": "quiet"
+  }
+ ],
+ "report": "# In one sentence\nThe money from the flat goes to the eldest first. Where the parents and the sister live after that, and on what, is a bill that somebody has to own up to.\n\n# What they argue about, and what's underneath\nOn the surface it's about selling or not. Zhou Changshun wants to sell, and his reasons are solid: his son is twenty-nine and has moved four times in six years, and when he brought him cured pork he had to eat his dinner sitting on the edge of the bed. Nobody helped him when he left home at nineteen, and he doesn't want it to be like that for his son.\n\nWhat the others at the table ask about is life after the sale. Liu Xiuzhen has to be up soon after three to make her dough. On a three-wheeler from the old house she'd miss the morning market, and the three thousand or so a month would be gone. Zhou Qian has nowhere to put her suitcase in the holidays. Zhou Changgui knows that the beam in the west room of the old house is rotten and half the toilet has fallen down.\n\nThere's another layer: who has the right to decide. Zhou Changshun's strength is that the deeds are in his name. But Zhou Qian only found out about the sale because her mother let it slip on the phone, and all she insists on is being asked to her face before the flat is sold. The one who most needs to say something, the eldest, wasn't at the table. He said long ago \"Dad, don't sell it, I don't want it\", and Zhou Changshun heard that it was too little money.\n\n# What happened at the table\nWhat changed things was Zhou Changgui. He said: \"That beam's as thick as a soup bowl is wide. I propped it up with two fir poles, and they're there to this day.\" Until then, \"move back to the old house\" was an answer Zhou Changshun could reach for whenever he liked. After that sentence the old house was a building job that takes money and people.\n\nZhou Changshun gave a little and agreed to go back and look at the beam when the weather's dry. His line on selling didn't move: \"After New Year it still goes on the market\". Zhou Qian, once she had heard about the beam, was even less willing to give up what they have in the county town.\n\nThe second turn came from Zhou Changshun himself. He said that for the wages he could \"owe him for two months\", and He Lei knew at once that there's no ready money in this family. From leaning towards taking the money he moved back to the middle. Liu Xiuzhen went on with the sums: twenty-odd days' work is four or five thousand yuan, without the materials. Zhou Changgui had been against a hasty sale from the start, and after that he was surer still.\n\nIt had its price. Zhou Qian asked \"When I come home in the holidays with my suitcase, which door do I go in?\" That went to Liu Xiuzhen's heart, but she said nothing there and then. The next four turns were all about the beam, the tiles and the wages, and nobody answered Zhou Qian. The six monthly payments He Lei brought up were something Zhou Changshun didn't take up either.\n\n# What nobody said at the table\nFirst the money. Zhou Changshun had been to ask at the agent's: the flat upstairs was listed at 430,000, stayed listed for eleven months and went for 340,000. When He Lei did his sums with a deposit of 420,000, he didn't make a sound. On his card there's only ten thousand or so. Zhou Qian knows that there's 56,000 in her mother's savings book, and her mother told her not to tell her brother. He Lei saw that this family couldn't step in if the payments stopped, and didn't say so either. Zhou Changgui has put 2,600 into repairing the old house, was afraid his brother would think he'd come to collect, and swallowed that as well.\n\nEverybody holds a piece of the figures, and nobody has seen them all. Put together it looks like this: if their own flat goes for 340,000 as well, that's 80,000 short of 420,000, and with 24,000 kept back for the monthly payments the gap is over 100,000. The money for the repairs isn't in that yet. From the first step, the sums at the table were done with a price that may be too high.\n\nThen where to live. Liu Xiuzhen admits that she doesn't know herself which door she goes in. And she's keeping something else in: the woman who used to have the stall next to hers sold her home, went to live with her son in the capital and was back with her bag after eight months. She'd like to go home, but her home is somebody else's now. Nothing else that came up is so close to her own case. She had promised not to tell, and she really didn't.\n\nThey keep these things back mostly to protect somebody, or because they're afraid of losing face. The result is that the eldest will believe the family can afford this money. Now that the table has broken up, Liu Xiuzhen is off to pay for next year's pitch, Zhou Qian is going to box up her books and her quilt, and Zhou Changshun is going to ask what a new beam costs. Three people of one family, each already getting ready for a different next year.\n\n# Who holds the cards\nZhou Changshun is the loudest, and he really can sell, because the deeds are in his name. But the old house he says they'll live in is still in his father's name, and he didn't mention that at the table.\n\nThe one who can really change the outcome is the eldest. He's the one who would have to accept the deposit and pay back the loan. If he doesn't sign, it goes no further.\n\nLiu Xiuzhen keeps saying \"I'm easy\", and she's the hardest to get round. The stall is her income, and it's what lets her buy a spring onion without holding out her hand. Zhou Changgui knows what state the old house is in, and the goat pen and the yard tie him to it. Zhou Qian holds the fewest cards: she knows what's in the savings book, and has been told not to say.\n\n# If you were one of them\n**For the eldest.** This week, ring your father and ask what the flat upstairs went for in the end, and then ask your sister on her own whether she wants to do a master's. What it costs: perhaps another year or two of renting, and hearing some truths that aren't pleasant. If the deposit would empty your mother's savings book, or your job isn't secure and you can't keep back six monthly payments, stop.\n\n**For Zhou Changshun.** This week, tell Liu Xiuzhen and the eldest two figures, the 340,000 and the ten thousand or so on your card. What it costs is face. If the agent's estimate is far below 400,000, or you haven't cleared up with your brother who the old house belongs to, or the beam hasn't been changed, don't put it on the market yet.\n\n**For Liu Xiuzhen.** This week, give Zhou Qian an answer. Admit that you haven't worked out that door either, and tell Zhou Changshun that you're going to pay for your pitch. What it costs: perhaps a row, and you can't go on saying \"I'm easy\". If there's no place to live after the sale from which you can run your stall as before, don't nod.\n\n# What's fact and what's guesswork\n**Facts (within the material only):** the deeds are in Zhou Changshun's name; the flat upstairs went for 340,000; there's 56,000 in the savings book; the beam in the old house rests on two fir poles; the eldest has said he doesn't want it.\n\n**Inference:** that their own flat will also fetch only about 340,000; that the gap is over 100,000; that they all kept quiet to protect somebody or to save face; that the eldest doesn't know how things stand at home.\n\n**Feelings:** Zhou Changshun's tenderness and his pride, Liu Xiuzhen's unease, Zhou Qian's hurt, Zhou Changgui's fear of being misunderstood, He Lei's guilt about last year's case. All these people are played by a model and can't be used as survey data. If you really have to decide, work it out again with your own family's figures."
+}
