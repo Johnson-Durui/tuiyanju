@@ -320,10 +320,11 @@ pre, code { font: 0.875rem/1.8 ui-monospace, "Cascadia Mono", Consolas, "SF Mono
   .receipt { padding: 1.5rem 1.25rem 2rem; }
   .back { right: 1.25rem; }
   :root { --dock: 5.25rem; }
-  .dock { display: grid; grid-template: "label label lang" 2rem "play acts acts" 3.2rem / 3.2rem 1fr auto; padding-bottom: env(safe-area-inset-bottom); height: auto; }
+  .dock { display: grid; grid-template: "label label stop lang" 2rem "play acts acts acts" 3.2rem / 3.2rem 1fr auto auto; padding-bottom: env(safe-area-inset-bottom); height: auto; }
   .dock .brand, .dock .speed { display: none; }
   .dock .label { grid-area: label; height: 2rem; border: 0; padding: 0 0 0 1.25rem; font-size: 0.8125rem; line-height: 2rem; }
-  .dock .lang { grid-area: lang; border: 0; padding: 0 1.25rem; font-size: 0.8125rem; }
+  .dock .stop { grid-area: stop; border: 0; padding: 0 0.75rem; font-size: 0.8125rem; }
+  .dock .lang { grid-area: lang; border: 0; padding: 0 1.25rem 0 0.75rem; font-size: 0.8125rem; }
   .dock .play { grid-area: play; justify-content: center; border: 0; border-top: 1px solid var(--rule); }
   .dock .acts { grid-area: acts; border-top: 1px solid var(--rule); }
   .acts li { flex: 1 1 0; padding: 0 0.6rem; }
