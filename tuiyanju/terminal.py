@@ -22,6 +22,7 @@ from .session import Session
 LAMP, DIM, PUSH, ADD, YIELD = "38;5;179", "2", "38;5;167", "38;5;136", "38;5;71"
 MOVE_COLOURS = {"push": PUSH, "add": ADD, "yield": YIELD}
 NOT_FIRST = "，。？！：；、）”’》…—,.?!:;)"  # marks that may not begin a line
+WORD = r"[^\s\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]+"  # stays in one piece; Chinese breaks anywhere
 
 
 @cache
@@ -53,6 +54,7 @@ class Terminal:
         self.queue: list[str] = []  # people still to be read, in order
         self.speaking = ""  # whose words are being printed
         self.spoke = False  # whether any of them are out already
+        self.held = ""  # the start of a word whose end has not come yet
 
     # ── writing ──────────────────────────────────────────────────────────────
 
@@ -70,13 +72,16 @@ class Terminal:
             self.gap = True
 
     def end(self) -> None:
+        held, self.held = self.held, ""
+        if held:
+            self.flow(held, 4)
         if self.at:
             self.out.write("\n")
             self.at = 0
 
     def flow(self, text: str, indent: int, style: str = "") -> None:
         """Write running text, wrapped by hand because Chinese has no spaces to break at."""
-        for token in re.findall(r"\n|[!-~]+|.", text):
+        for token in re.findall(rf"\n|{WORD}|.", text):
             size = sum(width(c) for c in token)
             if token == "\n":
                 self.end() if self.at else self.line()
@@ -122,8 +127,12 @@ class Terminal:
         return not again
 
     def speak(self, text: str) -> None:
+        """Print a piece of what somebody says. A piece may end inside a word, so the last one waits."""
         self.spoke = True
-        self.flow(text, 4)
+        text, self.held = self.held + text, ""
+        whole = re.search(rf"(?:{WORD})?$", text).start()
+        self.flow(text[:whole], 4)
+        self.held = text[whole:]
 
     def act(self, key: str) -> None:
         title = self.words(key)
@@ -156,10 +165,10 @@ class Terminal:
                 self.speak(event["text"])
             elif event["type"] != "room.start":
                 if event["type"] == "absent":
-                    self.line(f"{person.name}：{self.words('room.absent')}", DIM)
+                    self.line(person.name + self.words("colon") + self.words("room.absent"), DIM)
                 elif event["room"]["line"]:
                     self.line()
-                    self.line(f"{self.words('room.line')}　{event['room']['line']}", LAMP, 4)
+                    self.line(self.words("room.line") + self.words("colon") + event["room"]["line"], LAMP, 4)
                 self.line()
                 self.queue.pop(0)
 
@@ -176,7 +185,7 @@ class Terminal:
     def _turn_done(self, event: dict) -> None:
         turn = event["turn"]
         if turn["to"]:
-            quote = f"：“{turn['quote']}”" if turn["quote"] else ""
+            quote = f"{self.words('colon')}“{turn['quote']}”" if turn["quote"] else ""
             note = f"↳ {self.words('move.' + (turn['move'] or 'add'))} {self.name(turn['to'])}{quote}"
             self.line(note, MOVE_COLOURS.get(turn["move"], DIM), 4)
         self.line()
@@ -197,7 +206,7 @@ class Terminal:
         self.line()
 
     def _exit_lost(self, event: dict) -> None:
-        self.line(f"{self.name(event['by'])}：{self.words('slip.none')}", DIM)
+        self.line(self.name(event["by"]) + self.words("colon") + self.words("slip.none"), DIM)
         self.line()
 
     def _report_start(self, _: dict) -> None:

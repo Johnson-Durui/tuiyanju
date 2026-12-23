@@ -37,6 +37,72 @@ async def test_nothing_machine_readable_and_no_ragged_lines(monkeypatch):
     assert "↳ 顶 " in text and "一句话" in text and "21 次单独的模型调用" in text
 
 
+def spoken(*pieces: str, columns: str = "34", monkeypatch) -> list[str]:
+    """What is printed when somebody says these pieces, one after the other."""
+    monkeypatch.setenv("COLUMNS", columns)
+    out = io.StringIO()
+    terminal = Terminal(out, colour=False)
+    for piece in pieces:
+        terminal.speak(piece)
+    terminal.line("→")
+    return [line.strip() for line in out.getvalue().splitlines()]
+
+
+@pytest.mark.parametrize(
+    "pieces",
+    [
+        ("so I bring the cra", "tes up two bottles at a time"),
+        ("so I bring the c", "r", "ates up two bottles at a time"),
+        ("so I bring the crates", " up two bottles at a time"),
+        ("so I bring the crates up two bottles at a t", "ime"),
+    ],
+)
+def test_a_word_is_never_broken_in_two(pieces, monkeypatch):
+    """A streamed piece may end anywhere, also in the middle of a word at the end of a line."""
+    for columns in range(24, 48):
+        lines = spoken(*pieces, columns=str(columns), monkeypatch=monkeypatch)
+        assert lines.pop() == "→"  # the last word came out before the next line began
+        assert " ".join(lines) == "so I bring the crates up two bottles at a time", columns
+        assert all(len(line) <= columns for line in lines)
+
+
+def test_pounds_and_apostrophes_belong_to_the_word(monkeypatch):
+    for columns in range(24, 48):
+        lines = spoken(
+            "she can’t rent it for £140,000 or “cheap”", columns=str(columns), monkeypatch=monkeypatch
+        )
+        assert " ".join(lines[:-1]) == "she can’t rent it for £140,000 or “cheap”", columns
+
+
+def test_chinese_breaks_anywhere_but_not_before_a_closing_mark(monkeypatch):
+    lines = spoken(
+        "上个月十七号下午四点五十，",
+        "我儿子放学，在单元门口让送餐的车",
+        "撞了。",
+        columns="24",
+        monkeypatch=monkeypatch,
+    )
+    assert "".join(lines) == "上个月十七号下午四点五十，我儿子放学，在单元门口让送餐的车撞了。→"
+    assert len(lines) > 3 and not any(line[0] in "，。" for line in lines)
+
+
+async def test_an_english_session_has_english_punctuation():
+    def trouble(kind, who, n):
+        return refuse(500) if (kind, who) in (("room", "丁小雨"), ("exit", "何丽娟")) else None
+
+    _, events = await perform(Fake(trouble), topic="Should the pub be sold?", size="long")
+    out = io.StringIO()
+    terminal = Terminal(out, colour=False)
+    for event in events:
+        terminal.show(event)
+    text = out.getvalue()
+    assert "丁小雨: did not come" in text and "何丽娟: " in text
+    assert "Won't give up: 底线" in text and re.search(r"↳ pushes back on \S+: “", text)
+    assert not re.search(
+        "[：；！？　（）]", text
+    )  # the people of the fake speak Chinese, with commas and stops
+
+
 async def test_starting_over_is_said_once_and_only_if_something_was_heard():
     def trouble(kind, who, n):
         if kind == "report" and n < 3:
