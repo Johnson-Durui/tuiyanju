@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
+from tuiyanju import __main__ as cli
 from tuiyanju.check import leaks, same_again
+from tuiyanju.session import Session
 
 from .fake import Fake, alone, perform, refuse, stream
 
@@ -116,3 +120,23 @@ async def test_words_said_aloud_are_no_leak():
     call = next(c for c in fake.log if c["act"] == "turn" and c["n"] == 3)
     call["messages"][-1]["content"] += session.turns[0].text
     assert leaks(session, [call]) == []
+
+
+RUNS = Path(__file__).parent.parent / "web/runs"
+RECORDED = [log.with_name(log.name.replace(".calls", "")) for log in sorted(RUNS.glob("*.calls.json"))]
+
+
+@pytest.mark.parametrize("path", RECORDED, ids=lambda path: path.stem)
+async def test_every_session_on_the_page_adds_up(path):
+    session = Session.model_validate_json(path.read_text("utf-8"))
+    calls = json.loads(path.with_suffix(".calls.json").read_text("utf-8"))
+    assert len(calls) == session.recorded.calls
+    assert await same_again(session, calls) == ""
+    assert leaks(session, calls) == []
+
+
+def test_an_english_session_has_no_chinese_signs_in_the_terminal(capsys):
+    assert cli.main(["replay", str(RUNS / "pub.json")]) == 0
+    shown = capsys.readouterr().out
+    assert "Linda Marsh" in shown
+    assert not [sign for sign in shown if "\u3000" <= sign <= "\uffef"]

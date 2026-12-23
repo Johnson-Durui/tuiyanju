@@ -70,7 +70,7 @@ async function prepare(id) {
   try {
     let entry;
     if (run) {
-      const raw = await (await fetch(`runs/${run.lang === 'zh' ? '' : `${run.lang}/`}${id}.json`)).json();
+      const raw = await (await fetch(`runs/${run.translated ? `${run.lang}/` : ''}${id}.json`)).json();
       entry = { id, source: 'run', raw, live: null };
     } else {
       const { ok, data } = await ask(`sessions/${encodeURIComponent(id)}`);

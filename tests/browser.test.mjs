@@ -11,9 +11,10 @@ import { fileURLToPath } from 'node:url';
 import { found, launch, serve } from '../tools/chrome.mjs';
 
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
-const shelf = JSON.parse(fs.readFileSync(here('../web/runs/index.json'), 'utf8')).zh;
-const recorded = shelf.map((run) => JSON.parse(fs.readFileSync(here(`../web/runs/${run.id}.json`), 'utf8')));
-const [first] = recorded;
+const read = (name) => JSON.parse(fs.readFileSync(here(`../web/runs/${name}.json`), 'utf8'));
+const shelves = read('index');
+const shelf = shelves.zh;
+const first = read(shelf[0].id);
 const options = { skip: !found && !process.env.CI ? 'no browser found' : false, timeout: 120_000 };
 
 let browser;
@@ -50,8 +51,9 @@ test('a visitor is watching a session after one click', options, () => visit('',
 
 for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 }, phone: { width: 360, height: 740, phone: true } })) {
   test(`all four acts of every session show what was said, on a ${name}`, options, async () => {
-    for (const session of recorded) {
-      await visit(`#${session.id}`, size, async (page) => {
+    for (const [lang, run] of Object.entries(shelves).flatMap(([lang, runs]) => runs.map((run) => [lang, run]))) {
+      const session = read(run.translated ? `${run.lang}/${run.id}` : run.id);
+      await visit(`#${session.id}`, { ...size, lang: { zh: 'zh-CN', en: 'en-US' }[lang] }, async (page) => {
         await ready(page);
         const shows = async (when, ...texts) => {
           await page.run((expression) => tuiyanju.seek(eval(expression)), when); // the test is not bound by the page's policy
@@ -64,7 +66,7 @@ for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 
         await shows('tuiyanju.times.doors + 1.9');
         await shows('tuiyanju.times.turns.at(-1).end', ...session.turns.map((turn) => turn.text));
         await shows('tuiyanju.times.slips[0].end - 0.05', person.exit.unsaid);
-        await shows('tuiyanju.times.end', '一句话');
+        await shows('tuiyanju.times.end', session.report.match(/^#+ (.+)$/m)[1]);
         assert.equal(await page.run(() => document.documentElement.dataset.sky), 'day');
       });
     }

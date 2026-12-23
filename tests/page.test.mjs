@@ -381,7 +381,7 @@ test('a question can be pasted into any shell', () => {
 for (const [lang, runs] of Object.entries(recorded)) {
   for (const run of runs) {
     test(`the shelf tells the truth about ${lang}/${run.id}`, () => {
-      const file = `web/runs/${run.lang === 'zh' ? '' : `${run.lang}/`}${run.id}.json`;
+      const file = `web/runs/${run.translated ? `${run.lang}/` : ''}${run.id}.json`;
       const raw = json(file);
       const session = read(raw);
       assert.equal(session.id, run.id);
@@ -389,6 +389,7 @@ for (const [lang, runs] of Object.entries(recorded)) {
       assert.equal(session.topic, run.topic);
       assert.equal(session.people.length, run.people);
       assert.equal(session.finished, true);
+      assert.equal(Boolean(session.translated_from), Boolean(run.translated));
       assert.ok(session.recorded.model && session.recorded.date && session.recorded.calls);
       assert.equal(session.people[run.room - 1].name, run.by);
       assert.ok(session.people[run.room - 1].room.text.includes(run.words), 'the words on the shelf were really said');
@@ -409,11 +410,12 @@ test('the typeface that comes with the page holds every character it is asked fo
 });
 
 test('what the table heard and what it did not are told apart', () => {
-  const session = read(json('web/runs/delivery.json'));
-  const loud = atTheTable(session);
-  assert.equal(loud('膝盖、胳膊肘全破了，哭了二十多分钟。'), true);
-  assert.equal(loud('那会儿门口停着两辆私家车，占着道，孩子是从两辆车中间钻出来的。'), false);
-  for (const one of session.people) assert.equal(sentences(one.room.text).join(''), one.room.text);
-  assert.deepEqual(locate(session, '等于把你漏了').act, 'table');
-  assert.equal(locate(session, '这句话没有人说过的'), null);
+  const [delivery, pub] = ['delivery', 'pub'].map((id) => read(json(`web/runs/${id}.json`)));
+  assert.equal(atTheTable(delivery)('膝盖蹭掉一大块皮，拍片子花了三百二。'), true);
+  assert.equal(atTheTable(delivery)('车是停着的，没断电，骑手低头打电话找门牌，手带到转把，车自己窜出去的。'), false);
+  assert.equal(atTheTable(pub)('Six nights behind that bar, and I bring the crates up two bottles at a time.'), true);
+  assert.equal(atTheTable(pub)('One asked me for a glass of tap water while he signed.'), false);
+  for (const session of [delivery, pub]) for (const one of session.people) assert.equal(sentences(one.room.text).join(''), one.room.text);
+  assert.equal(locate(delivery, '最后车不还是停到单元门口').act, 'table');
+  assert.equal(locate(delivery, '这句话没有人说过的'), null);
 });

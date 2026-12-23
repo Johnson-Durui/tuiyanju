@@ -1,0 +1,286 @@
+{
+ "version": 3,
+ "id": "pub",
+ "lang": "en",
+ "translated_from": null,
+ "topic": "Should the last pub in our village be turned into flats?",
+ "context": "A village of 900 people, forty minutes by bus from the nearest town. The pub has lost money for three years. A builder has offered to buy it and make eight flats. The parish council meets on Thursday.",
+ "size": "normal",
+ "recorded": {
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "how": "21 separate model calls: every monologue, every line at the table and every slip is its own.",
+  "calls": 21
+ },
+ "finished": true,
+ "surface": "Whether the parish council should back or fight a builder's plan to turn a loss-making pub into eight flats.",
+ "real": "Who has to pay to keep a village feeling like a village: the one woman losing money on it, or everyone who would miss it but hardly goes in.",
+ "axes": [
+  {
+   "id": "a1",
+   "left": "It's the owner's to sell",
+   "right": "The village has a claim"
+  },
+  {
+   "id": "a2",
+   "left": "Homes keep a village alive",
+   "right": "A meeting place does"
+  },
+  {
+   "id": "a3",
+   "left": "Take the certain offer now",
+   "right": "Try one more way first"
+  }
+ ],
+ "people": [
+  {
+   "id": "p1",
+   "name": "Linda Marsh",
+   "age": 63,
+   "who": "Owns the pub and runs it herself, behind the bar six nights a week and doing the books on Mondays.",
+   "stake": "If the sale goes through she clears about £140,000 of debt and has enough left for a small bungalow near her daughter. If it stalls, she has perhaps five months before the bank steps in and sells it for less.",
+   "fear": "That she'll work until her body gives out and still end up owing money.",
+   "knows": "She remortgaged her late husband's half of the building to pay last winter's heating and the brewery bill. Several of the people who signed the 'Save Our Pub' sheet on the counter haven't bought a drink since Christmas.",
+   "blind": "She treats being worn out as proof that the pub can't work. She has never asked whether it might work for somebody else.",
+   "voice": "Short, dry sentences, usually with a figure in them. Does sums out loud: 'Forty quid on a Tuesday. Heating's sixty. You tell me.' Makes a joke when she's hurt.",
+   "why": "Nothing happens unless she signs, and she is the one paying for every month of delay.",
+   "absent": false,
+   "room": {
+    "text": "Last Tuesday I took forty-three quid. Heating's sixty. You tell me.\n\nI'm sixty-three. Six nights behind that bar, then Mondays with the books, which is my night off. My knee goes on the cellar steps, so I bring the crates up two bottles at a time now. Takes me most of an hour.\n\nI owe about a hundred and forty thousand. The builder's money clears it and leaves me enough for a little bungalow near my daughter. If it drags on I've got five months, maybe, then the bank sells it for less and I've still got a bill at the end of it. At my age. I'd have to get a job in a pub.\n\nThere's a sheet on my counter, Save Our Pub. My counter, my biro. I've read down the names while I'm wiping round it. Some of them haven't bought a drink since Christmas. One asked me for a glass of tap water while he signed.\n\nWhat I haven't told anybody is I remortgaged Ray's half of the building last winter. Ray's my husband, he's dead. It went on the heating and the brewery. I signed it at the kitchen table and then I came down and opened up, because it was Friday.\n\nSo Thursday the council can have their meeting. They'll want me to give it another go. I've given it three years. If anyone's got a hundred and forty thousand, I'm open till eleven.",
+    "stance": {
+     "a1": -2,
+     "a2": -1,
+     "a3": -2
+    },
+    "line": "I'm not losing the builder's offer while they hold meetings."
+   },
+   "exit": {
+    "stance": {
+     "a1": -2,
+     "a2": -1,
+     "a3": -1
+    },
+    "moved_by": "p2",
+    "moved_quote": "the seller generally didn't get a penny until the permission came through",
+    "unsaid": "There's no letter, Geoff. He said a number and I wrote it on a beer mat. And I haven't got a year because I remortgaged Ray's half last winter, for the heating and the brewery. Five months, if the bank's in a good mood. I nearly said it. Then I made the crack about the dog.",
+    "next": "Ring the builder at nine and ask for it in writing, with the date I'd actually get paid."
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Geoff Pritchard",
+   "age": 69,
+   "who": "Retired surveyor who chairs the parish council, sets Thursday's agenda and walks his dog past the pub every morning.",
+   "stake": "His council can support the plan, object to it, or apply to list the pub as a community asset, which could hold up a sale for six months. Whichever he steers it towards, half the village will hold it against him, and he is up for election in May.",
+   "fear": "That the village splits into two camps over this and he goes down as the man who caused it.",
+   "knows": "Four years ago he quietly sounded people out about buying the pub together. Eleven households pledged a total of £14,500. He put the list in a drawer and never told the council.",
+   "blind": "He thinks he is being neutral when he is putting things off, and doesn't see that delay is a decision with a bill someone else pays.",
+   "voice": "Long, careful sentences with plenty of 'with respect' and 'to be fair to both sides'. Argues from procedure and what was done last time. Rarely says what he himself thinks until pushed.",
+   "why": "He controls what gets voted on this Thursday, and whether the sale can be slowed down at all.",
+   "absent": false,
+   "room": {
+    "text": "Well, with respect to everybody concerned, it's item seven on Thursday, after the hedge on Church Lane, and I've worded it \"to receive and consider\", which is how we worded it when the chapel was sold, and nobody complained about the wording then.\n\nTo be fair to both sides, the man has lost money three years running and it's his name on the loan. And to be fair to the others, I walk the dog past there every morning, and Monday there were two crates out the back where there used to be nine or ten, so I do ask myself where some of these people shouting about it have been drinking.\n\nWe can support it, object, or apply to have it listed, and as I understand it a listing could hold things up six months. I'd want the clerk to check that. I'd be inclined to defer to the January meeting so it's done properly. I can't see that a few weeks hurts anybody.\n\nIf you pushed me, I'd be sorry to see it go. I had my retirement do in that back room.\n\nThere is another thing. Four years ago I asked round, quietly, about buying it between us. Eleven households, £14,500. That wouldn't have bought the car park. The list's in my bureau, under the dog's vaccination card, and I never told the council. I suppose somebody will say I should have. I'm up in May, and I've to stand in the shop with these people.",
+    "stance": {
+     "a1": 0,
+     "a2": 1,
+     "a3": 1
+    },
+    "line": "Nothing gets decided on Thursday without going through the proper procedure."
+   },
+   "exit": {
+    "stance": {
+     "a1": 0,
+     "a2": 1,
+     "a3": 0
+    },
+    "moved_by": "p1",
+    "moved_quote": "Forty-three in, sixty on heating, that's seventeen quid down before I've paid Darren or the brewery.",
+    "unsaid": "I had Linda sat across from me saying she hasn't got a year, and I never mentioned the list. Eleven households, £14,500, four years ago, and I put it in a drawer. I talked about her letter instead. To be fair, it wouldn't have bought the car park, but she might have liked to know.",
+    "next": "Get the list out from under the dog's vaccination card and see who's still living here."
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Priya Nair",
+   "age": 38,
+   "who": "Planning officer at the district council in town, handling around sixty applications at a time, including any change of use for the pub.",
+   "stake": "Her recommendation will largely decide whether the flats get permission. If she gets it wrong either way, it goes to appeal, the council pays the costs, and her name is on the report.",
+   "fear": "That a decision she signs gets pulled apart at appeal and is then quoted at her in every village pub case that follows.",
+   "knows": "On a site eight miles away, the same builder promised three affordable flats, then came back a year later with figures saying he could afford none. She processed the paperwork, and most of those flats are now holiday lets.",
+   "blind": "She trusts what can be put in a file. If a loss has no form or policy number, she assumes someone would have raised it.",
+   "voice": "Precise and level. Separates things into 'what I can consider' and 'what I can't'. Answers a question with the test that applies: 'Has it been marketed for twelve months at a fair price? Then show me.'",
+   "why": "She is the one who has to apply the rules, and she knows what a builder's promise is worth once permission is granted.",
+   "absent": false,
+   "room": {
+    "text": "I've got about sixty applications open, and this one will take up more of my week than most of the others put together.\n\nWhat I can consider: whether the pub has been marketed for twelve months, as a pub, at a fair price. Who had the particulars, who came to view, what they offered, why it fell through. Three years of losses is a start, but I'd want the accounts, and I'd want to know how it was being run. What I can't consider is that somebody's dad had his wake there. If people use the back room for something, write in and tell me what and how often. Nobody has so far, so I have to assume there isn't much.\n\nThen the flats. Eight homes in a village of 900 is worth having, and I'd say so in the report. But I dealt with this builder on a site eight miles away. He promised three affordable flats. A year later he came back with figures saying he couldn't afford any. I processed the paperwork myself. I drove past in August and there were key safes by most of the doors. Holiday lets.\n\nI can't refuse him for that. It still annoys me. I can ask for his figures now, before anything is signed, and I will.\n\nThursday is the parish council's meeting. They can object or support, and I'll read it, but the report has my name on it. If it goes to appeal, I'm the one explaining why I didn't ask. So, has it been marketed for twelve months at a fair price? Then show me.",
+    "stance": {
+     "a1": 1,
+     "a2": 0,
+     "a3": 2
+    },
+    "line": "No twelve months' marketing evidence, no recommendation to approve."
+   },
+   "exit": {
+    "stance": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 2
+    },
+    "moved_by": "p4",
+    "moved_quote": "Twenty-three bookings we've said no to since Easter.",
+    "unsaid": "Darren, I wanted to ask you for that diary there and then. Twenty-three bookings, written down, is the first thing anyone's given me on that back room. I didn't ask, because Linda was sitting there and it counts against her sale. She'd just said seventeen quid a night.",
+    "next": "Email the clerk the twelve-month marketing test, worded so Geoff can read it out on Thursday."
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Darren Whitlock",
+   "age": 54,
+   "who": "Cooks in the pub kitchen five days a week and lives in the room above it.",
+   "stake": "If it's sold he loses his wages and his home on the same day. He pays £60 a week for the room, has no written agreement, and couldn't rent anything within twenty miles on what he earns. If it stays open, he keeps both.",
+   "fear": "Having to start again at his age with two bags and no address to put on a form.",
+   "knows": "He keeps the kitchen diary. Since Easter the pub has turned away twenty-three bookings for funeral teas, christenings and walking groups, because there was nobody to serve them.",
+   "blind": "He has told no one that he'd be homeless, then takes it as proof they don't care when nobody mentions it.",
+   "voice": "Says little, trails off, starts with 'It's not my place, but'. Talks through particular days and particular plates of food, never general principles. Goes quiet when voices rise.",
+   "why": "He stands to lose the most, nobody has thought to ask him, and his diary casts doubt on the claim that there's no trade.",
+   "absent": false,
+   "room": {
+    "text": "It's not my place, but... I keep the kitchen diary. Red one, sits by the fryer, gets grease all over it. I went back through it Sunday night after I'd done the floor. Twenty-three bookings we've said no to since Easter. Funeral teas, christenings, them walking groups. I could've cooked every one. There was nobody to carry the plates out.\n\nThere was one lady rang about her husband's funeral. Forty people. She wanted ham sandwiches and a bit of fruit cake, that's all she wanted. I had the ham in. I had to tell her no, and she said sorry to me. She said sorry.\n\nSo when they say it's lost money three years, well, I suppose it has. I don't see the books. But I know what I've written down.\n\nI'm up over the kitchen. Sixty pound a week, cash, Fridays. Nothing on paper, it was just a handshake. I looked at a place in town once, just looked, and they wanted a month up front and a deposit and three payslips, and then it's forty minutes on the bus to... well, to what. There'd be no job to come back for.\n\nI'm fifty-four. I've got about two bags' worth.\n\nNobody's said a word about the room. They've all stood at that bar talking about parking and how many flats, eight is it, and not one of them's looked up at the ceiling. So I know where I stand there.\n\nGet somebody in to serve. Weekends, even. Try that till Christmas's been and gone, then count it up. I'd do the teas for nothing extra.\n\nAnyway. I've got a stock on.",
+    "stance": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 2
+    },
+    "line": "Don't sell till someone's tried taking those bookings."
+   },
+   "exit": {
+    "stance": {
+     "a1": 0,
+     "a2": 2,
+     "a3": 2
+    },
+    "moved_by": "p1",
+    "moved_quote": "that's seventeen quid down before I've paid Darren or the brewery",
+    "unsaid": "Kelly wanted to know where some waitress would live. I'm sat there, I live over the fryer. Sixty pound, Fridays, and if Linda signs I'm out the same day as my wages. Nobody asked. And Linda's paying me out of nothing, I never knew that... I just looked at my hands.",
+    "next": "Fetch tomorrow's crates up from the cellar so Linda doesn't have to, then leave the diary on the bar."
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Kelly Okafor",
+   "age": 31,
+   "who": "Home care worker who drives in from town before seven each morning to look after nine older people in the village.",
+   "stake": "A one-bedroom flat here would save her around £220 a month in petrol and nearly two hours a day, if the price is one she can reach. If nothing gets built, she'll take a job in town by spring and the round may not be filled.",
+   "fear": "That one icy morning she won't get through, and someone she looks after will have been on the floor all night.",
+   "knows": "Two of her clients get their only proper hot meal from a plate the pub kitchen sends across the road. It isn't in any care plan, and she has never reported it.",
+   "blind": "She pictures one of the eight flats as hers. She hasn't asked what they'll cost or whether they'll be sold to people who live here.",
+   "voice": "Fast and warm, runs sentences together, keeps checking the time. Argues by asking back: 'So who's doing Mrs. Hale's breakfast, then?' Impatient with talk about heritage.",
+   "why": "She is the kind of person the flats are supposed to be for, and she also knows what the pub does that no one has counted.",
+   "absent": false,
+   "room": {
+    "text": "Right, I've got till ten past because Mr. Pugh needs his tablets with food, so I'll be quick. Build the flats. I've got nine people in this village and I'm driving in before seven every morning to get to them, and a one-bed here would save me about £220 a month in petrol and nearly two hours a day. Two hours! I could sleep.\n\nLast January the hill was sheet ice and I sat at the bottom with my hazards on thinking about Mrs. Hale, because she gets up in the night and she won't wear her alarm, she hangs it on the door handle. I got through at twenty to nine. She was fine, she was cross about her tea. But what if she'd been on that floor since midnight?\n\nAnd people keep telling me about the beams. Lovely beams. So who's doing Mrs. Hale's breakfast, then? If nothing gets built I'm taking a job in town by spring, and I don't know that anyone will pick up my round.\n\nThere is one thing, and I haven't told the office. Two of mine get a plate sent across the road from the pub kitchen, and it's the only proper hot meal they have. It's not in any care plan. So if the pub shuts, somebody has to sort that, and I suppose that's me, with a microwave. I'd still say build them. I've even thought where my bed would go. What time is it?",
+    "stance": {
+     "a1": -1,
+     "a2": -2,
+     "a3": -1
+    },
+    "line": "Whoever does the morning round has to be able to live here."
+   },
+   "exit": {
+    "stance": {
+     "a1": -1,
+     "a2": -2,
+     "a3": 0
+    },
+    "moved_by": "p3",
+    "moved_quote": "I drove past in August and there were key safes by most of the doors.",
+    "unsaid": "Priya asked what rent I could manage and I went quiet, because I've never worked it out, I'd only got as far as where the bed goes. And Darren, them two plates you send across the road, that's the only hot dinner they get, and I've never told the office.",
+    "next": "Sit in the car and work out what rent I can actually manage, on the back of a petrol receipt."
+   }
+  }
+ ],
+ "turns": [
+  {
+   "n": 1,
+   "by": "p1",
+   "text": "I'll go first, it's my name over the door. I want to sell. Last Tuesday I took forty-three quid. Heating's sixty. You tell me. I've done three years of that, six nights a week, and it takes me most of an hour to get the crates up from the cellar now, two bottles at a time. The builder's made an offer and I'd like to say yes while he's still asking. So Geoff, before anyone on Thursday tells me to give it another go, ask them what they were drinking last Tuesday.",
+   "to": null,
+   "move": null,
+   "quote": null,
+   "why": "opens"
+  },
+  {
+   "n": 2,
+   "by": "p4",
+   "text": "It's not my place, but... Tuesday, yeah. I did two plates of gammon all night, I'm not arguing with forty-three quid. Only that's just who came in, Linda. I've got the ones who didn't, in the kitchen diary. Twenty-three bookings we've said no to since Easter. Funeral teas, christenings, them walkers. There was a lady wanted ham sandwiches for forty, for her husband. I had the ham in. Nobody to carry it out, so I told her no. I should've shown you the book before now, I suppose. But you can't go off one Tuesday when... well. It's all written down.",
+   "to": "p1",
+   "move": "add",
+   "quote": "I took forty-three quid",
+   "why": "first"
+  },
+  {
+   "n": 3,
+   "by": "p5",
+   "text": "Darren, love, you had the ham in and nobody to carry it out, so who's carrying it next time? Your book's got twenty-three bookings in it, it hasn't got a waitress in it. I know what that's like because I'm the one who drives in, before seven, every morning, and last January I was sat at the bottom of that hill on sheet ice with my hazards on and I didn't get to Mrs. Hale till twenty to nine. You'd be waiting on some girl from town doing the same for a funeral tea. Where's she going to live? I can't find anywhere here, and I've got nine people to get up.",
+   "to": "p4",
+   "move": "push",
+   "quote": "Nobody to carry it out, so I told her no.",
+   "why": "first"
+  },
+  {
+   "n": 4,
+   "by": "p3",
+   "text": "Kelly, you're assuming that if eight flats go up, one of them's for her, or for you. Nothing I've been shown says that. I had a site eight miles from here, same builder. Three affordable flats promised. A year later he sent in figures saying he couldn't do any, and I processed the paperwork. I drove past in August and there were key safes by most of the doors. Holiday lets. I can't refuse him this one because of that one. I can ask for his figures now, before anything's signed, and I will. What rent could you actually manage a month? Put that in a letter to me, with the nine people you look after.",
+   "to": "p5",
+   "move": "push",
+   "quote": "Where's she going to live",
+   "why": "first"
+  },
+  {
+   "n": 5,
+   "by": "p2",
+   "text": "With respect, Priya, you can ask him now, but I can't see you having an answer by Thursday, and Thursday is when I've got it down, item seven, after the hedge on Church Lane. When the chapel was sold we'd said our piece before anybody had seen a drawing, and I had people stopping me in the shop about the parking until well after Easter. So, to be fair to both sides, I'd be inclined to receive it this week and take it properly in January, with his figures on the table. It's only a few weeks, Linda. I can't see him walking off over that.",
+   "to": "p3",
+   "move": "add",
+   "quote": "I can ask for his figures now, before anything's signed",
+   "why": "first"
+  },
+  {
+   "n": 6,
+   "by": "p3",
+   "text": "You're right, I won't have them by Thursday. But figures in January won't settle it either, Geoff. On that other site the three flats were in the paperwork at the start. It was the second lot of figures, a year on, that took them out. And there's something I need that he can't give me. Linda, has the pub been marketed for twelve months, as a pub, at a fair price? Who had the particulars, who came to view? If the answer's nobody, then it isn't a few weeks, it's nearer a year, and I'd sooner you heard that from me now than read it in my report.",
+   "to": "p2",
+   "move": "push",
+   "quote": "his figures on the table",
+   "why": "addressed"
+  },
+  {
+   "n": 7,
+   "by": "p2",
+   "text": "Well, I walk the dog past there every morning, Priya, and with respect to Linda, I've never once seen an agent's board up. I was a surveyor forty years, I do look for them. She may have had particulars out with somebody and not said, and that's for her to answer. But if it's nearer a year whatever we do, then I can't see what January costs anybody, and I'd sooner not have the council put its name to something on Thursday that you then send back. Could you let the clerk have that twelve months business in writing before Thursday? I'd want to read it out exactly as you put it.",
+   "to": "p3",
+   "move": "add",
+   "quote": "it isn't a few weeks, it's nearer a year",
+   "why": "addressed"
+  },
+  {
+   "n": 8,
+   "by": "p1",
+   "text": "It costs me, Geoff. Forty-three in, sixty on heating, that's seventeen quid down before I've paid Darren or the brewery. Do that six nights a week and tell me again it's nobody. And no, there's no board. Nobody's had particulars. The builder rang up, I said come and have a look, he had a half of shandy. That's your marketing. I didn't know about any twelve months, Priya, and I'm glad I've been told, but I haven't got a year. I'm not going into why. You walk that dog past every morning, Geoff. We do let dogs in.",
+   "to": "p2",
+   "move": "push",
+   "quote": "I can't see what January costs anybody",
+   "why": "quiet"
+  },
+  {
+   "n": 9,
+   "by": "p2",
+   "text": "Well, that's fair, Linda. I said I couldn't see what January cost anybody, and you've just told me, so I'll withdraw that. And the last time I sat down in your place was my retirement do, in the back room, which I'm not proud of. But with respect, a half of shandy isn't an offer. Have you got it in writing, and does it say \"subject to planning\"? I saw a good many of those in forty years, and the seller generally didn't get a penny until the permission came through. If yours says that, you'd be carrying your seventeen pounds a night whatever we do on Thursday. I'd look at that letter tonight, if there is one.",
+   "to": "p1",
+   "move": "yield",
+   "quote": "It costs me, Geoff.",
+   "why": "addressed"
+  }
+ ],
+ "report": "# In one sentence\n\nThe fight is over who carries Linda's losses while the village finds out whether the pub can be saved.\n\n# What they argue about, and what's underneath\n\nOn the surface it's flats against a pub. Kelly Okafor wants somewhere to live near the nine people she looks after. Darren Whitlock wants someone to carry plates so he can cook the funeral teas he keeps turning down. Both have a fair case, and neither of them can pay for it.\n\nUnderneath, it's about time. Linda Marsh owes about £140,000 and thinks she has five months before the bank steps in. Priya Nair wants twelve months' proof that the pub was offered for sale as a pub. There has never been a board up. Those two clocks don't fit together, and every month between them comes out of Linda's pocket.\n\nIt's also about who gets to feel good about saving the place. Linda says some of the people on the Save Our Pub sheet haven't bought a drink since Christmas. Geoff Pritchard chairs the parish council, and he last sat down in there for his own retirement do.\n\n# What happened at the table\n\nThe line that did most came from Linda: \"Forty-three in, sixty on heating, that's seventeen quid down before I've paid Darren or the brewery.\" Geoff had just said he couldn't see what January would cost anybody. He took it back on the spot. Darren shifted too, because he hadn't known his wages were coming out of a loss.\n\nThen Geoff did something useful. He asked whether the offer was in writing, and warned that in such deals \"the seller generally didn't get a penny until the permission came through\". That moved Linda a step. She had come in to grab a sure thing, and she left wondering how sure it was.\n\nDarren's \"Twenty-three bookings we've said no to since Easter\" moved Priya a little towards the pub as a meeting place. Priya's \"there were key safes by most of the doors\" made Kelly less certain the flats would ever house a care worker.\n\nEveryone moved one step, and nobody changed sides. Priya didn't budge on the twelve months. Linda still wants to sell. Kelly asked the hardest practical question, where a waitress would live, and no one answered it.\n\n# What nobody said at the table\n\nLinda has no letter. The builder said a number and she wrote it on a beer mat. She also kept quiet about remortgaging her late husband's half of the building, and about the five months. All she told the room was \"I'm not going into why.\"\n\nGeoff sat across from her and never mentioned that he'd asked round four years ago about buying the pub. Eleven households, £14,500. Priya wanted Darren's diary there and then, and held back because Linda was sitting there and it counts against her sale. Darren didn't say that he lives over the fryer for £60 a week and would lose his room along with his job. Kelly didn't say that two of her nine get their only hot dinner from his kitchen.\n\nPut those together and the choice on Thursday looks different. The \"certain offer\" isn't certain yet. The \"one more way\" has been tried once, quietly, and raised about a tenth of the debt. The building is already somebody's home and part of two people's care, and neither fact is written down anywhere official.\n\nMost of them stayed quiet out of embarrassment or kindness. The effect was the same either way. Each held a piece that someone else needed, and the council is about to discuss the pub without any of them.\n\n# Who holds the cards\n\nLinda and Kelly speak most bluntly. Linda does have real power, since nothing is sold without her signature. Kelly has very little, though her warning that she'll take a job in town by spring deserves an answer.\n\nGeoff controls the agenda. His council can support, object or apply for a listing, and he thinks a listing could hold things up for six months. He wants that checked. Priya matters more to the flats, because her report decides what gets recommended.\n\nTwo players weren't in the room. The builder hasn't put anything on paper. The bank can end the whole argument by itself.\n\nDarren says least about himself. You still can't get round him: he has the only written record of trade the pub turned away.\n\n# If you were one of them\n\n**Linda**\n- First step this week: ring the builder and ask for the offer in writing, including the date you'd be paid. Then tell Priya and the clerk you have about five months.\n- What it costs: some pride, and perhaps the comfort of believing the sale is settled.\n- When to stop: if payment waits on planning permission and that runs past five months, stop counting on this offer. Go to the bank before it comes to you.\n\n**Geoff**\n- First step this week: take out the list, ring the eleven households, and ask what they'd put in today. Tell the council on Thursday that the list exists.\n- What it costs: an awkward few minutes in public, with an election in May.\n- When to stop: if the pledges wouldn't even cover the pub's losses during a trial, say so out loud and don't use a listing to buy time at Linda's expense.\n\n**Darren**\n- First step this week: go through the diary with Linda and put a price beside each of the twenty-three bookings. Tell her you're worried about the room as well.\n- What it costs: an evening, and saying something you've avoided saying.\n- When to stop: if the bookings wouldn't pay for a weekend server and leave something over, drop the trial and start asking about somewhere to live.\n\n# What's fact and what's guesswork\n\n**Facts, as given in the material:** forty-three pounds taken one Tuesday against sixty on heating; no agent's board; no written offer; twenty-three refused bookings in Darren's diary; £14,500 from eleven households four years ago.\n\n**Inference:** that five months is all Linda has; that a listing takes six months; that this builder would drop affordable flats again; that the refused bookings would have made money. Nobody has checked these.\n\n**Feelings:** Linda's tiredness, Geoff's guilt about the list, Darren's fear of being overlooked, Kelly's dread of another icy morning. They explain how people behaved, and they prove nothing about the pub.\n\nEvery person here was played by an AI model. Don't treat what they said as survey evidence or as the views of a real village. Use it to work out what to ask the real people before Thursday."
+}
